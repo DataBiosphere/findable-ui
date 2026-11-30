@@ -27,7 +27,7 @@ export interface FilterLabelProps {
 
 /**
  * Filter label button that opens the filter panel, announced as a dialog popup, showing the label with the count in parentheses when the count is non-zero.
- * The annotation is shown in a data dictionary tooltip, except while the panel is open.
+ * The annotation is shown in a data dictionary tooltip, except in the filter drawer, where the tooltip would open beside the drawer over the page, and while the panel is open.
  * @param props - Component props.
  * @param props.annotation - Data dictionary annotation, shown in the tooltip.
  * @param props.count - Number of category values.
@@ -52,8 +52,13 @@ export const FilterLabel = ({
   const filterLabel = count ? `${label}\xa0(${count})` : label; // When the count is present, a non-breaking space is used to prevent it from being on its own line
   return (
     <Tooltip
-      // No tooltip while the panel is open: it would sit beside the panel.
-      description={isOpen ? undefined : annotation?.description}
+      // No tooltip in the drawer, where it would open over the page and shift
+      // it, or while the panel is open, where it would sit beside the panel.
+      description={
+        isOpen || surfaceType === SURFACE_TYPE.DRAWER
+          ? undefined
+          : annotation?.description
+      }
       enterDelay={300}
       placement="right"
       title={annotation?.label}
