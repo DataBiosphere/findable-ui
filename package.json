@@ -132,6 +132,12 @@
     "yet-another-react-lightbox": "^3.32.2"
   },
   "overrides": {
+    "@ts-morph/common@^0.28": {
+      "minimatch": "^11.0.1"
+    },
+    "glob@^13": {
+      "minimatch": "^11.0.1"
+    },
     "nwsapi": "2.2.25"
   },
   "peerDependencies": {
