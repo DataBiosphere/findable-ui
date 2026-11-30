@@ -1,0 +1,47 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CriterionChip styles should keep its styles 1`] = `
+{
+  "label": {
+    "&": {
+      "font": "var(--font-body-small-400)",
+    },
+  },
+  "root": {
+    "&": {
+      "-ms-flex": "none",
+      "-webkit-flex": "none",
+      "background-color": "var(--palette-smoke-main)",
+      "border-radius": "4px",
+      "box-shadow": "0 0 0 2px var(--palette-common-white)",
+      "color": "var(--palette-ink-main)",
+      "cursor": "default",
+      "flex": "none",
+      "font": "var(--font-body-small-400)",
+      "gap": "4px",
+      "height": "24px",
+      "justify-self": "flex-start",
+      "padding": "0 8px",
+    },
+    "& .MuiChip-deleteIcon": {
+      "color": "inherit",
+      "font-size": "16px",
+      "margin": "0 -4px 0 0",
+    },
+    "& .MuiChip-deleteIcon:hover": {
+      "color": "inherit",
+    },
+    "& .MuiChip-label": {
+      "font": "var(--font-body-small-400)",
+      "padding": "0",
+    },
+    "&.Mui-focusVisible": {
+      "background-color": "var(--palette-smoke-main)",
+    },
+    "&:focus-visible": {
+      "outline": "2px solid var(--palette-primary-main)",
+      "outline-offset": "2px",
+    },
+  },
+}
+`;
