@@ -1,6 +1,5 @@
-import type { ChipProps } from "@mui/material";
+import type { ChipProps, SvgIconProps } from "@mui/material";
 import type { ComponentType } from "react";
-import type { CustomSVGIconProps } from "../../../components/common/CustomIcon/common/entities";
 import type { StatusChipColor } from "../StatusChip/types";
 import type { ICON_STATUS_CHIP_PROPS } from "./constants";
 
@@ -16,7 +15,7 @@ export type IconStatus =
  */
 export interface IconStatusDisplay {
   color: StatusChipColor;
-  Icon: ComponentType<CustomSVGIconProps>;
+  Icon: ComponentType<SvgIconProps>;
   name: string;
 }
 

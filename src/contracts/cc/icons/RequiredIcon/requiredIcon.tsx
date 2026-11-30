@@ -1,6 +1,6 @@
+import type { SvgIconProps } from "@mui/material";
 import { SvgIcon } from "@mui/material";
 import type { JSX } from "react";
-import type { CustomSVGIconProps } from "../../../../components/common/CustomIcon/common/entities";
 
 /**
  * Custom required icon: an empty circle.
@@ -13,7 +13,7 @@ export const RequiredIcon = ({
   fontSize = "xsmall",
   viewBox = "0 0 20 20",
   ...props /* Spread props to allow for Mui SvgIconProps specific prop overrides e.g. "htmlColor". */
-}: CustomSVGIconProps): JSX.Element => {
+}: SvgIconProps): JSX.Element => {
   return (
     <SvgIcon fontSize={fontSize} viewBox={viewBox} {...props}>
       <circle

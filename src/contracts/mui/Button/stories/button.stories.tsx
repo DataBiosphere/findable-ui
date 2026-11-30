@@ -1,7 +1,7 @@
 import { ArrowDropDownRounded } from "@mui/icons-material";
 import { Button, Stack } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { DownloadIcon } from "../../../../components/common/CustomIcon/components/DownloadIcon/downloadIcon";
+import { DownloadIcon } from "../../../cc/icons/DownloadIcon/downloadIcon";
 import { BUTTON_PROPS } from "../constants";
 import { COMBINATIONS, SIZES } from "./constants";
 

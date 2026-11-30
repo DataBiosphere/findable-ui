@@ -1,5 +1,6 @@
-import { SvgIcon, SvgIconProps } from "@mui/material";
-import { JSX } from "react";
+import type { SvgIconProps } from "@mui/material";
+import { SvgIcon } from "@mui/material";
+import type { JSX } from "react";
 
 /**
  * Custom Google logo icon.

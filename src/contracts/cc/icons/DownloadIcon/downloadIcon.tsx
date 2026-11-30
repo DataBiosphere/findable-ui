@@ -1,6 +1,6 @@
+import type { SvgIconProps } from "@mui/material";
 import { SvgIcon } from "@mui/material";
-import { JSX } from "react";
-import { CustomSVGIconProps } from "../../common/entities";
+import type { JSX } from "react";
 
 /**
  * Custom download icon.
@@ -13,7 +13,7 @@ export const DownloadIcon = ({
   fontSize = "xsmall",
   viewBox = "0 0 18 18",
   ...props /* Spread props to allow for Mui SvgIconProps specific prop overrides e.g. "htmlColor". */
-}: CustomSVGIconProps): JSX.Element => {
+}: SvgIconProps): JSX.Element => {
   return (
     <SvgIcon fontSize={fontSize} viewBox={viewBox} {...props}>
       <path

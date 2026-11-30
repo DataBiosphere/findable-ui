@@ -6,11 +6,11 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { JSX } from "react";
+import { DownloadIcon } from "../../../../../../contracts/cc/icons/DownloadIcon/downloadIcon";
 import { BUTTON_PRESETS } from "../../../../../../contracts/mui/Button/presets";
 import { bpDown820 } from "../../../../../../styles/common/mixins/breakpoints";
 import { ICON_BUTTON_PROPS } from "../../../../../../styles/common/mui/iconButton";
 import { SVG_ICON_PROPS } from "../../../../../../styles/common/mui/svgIcon";
-import { DownloadIcon } from "../../../../../common/CustomIcon/components/DownloadIcon/downloadIcon";
 import type { DownloadProps } from "./types";
 
 /**

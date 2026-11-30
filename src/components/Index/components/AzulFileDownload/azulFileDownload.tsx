@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import { ComponentProps, JSX, Ref } from "react";
+import { DownloadIcon } from "../../../../contracts/cc/icons/DownloadIcon/downloadIcon";
 import { ICON_BUTTON_PROPS } from "../../../../styles/common/mui/iconButton";
-import { DownloadIcon } from "../../../common/CustomIcon/components/DownloadIcon/downloadIcon";
 import { LoadingIcon } from "../../../common/CustomIcon/components/LoadingIcon/loadingIcon";
 import { StyledIconButton } from "./azulFileDownload.styles";
 import {
