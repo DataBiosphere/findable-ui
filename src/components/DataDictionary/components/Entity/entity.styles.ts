@@ -11,3 +11,9 @@ export const StyledTypography = styled(Typography)`
     margin: 0 16px;
   }
 ` as typeof Typography;
+
+export const StyledDescription = styled(Typography)`
+  ${bpDownSm} {
+    margin: 0 16px;
+  }
+` as typeof Typography;
