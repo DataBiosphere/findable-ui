@@ -6,6 +6,7 @@ import { BUTTON_PRESETS } from "../../../../../../../../contracts/mui/Button/pre
 import { useDownloadStatus } from "../../../../../../../../hooks/useDownloadStatus";
 import { useFileManifestSpreadsheet } from "../../../../../../../../hooks/useFileManifest/useFileManifestSpreadsheet";
 import { ButtonGroup } from "../../../../../../../common/ButtonGroup/buttonGroup";
+import { COPY_OPTIONS } from "../../../../../../../common/CopyToClipboard/constants";
 import {
   ContentCopyIconSmall,
   DownloadIconSmall,
@@ -95,7 +96,7 @@ export const FileManifestSpreadsheet = ({
                             </Button>,
                             <Button
                               key="copy"
-                              onClick={() => copy(spreadsheetUrl)}
+                              onClick={() => copy(spreadsheetUrl, COPY_OPTIONS)}
                             >
                               <ContentCopyIconSmall />
                             </Button>,

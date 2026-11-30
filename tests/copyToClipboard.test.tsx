@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 const copy = jest.fn();
 
@@ -15,6 +15,10 @@ const { ARIA_LABEL } =
 const COPY_STR = "https://example.com/data";
 
 describe("CopyToClipboard", () => {
+  beforeEach(() => {
+    copy.mockClear();
+  });
+
   // MUI copies a string Tooltip title onto the child as aria-label, which would
   // otherwise name the button after the post-copy confirmation ("Link Copied")
   // rather than the action it performs.
@@ -24,5 +28,12 @@ describe("CopyToClipboard", () => {
       screen.getByRole("button", { name: ARIA_LABEL.COPY }),
     ).not.toBeNull();
     expect(screen.queryByRole("button", { name: "Link Copied" })).toBeNull();
+  });
+
+  // copy-to-clipboard 4 shows the prompt fallback only when asked; the literal pins `COPY_OPTIONS` itself.
+  it("should copy the string with the prompt fallback on", () => {
+    render(<CopyToClipboard copyStr={COPY_STR} />);
+    fireEvent.click(screen.getByRole("button", { name: ARIA_LABEL.COPY }));
+    expect(copy).toHaveBeenCalledWith(COPY_STR, { fallbackToPrompt: true });
   });
 });

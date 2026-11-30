@@ -1,5 +1,6 @@
 import copy from "copy-to-clipboard";
 import { JSX, useEffect, useState } from "react";
+import { COPY_OPTIONS } from "../CopyToClipboard/constants";
 import { CodeBlock } from "./code.styles";
 
 /**
@@ -22,7 +23,7 @@ export const Code = ({ className, code }: CodeProps): JSX.Element => {
 
   // Copies code to clipboard and sets copied state to true.
   const onCopyCode = (str: string): void => {
-    copy(str);
+    copy(str, COPY_OPTIONS);
     setCopied(true);
   };
 
