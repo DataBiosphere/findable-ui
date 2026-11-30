@@ -6,15 +6,17 @@ import {
 } from "@mui/material";
 import { flexRender, RowData } from "@tanstack/react-table";
 import { Fragment, JSX, useContext } from "react";
+import { StyledVisuallyHidden } from "../../../common/VisuallyHidden/visuallyHidden.styles";
 import { Tooltip } from "../../../DataDictionary/components/Tooltip/tooltip";
 import {
   getTableCellAlign,
   getTableCellPadding,
 } from "../TableCell/common/utils";
 import { handleToggleSorting } from "../TableFeatures/RowSorting/utils";
+import { SORT_DIRECTION_LABEL } from "./constants";
 import { TableHeadContext } from "./context";
 import { TableHeadProps } from "./types";
-import { isSortDisabled, shouldSortColumn } from "./utils";
+import { getSortDirection, isSortDisabled, shouldSortColumn } from "./utils";
 
 /**
  * Table head, with a header row per header group and a cell per header whose column is not grouped.
@@ -36,11 +38,13 @@ export const TableHead = <T extends RowData>({
             {headerGroup.headers.map(({ column, getContext, id }) => {
               const { columnDef, getIsGrouped, getIsSorted } = column;
               const annotation = columnDef.meta?.annotation;
+              const sortDirection = getSortDirection(column);
               return getIsGrouped() ? null : (
                 <TableCell
                   key={id}
                   align={getTableCellAlign(column)}
                   padding={getTableCellPadding(id)}
+                  sortDirection={sortDirection}
                 >
                   <Tooltip
                     description={annotation?.description}
@@ -57,6 +61,11 @@ export const TableHead = <T extends RowData>({
                         }
                       >
                         {flexRender(columnDef.header, getContext())}
+                        {sortDirection && (
+                          <StyledVisuallyHidden>
+                            {SORT_DIRECTION_LABEL[sortDirection]}
+                          </StyledVisuallyHidden>
+                        )}
                       </TableSortLabel>
                     ) : (
                       flexRender(columnDef.header, getContext())

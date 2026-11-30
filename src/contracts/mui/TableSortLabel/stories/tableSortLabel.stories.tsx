@@ -52,7 +52,15 @@ export const ALL_COMBINATIONS: Story = {
         <TableRow>
           {[true, false].map((active) =>
             DIRECTIONS.map((direction) => (
-              <TableCell key={`${active}-${direction}`}>
+              <TableCell
+                key={`${active}-${direction}`}
+                // One head cell per table carries aria-sort: the active ascending one.
+                sortDirection={
+                  active && direction === TABLE_SORT_LABEL_PROPS.DIRECTION.ASC
+                    ? direction
+                    : undefined
+                }
+              >
                 <TableSortLabel
                   active={active}
                   direction={direction}
