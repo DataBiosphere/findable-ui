@@ -132,6 +132,7 @@
     "yet-another-react-lightbox": "^3.32.2"
   },
   "overrides": {
+    "minimatch@^10": "^11.0.1",
     "nwsapi": "2.2.25"
   },
   "peerDependencies": {
