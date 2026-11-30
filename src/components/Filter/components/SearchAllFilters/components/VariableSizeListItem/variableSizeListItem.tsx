@@ -9,12 +9,12 @@ import { CSSProperties, JSX, useEffect, useRef } from "react";
 import { OnFilterFn } from "../../../../../../hooks/useCategoryFilter";
 import { TYPOGRAPHY_PROPS } from "../../../../../../styles/common/mui/typography";
 import { TEST_IDS } from "../../../../../../tests/testIds";
+import { StyledVisuallyHidden } from "../../../../../common/VisuallyHidden/visuallyHidden.styles";
 import { FilterNoResultsFound } from "../../../FilterNoResultsFound/filterNoResultsFound";
 import { HighlightedLabel } from "../../../HighlightedLabel/highlightedLabel";
 import { Checkbox } from "../../../views/select/components/Checkbox/checkbox";
 import { ITEM_TYPE, SearchAllFiltersDynamicItem } from "../../common/entities";
 import { toggleValue } from "../../common/utils";
-import { StyledCategoryLabel } from "./variableSizeListItem.styles";
 
 interface Props {
   highlighted: boolean;
@@ -89,7 +89,7 @@ export default function VariableSizeListItem({
                 ranges={matchRanges}
                 testId={TEST_IDS.FILTER_TERM}
               />
-              <StyledCategoryLabel>, {categoryLabel}</StyledCategoryLabel>
+              <StyledVisuallyHidden>, {categoryLabel}</StyledVisuallyHidden>
             </>
           }
           secondary={

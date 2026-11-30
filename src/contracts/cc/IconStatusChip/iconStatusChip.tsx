@@ -1,8 +1,9 @@
 import { Fragment, type JSX } from "react";
+import { StyledVisuallyHidden } from "../../../components/common/VisuallyHidden/visuallyHidden.styles";
 import { SVG_ICON_PROPS } from "../../../styles/common/mui/svgIcon";
 import { CHIP_PROPS } from "../../mui/Chip/constants";
 import { STATUS_DISPLAY } from "./constants";
-import { StyledChip, StyledStatusName } from "./iconStatusChip.styles";
+import { StyledChip } from "./iconStatusChip.styles";
 import type { IconStatusChipProps } from "./types";
 
 /**
@@ -32,7 +33,7 @@ export const IconStatusChip = ({
       icon={<Icon color={SVG_ICON_PROPS.COLOR.INHERIT} />}
       label={
         <Fragment>
-          <StyledStatusName>{name}: </StyledStatusName>
+          <StyledVisuallyHidden>{name}: </StyledVisuallyHidden>
           {label}
         </Fragment>
       }

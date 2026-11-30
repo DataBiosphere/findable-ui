@@ -10,6 +10,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { JSX, ReactNode } from "react";
@@ -22,8 +23,15 @@ import {
 import { SearchAllFilters } from "../src/components/Filter/components/SearchAllFilters/searchAllFilters";
 import { SURFACE_TYPE } from "../src/components/Filter/components/surfaces/types";
 import { OnFilterFn } from "../src/hooks/useCategoryFilter";
+import {
+  getEmotionStyles,
+  pickStyles,
+  recordInsertedRules,
+} from "./utils/emotionStyles";
 
 const CATEGORY_VIEWS = [BIOLOGICAL_SEX, GENUS_SPECIES];
+
+recordInsertedRules();
 
 describe("SearchAllFilters keyboard", () => {
   afterEach(() => {
@@ -93,6 +101,30 @@ describe("SearchAllFilters keyboard", () => {
         .getByRole("separator", { hidden: true })
         .closest("[aria-hidden='true']"),
     ).not.toBeNull();
+  });
+
+  it("hides a term's category label on screen", async () => {
+    const user = userEvent.setup();
+    renderSearchAllFilters();
+
+    await user.click(getInput());
+    const option = await screen.findByRole("option", {
+      name: /^Female ?, Biological Sex/,
+    });
+
+    expect(
+      pickStyles(
+        getEmotionStyles(within(option).getByText(", Biological Sex")),
+        "&",
+        ["clip", "height", "overflow", "position", "width"],
+      ),
+    ).toEqual({
+      clip: "rect(0 0 0 0)",
+      height: "1px",
+      overflow: "hidden",
+      position: "absolute",
+      width: "1px",
+    });
   });
 
   it("scrolls the highlighted term into view", async () => {

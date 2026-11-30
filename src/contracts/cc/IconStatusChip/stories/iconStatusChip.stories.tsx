@@ -5,7 +5,7 @@ import { IconStatusChip } from "../iconStatusChip";
 
 const meta = {
   args: {
-    label: "Done",
+    label: "FASTQs",
     status: ICON_STATUS_CHIP_PROPS.STATUS.DONE,
   },
   component: IconStatusChip,
@@ -21,10 +21,10 @@ export const DEFAULT: Story = {};
  * Every status, to check against the Figma component's `status` variants.
  */
 export const ALL_STATUSES: Story = {
-  render: () => (
+  render: (args) => (
     <Stack direction="row" gap={4} padding={4}>
       {Object.values(ICON_STATUS_CHIP_PROPS.STATUS).map((status) => (
-        <IconStatusChip key={status} label={status} status={status} />
+        <IconStatusChip key={status} label={args.label} status={status} />
       ))}
     </Stack>
   ),
