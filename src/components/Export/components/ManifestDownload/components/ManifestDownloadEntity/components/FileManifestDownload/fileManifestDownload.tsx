@@ -7,6 +7,7 @@ import { useDownloadStatus } from "../../../../../../../../hooks/useDownloadStat
 import { useFileManifestDownload } from "../../../../../../../../hooks/useFileManifest/useFileManifestDownload";
 import { useLoginGuard } from "../../../../../../../../providers/loginGuard/hook";
 import { ButtonGroup } from "../../../../../../../common/ButtonGroup/buttonGroup";
+import { COPY_OPTIONS } from "../../../../../../../common/CopyToClipboard/constants";
 import {
   ContentCopyIconSmall,
   DownloadIconSmall,
@@ -98,7 +99,7 @@ export const FileManifestDownload = ({
                             </Button>,
                             <Button
                               key="copy"
-                              onClick={() => copy(manifestURL)}
+                              onClick={() => copy(manifestURL, COPY_OPTIONS)}
                             >
                               <ContentCopyIconSmall />
                             </Button>,

@@ -2,7 +2,7 @@ import { ContentCopyRounded } from "@mui/icons-material";
 import { IconButton, Tooltip } from "@mui/material";
 import copy from "copy-to-clipboard";
 import { JSX, useEffect, useState } from "react";
-import { ARIA_LABEL } from "./constants";
+import { ARIA_LABEL, COPY_OPTIONS } from "./constants";
 
 /**
  * Props for the CopyToClipboard component.
@@ -27,7 +27,7 @@ export const CopyToClipboard = ({
    * @param str - String to copy to clipboard.
    */
   const onCopyToClipboard = (str: string): void => {
-    copy(str);
+    copy(str, COPY_OPTIONS);
     setShowTooltip(true);
   };
 
