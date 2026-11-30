@@ -35,9 +35,8 @@ const disabled = instance.getEnum("state", {
 const label = instance.getString("label");
 
 // MUI shows the delete icon only when the chip has `onDelete`, so the snippet adds a placeholder handler.
-const deleteIcon = instance.getBoolean("deleteIcon")
-  ? instance.getInstanceSwap("deleteIconSwap")
-  : null;
+const onDelete = instance.getEnum("onDelete", { false: false, true: true });
+const deleteIcon = onDelete ? instance.getInstanceSwap("deleteIconSwap") : null;
 let deleteIconCode;
 if (deleteIcon && deleteIcon.type === "INSTANCE") {
   deleteIconCode = deleteIcon.executeTemplate().example;

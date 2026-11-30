@@ -130,6 +130,54 @@ describe("MuiChip theme styles", () => {
     });
   });
 
+  for (const variant of VARIANTS) {
+    for (const size of SIZES) {
+      it(`should fit a ${variant} ${size} removable chip's 16px delete icon inside the chip`, () => {
+        const { root } = renderThemedChipStyles(
+          { ...REMOVABLE, size, variant },
+          THEME,
+        );
+        // 8px, the label, 2px, the icon, then 6px: the icon's -2px margin takes 8px of padding to 6px. An outlined
+        // chip's padding is 1px less, for its border.
+        expect(pickStyles(root, "&", ["gap", "padding"])).toEqual({
+          gap: "2px",
+          padding: variant === CHIP_PROPS.VARIANT.OUTLINED ? "0 7px" : "0 8px",
+        });
+        expect(root["& .MuiChip-label"].padding).toBe("0");
+        // MUI draws a small chip's icon at 16px already; a medium chip's is 22px without DELETABLE.
+        expect(root["& .MuiChip-deleteIcon"]["font-size"]).toBe("16px");
+        expect(root["& .MuiChip-deleteIcon"].margin).toBe("0 -2px 0 0");
+      });
+    }
+  }
+
+  it("should leave a chip without onDelete as it was", () => {
+    const { root } = renderThemedChipStyles(
+      { size: CHIP_PROPS.SIZE.MEDIUM },
+      THEME,
+    );
+    expect(root["&"].gap).toBeUndefined();
+    expect(root["& .MuiChip-label"]).toBeUndefined();
+  });
+
+  it("should leave a removable chip with an avatar as it was", () => {
+    const { root } = renderThemedChipStyles(
+      { ...REMOVABLE, avatar: <span />, size: CHIP_PROPS.SIZE.MEDIUM },
+      THEME,
+    );
+    expect(root["&"].gap).toBeUndefined();
+    expect(root["& .MuiChip-label"]).toBeUndefined();
+  });
+
+  it("should leave a removable chip with an icon as it was", () => {
+    const { root } = renderThemedChipStyles(
+      { ...REMOVABLE, icon: <CloseRounded />, size: CHIP_PROPS.SIZE.MEDIUM },
+      THEME,
+    );
+    expect(root["&"].gap).toBeUndefined();
+    expect(root["& .MuiChip-label"]).toBeUndefined();
+  });
+
   for (const customVariant of CUSTOM_VARIANTS) {
     for (const size of [...SIZES, undefined]) {
       const props = { ...customVariant, size };

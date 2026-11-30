@@ -1,8 +1,9 @@
 import type { Components, Theme } from "@mui/material";
+import type { ChipOwnerState } from "@mui/material/Chip";
 import { FONT } from "../../../styles/common/constants/font";
 import { PALETTE } from "../../../styles/common/constants/palette";
 import { CHIP_PROPS } from "./constants";
-import type { ChipVariant } from "./types";
+import type { ChipStateVariant, ChipVariant } from "./types";
 
 const FLEX_START = "flex-start";
 
@@ -79,6 +80,53 @@ export const COLOR_WARNING: ChipVariant = {
   },
 };
 
+/**
+ * Whether a chip is a plain removable chip: it has `onDelete` and no `icon` or `avatar`, whose MUI margins assume the
+ * label's own padding.
+ * @param props - Variant props.
+ * @param props.ownerState - MUI's owner state; its `onDelete` is a boolean.
+ * @returns True for a plain removable chip.
+ */
+function isPlainRemovable({
+  ownerState,
+}: {
+  ownerState: ChipOwnerState;
+}): boolean {
+  return Boolean(ownerState.onDelete) && !ownerState.icon && !ownerState.avatar;
+}
+
+/**
+ * A plain removable chip's layout, at both sizes, as the Findable-UI library's filter tag draws it: 8px, the label, 2px,
+ * a 16px delete icon, then 6px, the icon's -2px margin (styleOverrides.deleteIcon) taking 8px of padding to 6px.
+ */
+export const DELETABLE: ChipStateVariant = {
+  props: isPlainRemovable,
+  style: {
+    gap: 2,
+    padding: "0 8px",
+    // eslint-disable-next-line sort-keys -- disabling key order for readability
+    "& .MuiChip-deleteIcon": {
+      fontSize: 16,
+    },
+    "& .MuiChip-label": {
+      padding: 0,
+    },
+  },
+};
+
+/**
+ * A plain removable outlined chip's padding: 1px less than `DELETABLE`'s, for the outlined border, so it measures the
+ * same 8px and 6px.
+ */
+export const DELETABLE_OUTLINED: ChipStateVariant = {
+  props: (props): boolean =>
+    isPlainRemovable(props) &&
+    props.ownerState.variant === CHIP_PROPS.VARIANT.OUTLINED,
+  style: {
+    padding: "0 7px",
+  },
+};
+
 export const FILTER_TAG: ChipVariant = {
   props: { variant: "filterTag" },
   style: {
@@ -141,7 +189,7 @@ export const STATUS_DEFAULT: ChipVariant = {
  * MUI's theme merge replaces arrays, so an app overrides one variant by spreading
  * this list and appending its own entry with the same `props`.
  */
-export const CHIP_VARIANTS: ChipVariant[] = [
+export const CHIP_VARIANTS: (ChipStateVariant | ChipVariant)[] = [
   SIZE_SMALL,
   SIZE_MEDIUM,
   COLOR_DEFAULT,
@@ -151,6 +199,8 @@ export const CHIP_VARIANTS: ChipVariant[] = [
   COLOR_SUCCESS,
   COLOR_WARNING,
   COLOR_CAUTION,
+  DELETABLE,
+  DELETABLE_OUTLINED,
   FILTER_TAG,
   N_TAG,
   STATUS,
