@@ -6,6 +6,7 @@ import {
 } from "@mui/material";
 import { flexRender, RowData } from "@tanstack/react-table";
 import { Fragment, JSX, useContext } from "react";
+import { StyledVisuallyHidden } from "../../../common/VisuallyHidden/visuallyHidden.styles";
 import { Tooltip } from "../../../DataDictionary/components/Tooltip/tooltip";
 import {
   getTableCellAlign,
@@ -14,7 +15,6 @@ import {
 import { handleToggleSorting } from "../TableFeatures/RowSorting/utils";
 import { SORT_DIRECTION_LABEL } from "./constants";
 import { TableHeadContext } from "./context";
-import { StyledSortDirection } from "./tableHead.styles";
 import { TableHeadProps } from "./types";
 import { getSortDirection, isSortDisabled, shouldSortColumn } from "./utils";
 
@@ -62,9 +62,9 @@ export const TableHead = <T extends RowData>({
                       >
                         {flexRender(columnDef.header, getContext())}
                         {sortDirection && (
-                          <StyledSortDirection>
+                          <StyledVisuallyHidden>
                             {SORT_DIRECTION_LABEL[sortDirection]}
-                          </StyledSortDirection>
+                          </StyledVisuallyHidden>
                         )}
                       </TableSortLabel>
                     ) : (
