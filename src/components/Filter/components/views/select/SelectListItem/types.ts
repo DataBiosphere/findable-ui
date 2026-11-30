@@ -1,12 +1,13 @@
-import { ComponentProps } from "react";
-import { Checkbox } from "../components/Checkbox/checkbox";
-import { ListItemButton } from "../components/ListItemButton/listItemButton";
-import { ListItemText } from "../components/ListItemText/listItemText";
+import type { ComponentProps, Ref } from "react";
+import type { Checkbox } from "../components/Checkbox/checkbox";
+import type { ListItemButton } from "../components/ListItemButton/listItemButton";
+import type { ListItemText } from "../components/ListItemText/listItemText";
 
 /**
  * Props for the SelectListItem component.
  */
 export interface SelectListItemProps {
+  ref?: Ref<HTMLDivElement>;
   slotProps: SlotProps;
 }
 
