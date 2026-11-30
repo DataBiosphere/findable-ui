@@ -4,8 +4,8 @@ import { Column, RowData, Table } from "@tanstack/react-table";
 /**
  * Returns the sort direction for a column's head cell, which MUI's `TableCell` announces as `aria-sort`.
  * Only the primary sort (sort index 0) is returned, as ARIA puts `aria-sort` on one header at a time; secondary sorts
- * under multi-sort return `false`. When a grouped column is the primary sort, no head cell gets a direction, as grouped
- * columns have no head cell.
+ * under multi-sort return `false`. When the primary sort column has no head cell (it is grouped or hidden), no head
+ * cell gets a direction.
  * @param column - Column.
  * @returns The column's sort direction when it is the primary sort; otherwise, `false`.
  */

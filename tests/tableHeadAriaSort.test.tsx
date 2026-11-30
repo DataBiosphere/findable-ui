@@ -62,44 +62,64 @@ function SortableHead({
 }
 
 /**
- * Returns each column header's name and `aria-sort`, in column order.
- * @returns Header names mapped to their `aria-sort`, or null when unset.
+ * Returns each column header's `aria-sort`, in column order.
+ * @returns Each header's `aria-sort`, or null when unset.
  */
-function getAriaSorts(): Record<string, string | null> {
-  return Object.fromEntries(
-    screen
-      .getAllByRole("columnheader")
-      .map((th) => [th.textContent, th.getAttribute("aria-sort")]),
-  );
+function getAriaSorts(): (string | null)[] {
+  return screen
+    .getAllByRole("columnheader")
+    .map((th) => th.getAttribute("aria-sort"));
 }
 
 describe("TableHead aria-sort", () => {
   it("sets aria-sort on no header when nothing is sorted", () => {
     render(<SortableHead />);
-    expect(getAriaSorts()).toEqual({ Name: null, Organism: null });
+    expect(getAriaSorts()).toEqual([null, null]);
   });
 
   it("sets aria-sort on the sorted header to match the sort, and moves it with the sort", () => {
     render(<SortableHead />);
     fireEvent.click(screen.getByRole("button", { name: "Name" }));
-    expect(getAriaSorts()).toEqual({ Name: "ascending", Organism: null });
-    fireEvent.click(screen.getByRole("button", { name: "Name" }));
-    expect(getAriaSorts()).toEqual({ Name: "descending", Organism: null });
+    expect(getAriaSorts()).toEqual(["ascending", null]);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Name sorted ascending" }),
+    );
+    expect(getAriaSorts()).toEqual(["descending", null]);
     fireEvent.click(screen.getByRole("button", { name: "Organism" }));
-    expect(getAriaSorts()).toEqual({ Name: null, Organism: "ascending" });
+    expect(getAriaSorts()).toEqual([null, "ascending"]);
   });
 
-  it("sets aria-sort on the primary sort only under multi-sort", () => {
+  // The sort label's hidden text announces the sort when the label is focused.
+  it("names the primary sort's label with its direction, and no other label", () => {
+    render(<SortableHead />);
+    fireEvent.click(screen.getByRole("button", { name: "Name" }));
+    expect(
+      screen.getByRole("button", { name: "Name sorted ascending" }),
+    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Organism" })).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Name sorted ascending" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Name sorted descending" }),
+    ).toBeTruthy();
+  });
+
+  it("sets aria-sort and the label's direction on the primary sort only under multi-sort", () => {
     render(<SortableHead />);
     fireEvent.click(screen.getByRole("button", { name: "Organism" }));
     fireEvent.click(screen.getByRole("button", { name: "Name" }), {
       shiftKey: true,
     });
-    expect(getAriaSorts()).toEqual({ Name: null, Organism: "ascending" });
+    expect(getAriaSorts()).toEqual([null, "ascending"]);
+    expect(screen.getByRole("button", { name: "Name" })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Organism sorted ascending" }),
+    ).toBeTruthy();
   });
 
   // The grouped column is the primary sort and has no header cell.
-  it("sets aria-sort on no header while the grouped column is the primary sort", () => {
+  it("sets aria-sort and the label's direction on no header while the grouped column is the primary sort", () => {
     render(
       <SortableHead
         initialState={{
@@ -111,7 +131,8 @@ describe("TableHead aria-sort", () => {
         }}
       />,
     );
-    expect(getAriaSorts()).toEqual({ Name: null });
+    expect(getAriaSorts()).toEqual([null]);
+    expect(screen.getByRole("button", { name: "Name" })).toBeTruthy();
   });
 
   it("sets aria-sort on the sorted head cells of the mui/TableCell stories", () => {

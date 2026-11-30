@@ -12,7 +12,9 @@ import {
   getTableCellPadding,
 } from "../TableCell/common/utils";
 import { handleToggleSorting } from "../TableFeatures/RowSorting/utils";
+import { SORT_DIRECTION_LABEL } from "./constants";
 import { TableHeadContext } from "./context";
+import { StyledSortDirection } from "./tableHead.styles";
 import { TableHeadProps } from "./types";
 import { getSortDirection, isSortDisabled, shouldSortColumn } from "./utils";
 
@@ -36,12 +38,13 @@ export const TableHead = <T extends RowData>({
             {headerGroup.headers.map(({ column, getContext, id }) => {
               const { columnDef, getIsGrouped, getIsSorted } = column;
               const annotation = columnDef.meta?.annotation;
+              const sortDirection = getSortDirection(column);
               return getIsGrouped() ? null : (
                 <TableCell
                   key={id}
                   align={getTableCellAlign(column)}
                   padding={getTableCellPadding(id)}
-                  sortDirection={getSortDirection(column)}
+                  sortDirection={sortDirection}
                 >
                   <Tooltip
                     description={annotation?.description}
@@ -58,6 +61,11 @@ export const TableHead = <T extends RowData>({
                         }
                       >
                         {flexRender(columnDef.header, getContext())}
+                        {sortDirection && (
+                          <StyledSortDirection>
+                            {SORT_DIRECTION_LABEL[sortDirection]}
+                          </StyledSortDirection>
+                        )}
                       </TableSortLabel>
                     ) : (
                       flexRender(columnDef.header, getContext())
