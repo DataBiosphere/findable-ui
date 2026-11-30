@@ -54,7 +54,7 @@ export const ALL_COMBINATIONS: Story = {
         <Table key={size} size={size}>
           <TableHead>
             <TableRow>
-              <TableCell>
+              <TableCell sortDirection={TABLE_SORT_LABEL_PROPS.DIRECTION.DESC}>
                 <TableSortLabel
                   active
                   direction={TABLE_SORT_LABEL_PROPS.DIRECTION.DESC}

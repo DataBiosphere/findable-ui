@@ -14,7 +14,7 @@ import {
 import { handleToggleSorting } from "../TableFeatures/RowSorting/utils";
 import { TableHeadContext } from "./context";
 import { TableHeadProps } from "./types";
-import { isSortDisabled, shouldSortColumn } from "./utils";
+import { getSortDirection, isSortDisabled, shouldSortColumn } from "./utils";
 
 /**
  * Table head, with a header row per header group and a cell per header whose column is not grouped.
@@ -41,6 +41,7 @@ export const TableHead = <T extends RowData>({
                   key={id}
                   align={getTableCellAlign(column)}
                   padding={getTableCellPadding(id)}
+                  sortDirection={getSortDirection(column)}
                 >
                   <Tooltip
                     description={annotation?.description}
