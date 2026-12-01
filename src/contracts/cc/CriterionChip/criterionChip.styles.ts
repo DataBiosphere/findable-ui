@@ -5,7 +5,8 @@ import { PALETTE } from "../../../styles/common/constants/palette";
 import type { StyledChipProps } from "./types";
 
 // Sets every style the chip draws with, its focus ring and focused background included, so no change to the theme's
-// MuiChip can change it.
+// MuiChip can change it. The layout follows the Findable-UI library's Tag (node 8578:832): 8px, the label, an 8px gap, a
+// 16px close icon, then 4px, the icon's -4px margin taking 8px of padding to 4px.
 export const StyledChip = styled(Chip, {
   shouldForwardProp: (prop) => prop !== "isClickable",
 })<StyledChipProps>`
@@ -16,7 +17,7 @@ export const StyledChip = styled(Chip, {
   cursor: ${({ isClickable }): string => (isClickable ? "pointer" : "default")};
   flex: none;
   font: ${FONT.BODY_SMALL_400};
-  gap: 4px;
+  gap: 8px;
   height: 24px;
   justify-self: flex-start;
   padding: 0 8px;
