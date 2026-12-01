@@ -6,18 +6,18 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 50
+    open-pull-requests-limit: 100
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 50
+    open-pull-requests-limit: 100
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 50
+    open-pull-requests-limit: 100
