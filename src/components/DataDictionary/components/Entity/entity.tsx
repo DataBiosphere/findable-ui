@@ -1,4 +1,4 @@
-import { Grid, Typography } from "@mui/material";
+import { Grid } from "@mui/material";
 import { RowData } from "@tanstack/react-table";
 import { JSX } from "react";
 import { Attribute } from "../../../../common/entities";
@@ -6,7 +6,7 @@ import { TYPOGRAPHY_PROPS } from "../../../../styles/common/mui/typography";
 import { AnchorLink } from "../../../common/AnchorLink/anchorLink";
 import { Table } from "../Table/table";
 import { GRID_PROPS } from "./constants";
-import { StyledTypography } from "./entity.styles";
+import { StyledDescription, StyledTypography } from "./entity.styles";
 import { EntityProps } from "./types";
 import { getClassMeta } from "./utils";
 
@@ -43,13 +43,13 @@ export const Entity = <T extends RowData = Attribute>({
           {cls.title} <AnchorLink anchorLink={classKey} label={cls.title} />
         </StyledTypography>
         {cls.description && (
-          <Typography
+          <StyledDescription
             color={TYPOGRAPHY_PROPS.COLOR.INK_LIGHT}
             component="div"
             variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400_2_LINES}
           >
             {cls.description}
-          </Typography>
+          </StyledDescription>
         )}
       </Grid>
       {/* Class attributes table */}
