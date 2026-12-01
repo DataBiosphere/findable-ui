@@ -10,7 +10,7 @@ echo 'Checking findable-ui'
 command -v gitleaks >/dev/null 2>&1 ||
 (
     echo '🤔 gitleaks is required to commit: brew install gitleaks';
-    exit 1;
+    false;
 )
 gitleaks git --pre-commit --redact --staged --verbose
 
