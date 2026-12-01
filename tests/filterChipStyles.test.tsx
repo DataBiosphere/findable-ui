@@ -31,6 +31,21 @@ const OverriddenFilterChip = styled(FilterChip)`
 
 const THEME = createAppTheme();
 
+// A theme that changes a primary removable chip's colours and focused background, so FilterChip's own rules show.
+const PRIMARY_OVERRIDE_THEME = createAppTheme({
+  components: {
+    MuiChip: {
+      styleOverrides: {
+        colorPrimary: {
+          backgroundColor: OVERRIDE_COLOR,
+          color: OVERRIDE_COLOR,
+        },
+        root: { "&.Mui-focusVisible": { backgroundColor: OVERRIDE_COLOR } },
+      },
+    },
+  },
+});
+
 recordInsertedRules();
 
 /**
@@ -105,9 +120,8 @@ describe("FilterChip styles", () => {
     );
   });
 
-  it("should draw its own primary colours", () => {
-    // Under MUI's default theme, whose default chip colour is grey.
-    const { root } = renderFilterChipStyles(MUI_THEME);
+  it("should keep its primary colours when the theme's MuiChip changes them", () => {
+    const { root } = renderFilterChipStyles(PRIMARY_OVERRIDE_THEME);
     expect(pickStyles(root, "&", ["background-color", "color"])).toEqual({
       "background-color": "var(--palette-primary-main)",
       color: "var(--palette-primary-contrastText)",
@@ -125,10 +139,8 @@ describe("FilterChip styles", () => {
     });
   });
 
-  it("should darken its background on keyboard focus", () => {
-    // Under MUI's default theme, whose focusVisible background for a default-colour removable chip is
-    // palette.action.selected.
-    const { root } = renderFilterChipStyles(MUI_THEME);
+  it("should keep its darker background on keyboard focus when the theme's MuiChip changes it", () => {
+    const { root } = renderFilterChipStyles(PRIMARY_OVERRIDE_THEME);
     expect(root["&.Mui-focusVisible"]["background-color"]).toBe(
       "var(--palette-primary-dark)",
     );
@@ -151,7 +163,7 @@ describe("FilterChip styles", () => {
   });
 
   it("should keep the close icon's colour on hover", () => {
-    // Under MUI's default theme, which fades a default-colour chip's close icon and changes it on hover.
+    // Under MUI's default theme, which fades a primary chip's close icon and changes it on hover.
     const { root } = renderFilterChipStyles(MUI_THEME);
     expect(root["& .MuiChip-deleteIcon"].color).toBe("inherit");
     expect(root["& .MuiChip-deleteIcon:hover"].color).toBe("inherit");
@@ -205,18 +217,6 @@ describe("FilterChip styles", () => {
 });
 
 describe("FilterChip color, size and variant", () => {
-  it("should render at MUI's medium size when the theme's MuiChip default is small", () => {
-    // findable-ui's theme defaults MuiChip to small; FilterChip's own styles draw the same at either size, so the class
-    // is the only sign of the size it fixes.
-    const { container } = render(
-      <ThemeProvider theme={THEME}>
-        <FilterChip label={LABEL} onClick={noop} onDelete={noop} />
-      </ThemeProvider>,
-    );
-    const root = container.querySelector(".MuiChip-root") as Element;
-    expect(root.classList.contains("MuiChip-sizeMedium")).toBe(true);
-  });
-
   // Every size and variant MUI has, so a change to either shows whichever one FilterChip would otherwise get.
   for (const size of [CHIP_PROPS.SIZE.SMALL, CHIP_PROPS.SIZE.MEDIUM]) {
     for (const variant of [
@@ -244,14 +244,14 @@ describe("FilterChip color, size and variant", () => {
   it("should keep its styles when a color is passed in", () => {
     // The props type leaves color out; an untyped caller could still pass it.
     expect(
-      renderFilterChipStyles(THEME, { color: CHIP_PROPS.COLOR.PRIMARY }),
+      renderFilterChipStyles(THEME, { color: CHIP_PROPS.COLOR.SUCCESS }),
     ).toEqual(renderFilterChipStyles(THEME));
   });
 
   it("should keep its styles when the theme's MuiChip default color changes", () => {
     const theme = createAppTheme({
       components: {
-        MuiChip: { defaultProps: { color: CHIP_PROPS.COLOR.PRIMARY } },
+        MuiChip: { defaultProps: { color: CHIP_PROPS.COLOR.SUCCESS } },
       },
     });
     expect(renderFilterChipStyles(theme)).toEqual(

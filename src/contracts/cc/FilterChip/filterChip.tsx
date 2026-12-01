@@ -21,9 +21,9 @@ export const FilterChip = (props: FilterChipProps): JSX.Element => (
     {...props}
     // After the spread, so neither a passed prop nor a change to the theme's MuiChip defaultProps can change the
     // chip's clickability, colour, delete icon, size or variant. Not clickable, so its `onClick` adds no hover or
-    // pressed styles; its styles set the pointer cursor and the primary colours.
+    // pressed styles; its styles set the pointer cursor, and its primary colours too, so the theme's can't change them.
     clickable={false}
-    color={CHIP_PROPS.COLOR.DEFAULT}
+    color={CHIP_PROPS.COLOR.PRIMARY}
     deleteIcon={<CloseRounded color={SVG_ICON_PROPS.COLOR.INHERIT} />}
     size={CHIP_PROPS.SIZE.MEDIUM}
     variant={CHIP_PROPS.VARIANT.FILLED}
