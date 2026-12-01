@@ -6,6 +6,14 @@ echo '🏗️👷 Checking your project before committing'
 
 echo 'Checking findable-ui'
 
+# Scan the staged changes for secrets
+command -v gitleaks >/dev/null 2>&1 ||
+(
+    echo '🤔 gitleaks is required to commit: brew install gitleaks';
+    exit 1;
+)
+gitleaks git --pre-commit --redact --staged --verbose
+
 # Check Prettier
 npm run check-format ||
 (

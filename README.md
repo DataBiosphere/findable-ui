@@ -237,6 +237,10 @@ With Next 16 and the current dep graph, this override is no longer doing useful 
 
 If your consumer carries this override, remove the block from `package.json` and run `npm install` to refresh the lockfile. Expect `npm warn deprecated` warnings for `glob@7.x` (the maintainer marks pre-v9 as deprecated) and `inflight@1.0.6` (re-introduced via Jest 29's transitive chain). Both are warnings, not build/CI failures.
 
+## Development setup
+
+Install gitleaks 8.20.0 or newer, which the pre-commit hook requires: `brew install gitleaks` (other platforms: see the [gitleaks install instructions](https://github.com/gitleaks/gitleaks#installing)).
+
 ## Test coverage
 
 - `npm run test:coverage` runs the Jest tests with coverage, writes the report
