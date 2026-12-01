@@ -15,10 +15,13 @@ exports[`MuiChip theme styles should keep the filled caution medium removable di
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
     },
     "& .MuiChip-deleteIcon:active": {
@@ -26,6 +29,9 @@ exports[`MuiChip theme styles should keep the filled caution medium removable di
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-contrastText)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -57,10 +63,13 @@ exports[`MuiChip theme styles should keep the filled caution medium removable st
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
     },
     "& .MuiChip-deleteIcon:active": {
@@ -68,6 +77,9 @@ exports[`MuiChip theme styles should keep the filled caution medium removable st
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-contrastText)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -131,7 +143,9 @@ exports[`MuiChip theme styles should keep the filled caution small removable dis
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
@@ -142,6 +156,9 @@ exports[`MuiChip theme styles should keep the filled caution small removable dis
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-contrastText)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -173,7 +190,9 @@ exports[`MuiChip theme styles should keep the filled caution small removable sty
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
@@ -184,6 +203,9 @@ exports[`MuiChip theme styles should keep the filled caution small removable sty
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-contrastText)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -247,11 +269,17 @@ exports[`MuiChip theme styles should keep the filled default medium removable di
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -276,11 +304,17 @@ exports[`MuiChip theme styles should keep the filled default medium removable st
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -331,11 +365,16 @@ exports[`MuiChip theme styles should keep the filled default small removable dis
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -360,11 +399,16 @@ exports[`MuiChip theme styles should keep the filled default small removable sty
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -415,11 +459,17 @@ exports[`MuiChip theme styles should keep the filled error medium removable disa
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -444,11 +494,17 @@ exports[`MuiChip theme styles should keep the filled error medium removable styl
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -499,11 +555,16 @@ exports[`MuiChip theme styles should keep the filled error small removable disab
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -528,11 +589,16 @@ exports[`MuiChip theme styles should keep the filled error small removable style
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -583,11 +649,17 @@ exports[`MuiChip theme styles should keep the filled info medium removable disab
       "color": "var(--palette-info-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -612,11 +684,17 @@ exports[`MuiChip theme styles should keep the filled info medium removable style
       "color": "var(--palette-info-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -667,11 +745,16 @@ exports[`MuiChip theme styles should keep the filled info small removable disabl
       "color": "var(--palette-info-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -696,11 +779,16 @@ exports[`MuiChip theme styles should keep the filled info small removable styles
       "color": "var(--palette-info-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -750,11 +838,17 @@ exports[`MuiChip theme styles should keep the filled primary medium removable di
       "color": "var(--palette-common-white)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -778,11 +872,17 @@ exports[`MuiChip theme styles should keep the filled primary medium removable st
       "color": "var(--palette-common-white)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -831,11 +931,16 @@ exports[`MuiChip theme styles should keep the filled primary small removable dis
       "color": "var(--palette-common-white)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -859,11 +964,16 @@ exports[`MuiChip theme styles should keep the filled primary small removable sty
       "color": "var(--palette-common-white)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -913,11 +1023,17 @@ exports[`MuiChip theme styles should keep the filled success medium removable di
       "color": "var(--palette-success-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -942,11 +1058,17 @@ exports[`MuiChip theme styles should keep the filled success medium removable st
       "color": "var(--palette-success-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -997,11 +1119,16 @@ exports[`MuiChip theme styles should keep the filled success small removable dis
       "color": "var(--palette-success-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1026,11 +1153,16 @@ exports[`MuiChip theme styles should keep the filled success small removable sty
       "color": "var(--palette-success-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1081,11 +1213,17 @@ exports[`MuiChip theme styles should keep the filled warning medium removable di
       "color": "var(--palette-warning-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1110,11 +1248,17 @@ exports[`MuiChip theme styles should keep the filled warning medium removable st
       "color": "var(--palette-warning-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1165,11 +1309,16 @@ exports[`MuiChip theme styles should keep the filled warning small removable dis
       "color": "var(--palette-warning-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1194,11 +1343,16 @@ exports[`MuiChip theme styles should keep the filled warning small removable sty
       "color": "var(--palette-warning-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 8px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1444,10 +1598,13 @@ exports[`MuiChip theme styles should keep the outlined caution medium removable 
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
     },
     "& .MuiChip-deleteIcon:active": {
@@ -1455,6 +1612,9 @@ exports[`MuiChip theme styles should keep the outlined caution medium removable 
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-main)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -1490,10 +1650,13 @@ exports[`MuiChip theme styles should keep the outlined caution medium removable 
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
     },
     "& .MuiChip-deleteIcon:active": {
@@ -1501,6 +1664,9 @@ exports[`MuiChip theme styles should keep the outlined caution medium removable 
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-main)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -1575,7 +1741,9 @@ exports[`MuiChip theme styles should keep the outlined caution small removable d
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
@@ -1586,6 +1754,9 @@ exports[`MuiChip theme styles should keep the outlined caution small removable d
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-main)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -1621,7 +1792,9 @@ exports[`MuiChip theme styles should keep the outlined caution small removable s
       "color": "var(--palette-caution-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
@@ -1632,6 +1805,9 @@ exports[`MuiChip theme styles should keep the outlined caution small removable s
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "var(--palette-caution-main)",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-caution-dark)",
@@ -1705,11 +1881,17 @@ exports[`MuiChip theme styles should keep the outlined default medium removable 
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1734,11 +1916,17 @@ exports[`MuiChip theme styles should keep the outlined default medium removable 
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1789,11 +1977,16 @@ exports[`MuiChip theme styles should keep the outlined default small removable d
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1818,11 +2011,16 @@ exports[`MuiChip theme styles should keep the outlined default small removable s
       "color": "var(--palette-ink-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1873,11 +2071,17 @@ exports[`MuiChip theme styles should keep the outlined error medium removable di
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1902,11 +2106,17 @@ exports[`MuiChip theme styles should keep the outlined error medium removable st
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1957,11 +2167,16 @@ exports[`MuiChip theme styles should keep the outlined error small removable dis
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -1986,11 +2201,16 @@ exports[`MuiChip theme styles should keep the outlined error small removable sty
       "color": "var(--palette-alert-main)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2040,11 +2260,17 @@ exports[`MuiChip theme styles should keep the outlined info medium removable dis
       "background-color": "var(--palette-info-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2068,11 +2294,17 @@ exports[`MuiChip theme styles should keep the outlined info medium removable sty
       "background-color": "var(--palette-info-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2121,11 +2353,16 @@ exports[`MuiChip theme styles should keep the outlined info small removable disa
       "background-color": "var(--palette-info-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2149,11 +2386,16 @@ exports[`MuiChip theme styles should keep the outlined info small removable styl
       "background-color": "var(--palette-info-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2201,11 +2443,17 @@ exports[`MuiChip theme styles should keep the outlined primary medium removable 
       "-webkit-flex": "none",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2228,11 +2476,17 @@ exports[`MuiChip theme styles should keep the outlined primary medium removable 
       "-webkit-flex": "none",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2279,11 +2533,16 @@ exports[`MuiChip theme styles should keep the outlined primary small removable d
       "-webkit-flex": "none",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2306,11 +2565,16 @@ exports[`MuiChip theme styles should keep the outlined primary small removable s
       "-webkit-flex": "none",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2358,11 +2622,17 @@ exports[`MuiChip theme styles should keep the outlined success medium removable 
       "background-color": "var(--palette-success-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2386,11 +2656,17 @@ exports[`MuiChip theme styles should keep the outlined success medium removable 
       "background-color": "var(--palette-success-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2439,11 +2715,16 @@ exports[`MuiChip theme styles should keep the outlined success small removable d
       "background-color": "var(--palette-success-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2467,11 +2748,16 @@ exports[`MuiChip theme styles should keep the outlined success small removable s
       "background-color": "var(--palette-success-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2520,11 +2806,17 @@ exports[`MuiChip theme styles should keep the outlined warning medium removable 
       "background-color": "var(--palette-warning-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2548,11 +2840,17 @@ exports[`MuiChip theme styles should keep the outlined warning medium removable 
       "background-color": "var(--palette-warning-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "24px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
+      "font-size": "16px",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2601,11 +2899,16 @@ exports[`MuiChip theme styles should keep the outlined warning small removable d
       "background-color": "var(--palette-warning-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",
@@ -2629,11 +2932,16 @@ exports[`MuiChip theme styles should keep the outlined warning small removable s
       "background-color": "var(--palette-warning-light)",
       "flex": "none",
       "font-family": "Inter",
+      "gap": "2px",
       "height": "20px",
+      "padding": "0 7px",
     },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-label": {
+      "padding": "0",
     },
     "&:focus-visible": {
       "outline": "2px solid var(--palette-primary-main)",

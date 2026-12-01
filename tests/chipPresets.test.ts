@@ -18,8 +18,10 @@ describe("CHIP_PRESETS", () => {
     (_, preset) => {
       // As MUI matches a variant: every prop the entry names has the preset's value. Size and variant are not checked
       // unless the entry names them.
+      // Entries matched by a callback on MUI's owner state, such as DELETABLE, name no prop values, so they're skipped.
       const styled = CHIP_VARIANTS.some(
         ({ props }) =>
+          typeof props !== "function" &&
           props.color === preset.color &&
           Object.entries(props).every(
             ([key, value]) => preset[key as keyof typeof preset] === value,

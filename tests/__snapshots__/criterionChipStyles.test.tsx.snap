@@ -18,7 +18,7 @@ exports[`CriterionChip styles should keep its styles 1`] = `
       "cursor": "default",
       "flex": "none",
       "font": "var(--font-body-small-400)",
-      "gap": "4px",
+      "gap": "8px",
       "height": "24px",
       "justify-self": "flex-start",
       "padding": "0 8px",
