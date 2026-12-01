@@ -3,8 +3,7 @@ import type {
   ListProps as MListProps,
 } from "@mui/material";
 import {
-  forwardRef,
-  JSX,
+  type JSX,
   type SyntheticEvent,
   useCallback,
   useMemo,
@@ -36,36 +35,40 @@ import { useAutocomplete } from "./context/hook";
 import { useHighlight } from "./hooks/UseHighlight/hook";
 import { useListFocus } from "./hooks/UseListFocus/hook";
 import { StyledAutocomplete } from "./searchAllFilters.styles";
-import { SearchAllFiltersProps } from "./types";
+import type { SearchAllFiltersProps } from "./types";
 
-const Listbox = forwardRef<HTMLUListElement, MListProps>(
-  function Listbox(props, ref): JSX.Element {
-    props = Object.assign({}, props, {
-      "aria-multiselectable": true,
-      children: undefined, // Content is controlled by VariableSizeList
-    });
-    const {
-      filteredItems,
-      highlightedIndex,
-      onFilter,
-      optionIdPrefix,
-      searchTerm,
-      surfaceType,
-    } = useAutocomplete();
-    return (
-      <VariableSizeList
-        autocompleteListProps={props}
-        filteredItems={filteredItems}
-        highlightedIndex={highlightedIndex}
-        onFilter={onFilter}
-        optionIdPrefix={optionIdPrefix}
-        ref={ref}
-        searchTerm={searchTerm}
-        surfaceType={surfaceType}
-      />
-    );
-  },
-);
+/**
+ * Listbox slot of the search all filters autocomplete: a multiselectable list whose content is the virtualized list of the matching values.
+ * @param props - Mui Autocomplete listbox props, applied to the list; its children are ignored.
+ * @param props.ref - Ref forwarded to the list element; Mui Autocomplete's listbox ref arrives here.
+ * @returns The virtualized list.
+ */
+const Listbox = ({ ref, ...props }: MListProps): JSX.Element => {
+  props = Object.assign({}, props, {
+    "aria-multiselectable": true,
+    children: undefined, // Content is controlled by VariableSizeList
+  });
+  const {
+    filteredItems,
+    highlightedIndex,
+    onFilter,
+    optionIdPrefix,
+    searchTerm,
+    surfaceType,
+  } = useAutocomplete();
+  return (
+    <VariableSizeList
+      autocompleteListProps={props}
+      filteredItems={filteredItems}
+      highlightedIndex={highlightedIndex}
+      onFilter={onFilter}
+      optionIdPrefix={optionIdPrefix}
+      ref={ref}
+      searchTerm={searchTerm}
+      surfaceType={surfaceType}
+    />
+  );
+};
 
 /**
  * Search all filters: an autocomplete searching the values of all select categories, listing the matches in a virtualized list grouped by category.
