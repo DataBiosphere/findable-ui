@@ -1,8 +1,8 @@
 import styled from "@emotion/styled";
+import type { SvgIconProps } from "@mui/material";
 import { type Theme, ThemeProvider } from "@mui/material";
 import { render } from "@testing-library/react";
 import type { ComponentType } from "react";
-import type { CustomSVGIconProps } from "../src/components/common/CustomIcon/common/entities";
 import { ErrorIcon } from "../src/contracts/cc/icons/ErrorIcon/errorIcon";
 import { InProgressIcon } from "../src/contracts/cc/icons/InProgressIcon/inProgressIcon";
 import { PartiallyCompleteIcon } from "../src/contracts/cc/icons/PartiallyCompleteIcon/partiallyCompleteIcon";
@@ -32,7 +32,7 @@ const STATUS = ICON_STATUS_CHIP_PROPS.STATUS;
 const EXPECTED: Record<
   IconStatus,
   {
-    Icon: ComponentType<CustomSVGIconProps>;
+    Icon: ComponentType<SvgIconProps>;
     color: StatusChipColor;
     colorClass: string;
     name: string;

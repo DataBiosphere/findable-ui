@@ -1,7 +1,7 @@
 import { RowData } from "@tanstack/react-table";
 import { JSX } from "react";
+import { DownloadIcon } from "../../../../../contracts/cc/icons/DownloadIcon/downloadIcon";
 import { BUTTON_PRESETS } from "../../../../../contracts/mui/Button/presets";
-import { DownloadIcon } from "../../../../common/CustomIcon/components/DownloadIcon/downloadIcon";
 import { StyledButton } from "./tableDownload.styles";
 import { TableDownloadProps } from "./types";
 

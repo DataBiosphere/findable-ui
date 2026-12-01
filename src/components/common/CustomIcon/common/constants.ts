@@ -1,6 +1,6 @@
 import { ReactElement } from "react";
+import { DownloadIcon } from "../../../../contracts/cc/icons/DownloadIcon/downloadIcon";
 import { ContentCopyIcon } from "../components/ContentCopyIcon/contentCopyIcon";
-import { DownloadIcon } from "../components/DownloadIcon/downloadIcon";
 import { InventoryIcon } from "../components/InventoryIcon/inventoryIcon";
 import { CustomSVGIconProps } from "./entities";
 
