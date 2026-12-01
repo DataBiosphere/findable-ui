@@ -1,0 +1,31 @@
+import { CloseRounded } from "@mui/icons-material";
+import type { JSX } from "react";
+import { SVG_ICON_PROPS } from "../../../styles/common/mui/svgIcon";
+import { CHIP_PROPS } from "../../mui/Chip/constants";
+import { StyledChip } from "./filterChip.styles";
+import type { FilterChipProps } from "./types";
+
+/**
+ * A selected filter, drawn as a primary MUI `Chip` with a close icon. Clicking the chip or its close icon removes the
+ * filter, as do the Backspace and Delete keys. It sets every style itself, so a change to the theme's MuiChip can't
+ * change how it looks. Its colour, size, variant and delete icon are fixed. `className` and `ref` reach the chip's
+ * root, so a tooltip can anchor to it and an app can restyle one chip with `styled(FilterChip)`.
+ * @param props - Filter chip props.
+ * @param props.label - Label, any node.
+ * @param props.onClick - Removes the filter when the chip is clicked.
+ * @param props.onDelete - Removes the filter; the chip's close icon calls it, as do the Backspace and Delete keys.
+ * @returns The filter chip.
+ */
+export const FilterChip = (props: FilterChipProps): JSX.Element => (
+  <StyledChip
+    {...props}
+    // After the spread, so neither a passed prop nor a change to the theme's MuiChip defaultProps can change the
+    // chip's clickability, colour, delete icon, size or variant. Not clickable, so its `onClick` adds no hover or
+    // pressed styles; its styles set the pointer cursor and the primary colours.
+    clickable={false}
+    color={CHIP_PROPS.COLOR.DEFAULT}
+    deleteIcon={<CloseRounded color={SVG_ICON_PROPS.COLOR.INHERIT} />}
+    size={CHIP_PROPS.SIZE.MEDIUM}
+    variant={CHIP_PROPS.VARIANT.FILLED}
+  />
+);
