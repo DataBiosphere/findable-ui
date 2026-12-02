@@ -15,5 +15,6 @@ export const StatusChipCell = ({
 }: StatusChipCellProps): JSX.Element | null => {
   const props = getValue();
   if (!props) return null;
-  return <StatusChip className={className} {...props} />;
+  // The cell's class goes last, so it wins over a `className` an untyped or wider getter value still carries.
+  return <StatusChip {...props} className={className} />;
 };

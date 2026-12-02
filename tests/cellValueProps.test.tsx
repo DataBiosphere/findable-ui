@@ -165,6 +165,24 @@ describe("StatusChipCell", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("applies the cell's className over one in the getter's value", () => {
+    // `Omit` doesn't stop a wider value, such as full `StatusChipProps`, carrying a `className`.
+    const value: StatusChipProps = {
+      className: "getter-class",
+      color: STATUS_CHIP_PROPS.COLOR.SUCCESS,
+      label: ROW.label,
+    };
+    const { container } = render(
+      <StatusChipCell
+        className="cell-class"
+        getValue={(): StatusChipProps => value}
+      />,
+    );
+    const chip = container.querySelector(".MuiChip-root");
+    expect(chip).toHaveClass("cell-class");
+    expect(chip).not.toHaveClass("getter-class");
+  });
+
   it("type-checks as a TanStack column cell", () => {
     // `npm run test-compile` enforces this; the expectation only keeps the column in use.
     const column: ColumnDef<Row, StatusChipProps | null> = {
