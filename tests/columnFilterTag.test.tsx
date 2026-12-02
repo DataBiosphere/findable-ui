@@ -47,6 +47,15 @@ describe("ColumnFilterTag", () => {
     expect(screen.getByText("Brain")).toBeTruthy();
     expect(screen.getByText("Lung")).toBeTruthy();
   });
+  it("should name each chip as removing its filter value", () => {
+    renderColumnFilterTag();
+    expect(
+      screen.getByRole("button", { name: "Remove filter: Brain" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Remove filter: Lung" }),
+    ).toBeTruthy();
+  });
 
   it("should pass its className to each chip", () => {
     renderColumnFilterTag("tag");
