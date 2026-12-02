@@ -51,20 +51,36 @@ const CUSTOM_VARIANTS: Partial<ChipProps>[] = [
 recordInsertedRules();
 
 /**
- * Describes each chip in the rendered DOM by its label and whether it is removable and disabled.
+ * Describes each chip in the rendered DOM by the variant, colour and size MUI drew it with, read from its classes, and
+ * whether it is removable and disabled. Reading the classes, not the label, pins the props the story passes.
  * @param container - Element the chips rendered into.
- * @returns E.g. "Removable removable disabled", one entry per chip in DOM order.
+ * @returns E.g. "outlined primary small removable disabled", one entry per chip in DOM order.
  */
 function describeChips(container: HTMLElement): string[] {
   return Array.from(container.querySelectorAll(".MuiChip-root")).map((chip) =>
     [
-      chip.textContent,
+      VARIANTS.find((variant) => chip.classList.contains(`MuiChip-${variant}`)),
+      getClassValue(chip, "MuiChip-color"),
+      getClassValue(chip, "MuiChip-size"),
       chip.querySelector(".MuiChip-deleteIcon") ? "removable" : "",
       chip.classList.contains("Mui-disabled") ? "disabled" : "",
     ]
       .filter(Boolean)
       .join(" "),
   );
+}
+
+/**
+ * Reads a prop value from an MUI class with the given prefix, e.g. "primary" from "MuiChip-colorPrimary".
+ * @param element - Element whose classes to read.
+ * @param prefix - Class prefix, e.g. "MuiChip-color".
+ * @returns The value after the prefix with its first letter lowercased, or undefined when no class has the prefix.
+ */
+function getClassValue(element: Element, prefix: string): string | undefined {
+  const value = Array.from(element.classList)
+    .find((name) => name.startsWith(prefix))
+    ?.slice(prefix.length);
+  return value && value[0].toLowerCase() + value.slice(1);
 }
 
 /**
@@ -290,8 +306,8 @@ describe("MuiChip combination stories", () => {
         COLORS.flatMap((color) =>
           SIZES.flatMap((size) => [
             `${variant} ${color} ${size}`,
-            "Removable removable",
-            "Disabled removable disabled",
+            `${variant} ${color} ${size} removable`,
+            `${variant} ${color} ${size} removable disabled`,
           ]),
         ),
       ),
