@@ -7,7 +7,13 @@ import { BasicCell } from "../src/components/DataDictionary/components/Table/com
 import { ChipCell } from "../src/components/Table/components/TableCell/components/ChipCell/chipCell";
 import { CodeCell } from "../src/components/Table/components/TableCell/components/CodeCell/codeCell";
 import { LinkCell } from "../src/components/Table/components/TableCell/components/LinkCell/linkCell";
+import { StatusChipCell } from "../src/components/Table/components/TableCell/components/StatusChipCell/statusChipCell";
 import type { ComponentConfig } from "../src/config/entities";
+import { STATUS_CHIP_PROPS } from "../src/contracts/cc/StatusChip/constants";
+import { StatusChip } from "../src/contracts/cc/StatusChip/statusChip";
+import type { StatusChipProps } from "../src/contracts/cc/StatusChip/types";
+import { renderChipStyles } from "./utils/chipStyles";
+import { recordInsertedRules } from "./utils/emotionStyles";
 
 /*
  * These cells type their props by the value getter they read. The view builders and column
@@ -46,6 +52,15 @@ const buildCode: ViewBuilder<typeof CodeCell> = (row) => ({
 const buildLink: ViewBuilder<typeof LinkCell> = (row) => ({
   getValue: (): LinkProps => ({ children: row.label, href: row.url }),
 });
+
+const buildStatusChip: ViewBuilder<typeof StatusChipCell> = (row) => ({
+  getValue: (): StatusChipProps => ({
+    color: STATUS_CHIP_PROPS.COLOR.SUCCESS,
+    label: row.label,
+  }),
+});
+
+recordInsertedRules();
 
 describe("BasicCell", () => {
   it("renders the value from a view builder's getter", () => {
@@ -120,5 +135,46 @@ describe("LinkCell", () => {
       id: "link",
     };
     expect(column.cell).toBe(LinkCell);
+  });
+});
+
+describe("StatusChipCell", () => {
+  it("renders the status chip from a view builder's getter", () => {
+    render(<StatusChipCell {...buildStatusChip(ROW)} />);
+    expect(screen.getByText(ROW.label)).toBeInTheDocument();
+  });
+
+  it("draws the getter's colour as a StatusChip", () => {
+    // A plain MUI Chip with the same colour draws MUI's own filled success colours, not StatusChip's.
+    expect(
+      renderChipStyles(<StatusChipCell {...buildStatusChip(ROW)} />),
+    ).toEqual(
+      renderChipStyles(
+        <StatusChip
+          color={STATUS_CHIP_PROPS.COLOR.SUCCESS}
+          label={ROW.label}
+        />,
+      ),
+    );
+  });
+
+  it("renders nothing for a row with no status", () => {
+    const { container } = render(
+      <StatusChipCell getValue={(): null => null} />,
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("type-checks as a TanStack column cell", () => {
+    // `npm run test-compile` enforces this; the expectation only keeps the column in use.
+    const column: ColumnDef<Row, StatusChipProps | null> = {
+      accessorFn: (row) => ({
+        color: STATUS_CHIP_PROPS.COLOR.SUCCESS,
+        label: row.label,
+      }),
+      cell: StatusChipCell,
+      id: "status",
+    };
+    expect(column.cell).toBe(StatusChipCell);
   });
 });

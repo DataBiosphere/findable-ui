@@ -1,20 +1,27 @@
-import type { ChipProps, TooltipProps } from "@mui/material";
+import type { TooltipProps } from "@mui/material";
+import type {
+  StatusChipColor,
+  StatusChipProps,
+} from "../../../../../../../../../../contracts/cc/StatusChip/types";
 
 /**
- * MUI Chip props, without click, delete and disabled behaviour (identity chips
- * are not interactive), and with the chip's slot props extended by a `tooltip`
- * slot. When the tooltip slot is set, the chip renders inside a tooltip. The
- * tooltip opens on hover, touch (press and hold) or keyboard focus, but chips
- * aren't focusable by default. If the tooltip carries information shown
- * nowhere else, pass `tabIndex: 0` on the chip so keyboard users can open it.
+ * Props for one identity chip, drawn as a `StatusChip`: its `className`, `label` and `tabIndex`, an optional `color`
+ * from `STATUS_CHIP_PROPS.COLOR` (default `default`), and a `tooltip` slot. Identity chips are not interactive. When
+ * the tooltip slot is set, the chip renders inside a tooltip, which opens on hover, touch (press and hold) or keyboard
+ * focus; chips aren't focusable by default, so if the tooltip carries information shown nowhere else, pass
+ * `tabIndex: 0` so keyboard users can open it.
  */
-export interface IdentityChipProps extends Omit<
-  ChipProps,
-  "clickable" | "disabled" | "onClick" | "onDelete" | "slotProps"
+export interface IdentityChipProps extends Pick<
+  StatusChipProps,
+  "className" | "label" | "tabIndex"
 > {
+  color?: StatusChipColor;
   slotProps?: IdentityChipSlotProps;
 }
 
-export type IdentityChipSlotProps = NonNullable<ChipProps["slotProps"]> & {
+/**
+ * An identity chip's slot props: its `tooltip`.
+ */
+export interface IdentityChipSlotProps {
   tooltip?: Omit<TooltipProps, "children">;
-};
+}

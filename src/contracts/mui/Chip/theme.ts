@@ -160,31 +160,6 @@ export const N_TAG: ChipVariant = {
 };
 
 /**
- * Styles for the `status` variant, kept for `StatusBadge` and chips that set it until it is removed.
- * @deprecated Use `StatusChip` from `contracts/cc/StatusChip/statusChip`, which draws the same chip without it.
- */
-export const STATUS: ChipVariant = {
-  props: { variant: "status" },
-  style: {
-    boxShadow: `0 0 0 2px ${PALETTE.COMMON_WHITE}`,
-    height: 20,
-    maxWidth: "fit-content",
-    minWidth: 0,
-  },
-};
-
-/**
- * Text colour for the `status` variant with the default colour.
- * @deprecated Use `StatusChip` from `contracts/cc/StatusChip/statusChip`, which draws the same chip without it.
- */
-export const STATUS_DEFAULT: ChipVariant = {
-  props: { color: CHIP_PROPS.COLOR.DEFAULT, variant: "status" },
-  style: {
-    color: PALETTE.INK_LIGHT,
-  },
-};
-
-/**
  * `MuiChip`'s variants, in cascade order: a later entry wins over an earlier one.
  * MUI's theme merge replaces arrays, so an app overrides one variant by spreading
  * this list and appending its own entry with the same `props`.
@@ -203,8 +178,6 @@ export const CHIP_VARIANTS: (ChipStateVariant | ChipVariant)[] = [
   DELETABLE_OUTLINED,
   FILTER_TAG,
   N_TAG,
-  STATUS,
-  STATUS_DEFAULT,
 ];
 
 export const MuiChip: Components<Theme>["MuiChip"] = {
@@ -218,15 +191,6 @@ export const MuiChip: Components<Theme>["MuiChip"] = {
     },
     label: {
       font: FONT.BODY_SMALL_400,
-      variants: [
-        // Deprecated `status` variant; `StatusChip` sets this label font itself.
-        {
-          props: { variant: "status" },
-          style: {
-            font: FONT.BODY_SMALL_500,
-          },
-        },
-      ],
     },
     root: {
       // Keyboard focus ring, as on mui/Button. MUI sets no outline on a chip, so one made focusable, by a `tabIndex` or

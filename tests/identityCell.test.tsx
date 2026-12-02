@@ -2,6 +2,10 @@ import { jest } from "@jest/globals";
 import "@testing-library/jest-dom";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { IdentityCell } from "../src/components/Table/components/TableCell/components/IdentityCell/identityCell";
+import { STATUS_CHIP_PROPS } from "../src/contracts/cc/StatusChip/constants";
+import { PALETTE } from "../src/styles/common/constants/palette";
+import { renderChipStyles } from "./utils/chipStyles";
+import { recordInsertedRules } from "./utils/emotionStyles";
 
 const CHIP_LABEL = "Homo sapiens";
 const MUI_CHIP_ROOT = ".MuiChip-root";
@@ -9,6 +13,8 @@ const SUBTITLE_LABEL = "1000 Genomes Project";
 const TITLE_LABEL = "ANV5_DONOR_0001";
 const TOOLTIP_TITLE = "Organism type";
 const URL = "https://www.example.com";
+
+recordInsertedRules();
 
 describe("IdentityCell", () => {
   describe("title", () => {
@@ -117,6 +123,36 @@ describe("IdentityCell", () => {
       expect(onRowClick).not.toHaveBeenCalled();
       expect(chipEl).not.toHaveAttribute("role");
       expect(chipEl).not.toHaveClass("MuiChip-clickable");
+    });
+
+    it("should draw a chip with no colour as StatusChip's default colour", () => {
+      // StatusChip's default text is ink.light; findable-ui's theme draws a plain grey Chip's text in ink.main.
+      const { root } = renderChipStyles(
+        <IdentityCell chips={[{ label: CHIP_LABEL }]} />,
+      );
+      expect(root["&"]["background-color"]).toBe(PALETTE.SMOKE_MAIN);
+      expect(root["&"].color).toBe(PALETTE.INK_LIGHT);
+    });
+
+    it("should draw a chip's colour as StatusChip's", () => {
+      const { root } = renderChipStyles(
+        <IdentityCell
+          chips={[
+            { color: STATUS_CHIP_PROPS.COLOR.SUCCESS, label: CHIP_LABEL },
+          ]}
+        />,
+      );
+      expect(root["&"]["background-color"]).toBe(PALETTE.SUCCESS_LIGHT);
+      expect(root["&"].color).toBe(PALETTE.SUCCESS_MAIN);
+    });
+
+    it("should pass a chip's tabIndex to the chip", () => {
+      const { container } = render(
+        <IdentityCell chips={[{ label: CHIP_LABEL, tabIndex: 0 }]} />,
+      );
+      expect(
+        container.querySelector<HTMLElement>(MUI_CHIP_ROOT),
+      ).toHaveAttribute("tabindex", "0");
     });
 
     it("should let chip clicks reach the row when there is no tooltip", () => {

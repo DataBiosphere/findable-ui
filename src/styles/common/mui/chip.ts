@@ -1,4 +1,4 @@
-import { ChipProps } from "@mui/material";
+import type { ChipProps } from "@mui/material";
 
 type ChipPropsOptions = {
   COLOR: typeof COLOR;
@@ -6,7 +6,7 @@ type ChipPropsOptions = {
   VARIANT: typeof VARIANT;
 };
 
-const COLOR: Record<string, ChipProps["color"]> = {
+const COLOR = {
   DEFAULT: "default",
   ERROR: "error",
   INFO: "info",
@@ -14,14 +14,14 @@ const COLOR: Record<string, ChipProps["color"]> = {
   SECONDARY: "secondary",
   SUCCESS: "success",
   WARNING: "warning",
-};
+} as const satisfies Record<string, ChipProps["color"]>;
 
-const SIZE: Record<string, ChipProps["size"]> = {
+const SIZE = {
   MEDIUM: "medium",
   SMALL: "small",
-};
+} as const satisfies Record<string, ChipProps["size"]>;
 
-const VARIANT: Record<string, ChipProps["variant"]> = {
+const VARIANT = {
   FILLED: "filled",
   FILTER_TAG: "filterTag",
   /**
@@ -29,16 +29,12 @@ const VARIANT: Record<string, ChipProps["variant"]> = {
    */
   N_TAG: "ntag",
   OUTLINED: "outlined",
-  /**
-   * @deprecated Use `StatusChip` from `contracts/cc/StatusChip/statusChip`.
-   */
-  STATUS: "status",
-};
+} as const satisfies Record<string, ChipProps["variant"]>;
 
 /**
- * MUI `Chip`'s prop values, including findable-ui's `filterTag`, `ntag` and `status` variants.
- * @deprecated Use `CHIP_PROPS` from `contracts/mui/Chip/constants`. Its `VARIANT` has no `FILTER_TAG`, `N_TAG` or
- * `STATUS`: use `NTagChip` for `ntag` and `StatusChip` for `status`; `filterTag` has no replacement yet.
+ * MUI `Chip`'s prop values, including findable-ui's `filterTag` and `ntag` variants.
+ * @deprecated Use `CHIP_PROPS` from `contracts/mui/Chip/constants`. Its `VARIANT` has no `FILTER_TAG` or `N_TAG`: use
+ * `FilterChip` for `filterTag`, `NTagChip` for `ntag`, and `StatusChip` in place of the removed `status` variant.
  */
 export const CHIP_PROPS: ChipPropsOptions = {
   COLOR,

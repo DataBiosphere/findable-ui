@@ -1,7 +1,8 @@
 import styled from "@emotion/styled";
 import { Chip, Theme, ThemeProvider } from "@mui/material";
 import { composeStories } from "@storybook/react";
-import { StatusBadge } from "../src/components/common/StatusBadge/statusBadge";
+import "@testing-library/jest-dom";
+import { render } from "@testing-library/react";
 import { STATUS_CHIP_PROPS } from "../src/contracts/cc/StatusChip/constants";
 import { StatusChip } from "../src/contracts/cc/StatusChip/statusChip";
 import * as stories from "../src/contracts/cc/StatusChip/stories/statusChip.stories";
@@ -10,8 +11,8 @@ import { createAppTheme } from "../src/theme/theme";
 import { renderChipStyles } from "./utils/chipStyles";
 import {
   diffStyles,
+  getEmotionStyles,
   MUI_THEME,
-  pickStyles,
   recordInsertedRules,
   ResolvedStyles,
 } from "./utils/emotionStyles";
@@ -28,23 +29,16 @@ const OverriddenStatusChip = styled(StatusChip)`
   color: ${OVERRIDE_COLOR};
 `;
 
-// Label declarations the deprecated `status` variant gets, which StatusChip must set to the same values.
-const STATUS_LABEL_PROPERTIES = ["font", "padding-left", "padding-right"];
-
-// Root declarations a status chip gets from the deprecated `status` variant and the theme's colour variants, which
-// StatusChip must set to the same values.
-const STATUS_ROOT_PROPERTIES = [
-  "background-color",
-  "box-shadow",
-  "color",
-  "height",
-  "max-width",
-  "min-width",
-];
-
 const THEME = createAppTheme();
 
 recordInsertedRules();
+
+/**
+ * Does nothing; stands in for a chip's click handler.
+ */
+function noop(): void {
+  // Nothing to do.
+}
 
 describe("StatusChip styles", () => {
   for (const color of Object.values(STATUS_CHIP_PROPS.COLOR)) {
@@ -61,22 +55,6 @@ describe("StatusChip styles", () => {
         label: diffStyles(chip.label, base.label),
         root: diffStyles(chip.root, base.root),
       }).toMatchSnapshot();
-    });
-
-    it(`should draw the ${color} chip as the status variant does`, () => {
-      const chip = renderChipStyles(<DEFAULT color={color} label={LABEL} />);
-      // The deprecated StatusBadge draws the chip with the `status` variant.
-      const badge = renderChipStyles(
-        <ThemeProvider theme={THEME}>
-          <StatusBadge color={color} label={LABEL} />
-        </ThemeProvider>,
-      );
-      expect(pickStyles(chip.root, "&", STATUS_ROOT_PROPERTIES)).toEqual(
-        pickStyles(badge.root, "&", STATUS_ROOT_PROPERTIES),
-      );
-      expect(
-        pickStyles(chip.root, "& .MuiChip-label", STATUS_LABEL_PROPERTIES),
-      ).toEqual(pickStyles(badge.label, "&", STATUS_LABEL_PROPERTIES));
     });
   }
 
@@ -99,6 +77,37 @@ describe("StatusChip styles", () => {
       );
       expect(chip.root["&"].color).toBe(themed.root["&"].color);
     }
+  });
+
+  it("should pass its tabIndex to the chip's root", () => {
+    const { container } = render(
+      <StatusChip
+        color={STATUS_CHIP_PROPS.COLOR.DEFAULT}
+        label={LABEL}
+        tabIndex={0}
+      />,
+    );
+    expect(container.querySelector(".MuiChip-root")).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+  });
+
+  it("should stay unclickable when given an onClick", () => {
+    const { container } = render(
+      <ThemeProvider theme={THEME}>
+        <StatusChip
+          color={STATUS_CHIP_PROPS.COLOR.DEFAULT}
+          label={LABEL}
+          onClick={noop}
+        />
+      </ThemeProvider>,
+    );
+    const root = container.querySelector(".MuiChip-root") as Element;
+    expect(root.classList.contains("MuiChip-clickable")).toBe(false);
+    const selectors = Object.keys(getEmotionStyles(root));
+    expect(selectors).not.toContain("&:hover");
+    expect(selectors).not.toContain("&:active");
   });
 
   it("should let a className override the colours", () => {

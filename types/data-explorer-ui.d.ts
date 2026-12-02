@@ -78,10 +78,6 @@ declare module "@mui/material/Chip" {
      * @deprecated Use `NTagChip` from `contracts/cc/NTagChip/nTagChip`.
      */
     ntag: true;
-    /**
-     * @deprecated Use `StatusChip` from `contracts/cc/StatusChip/statusChip`.
-     */
-    status: true;
   }
 }
 
