@@ -27,7 +27,7 @@ exports[`FilterChip styles should keep its styles 1`] = `
       "margin": "0 -2px 0 0",
     },
     "& .MuiChip-deleteIcon:active": {
-      "color": "var(--palette-primary-contrastText)",
+      "color": "inherit",
     },
     "& .MuiChip-deleteIcon:hover": {
       "color": "inherit",
@@ -37,7 +37,10 @@ exports[`FilterChip styles should keep its styles 1`] = `
     },
     "& .MuiChip-label": {
       "font": "var(--font-body-small-500)",
+      "overflow": "hidden",
       "padding": "0",
+      "text-overflow": "ellipsis",
+      "white-space": "nowrap",
     },
     "&.Mui-focusVisible": {
       "background": "var(--palette-primary-dark)",

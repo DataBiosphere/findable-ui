@@ -1,7 +1,8 @@
 import styled from "@emotion/styled";
 import { Chip, type Theme, ThemeProvider } from "@mui/material";
 import { composeStories } from "@storybook/react";
-import { render } from "@testing-library/react";
+import "@testing-library/jest-dom";
+import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { FilterChip } from "../src/contracts/cc/FilterChip/filterChip";
 import * as stories from "../src/contracts/cc/FilterChip/stories/filterChip.stories";
@@ -162,11 +163,77 @@ describe("FilterChip styles", () => {
     ).toBe("pointer");
   });
 
-  it("should keep the close icon's colour on hover", () => {
-    // Under MUI's default theme, which fades a primary chip's close icon and changes it on hover.
+  it("should keep the close icon's colour on hover and when pressed", () => {
+    // Under MUI's default theme, which fades a primary chip's close icon and changes it on hover and when pressed.
     const { root } = renderFilterChipStyles(MUI_THEME);
     expect(root["& .MuiChip-deleteIcon"].color).toBe("inherit");
     expect(root["& .MuiChip-deleteIcon:hover"].color).toBe("inherit");
+    expect(root["& .MuiChip-deleteIcon:active"].color).toBe("inherit");
+  });
+
+  it("should keep its radius when the theme's MuiChip changes it", () => {
+    const theme = createAppTheme({
+      components: {
+        MuiChip: { styleOverrides: { root: { borderRadius: 4 } } },
+      },
+    });
+    expect(renderFilterChipStyles(theme).root["&"]["border-radius"]).toBe(
+      "16px",
+    );
+  });
+
+  it("should truncate its label when the theme's MuiChip stops the truncation", () => {
+    const theme = createAppTheme({
+      components: {
+        MuiChip: {
+          styleOverrides: {
+            label: {
+              overflow: "visible",
+              textOverflow: "clip",
+              whiteSpace: "normal",
+            },
+            root: { maxWidth: "none" },
+          },
+        },
+      },
+    });
+    const { label, root } = getDrawnStyles(renderFilterChipStyles(theme));
+    expect(root["&"]["max-width"]).toBe("100%");
+    expect(
+      pickStyles(label, "&", ["overflow", "text-overflow", "white-space"]),
+    ).toEqual({
+      overflow: "hidden",
+      "text-overflow": "ellipsis",
+      "white-space": "nowrap",
+    });
+  });
+
+  it("should name the chip as removing its filter", () => {
+    render(
+      <ThemeProvider theme={THEME}>
+        <FilterChip label={LABEL} onClick={noop} onDelete={noop} />
+      </ThemeProvider>,
+    );
+    expect(
+      screen.getByRole("button", { name: `Remove filter: ${LABEL}` }),
+    ).toBeInTheDocument();
+  });
+
+  it("should keep the name's removal text out of view", () => {
+    render(
+      <ThemeProvider theme={THEME}>
+        <FilterChip label={LABEL} onClick={noop} onDelete={noop} />
+      </ThemeProvider>,
+    );
+    expect(
+      pickStyles(getEmotionStyles(screen.getByText("Remove filter:")), "&", [
+        "clip",
+        "position",
+      ]),
+    ).toEqual({
+      clip: "rect(0 0 0 0)",
+      position: "absolute",
+    });
   });
 
   it("should stay unclickable", () => {

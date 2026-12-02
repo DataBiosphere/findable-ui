@@ -8,6 +8,9 @@ import { PALETTE } from "../../../styles/common/constants/palette";
 // 16px close icon, then 6px, the icon's -2px margin taking 8px of padding to 6px.
 export const StyledChip = styled(Chip)`
   background-color: ${PALETTE.PRIMARY_MAIN};
+  // MUI's chip radius, a full pill at 24px high, as the Findable-UI library's filter tag and Findable-Contract's
+  // cc/FilterChip draw it. Set here rather than left to MUI's base styles, which the theme's MuiChip can override.
+  border-radius: 16px;
   color: ${PALETTE.PRIMARY_CONTRAST_TEXT};
   cursor: pointer;
   flex: none;
@@ -15,6 +18,8 @@ export const StyledChip = styled(Chip)`
   gap: 2px;
   height: 24px;
   justify-self: flex-start;
+  // With the label's overflow, ellipsis and nowrap, truncates a long label within the chip's container.
+  max-width: 100%;
   padding: 0 8px;
 
   &:focus-visible {
@@ -29,7 +34,10 @@ export const StyledChip = styled(Chip)`
 
   .MuiChip-label {
     font: ${FONT.BODY_SMALL_500};
+    overflow: hidden;
     padding: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .MuiChip-deleteIcon {
@@ -38,7 +46,9 @@ export const StyledChip = styled(Chip)`
     font-size: 16px;
     margin: 0 -2px 0 0;
 
-    &:hover {
+    // The close icon draws the same when hovered or pressed as at rest.
+    &:hover,
+    &:active {
       color: inherit;
     }
   }

@@ -6,8 +6,8 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 
 const label = instance.getString("label");
-// `state` is left out: focused only shows the focus ring and darker background a removable chip draws on keyboard
-// focus.
+// `state` is left out: hover and pressed draw as enabled, and focused only shows the focus ring and darker background a
+// removable chip draws on keyboard focus.
 
 const template = {
   example: figma.code`<FilterChip label="${label}" onClick={onClick} onDelete={onDelete} />`,
