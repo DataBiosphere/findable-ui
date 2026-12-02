@@ -38,13 +38,6 @@ const REMOVABLE: Partial<ChipProps> = {
   onDelete: jest.fn(),
 };
 
-// Not in the FILLED_COMBINATIONS and OUTLINED_COMBINATIONS stories: the custom `filterTag` variant, which `FilterTag`
-// sets until it moves to `FilterChip` (#1292). It renders at both sizes and with no size, so the theme's default size
-// and the order of the size variants against it are pinned too.
-const CUSTOM_VARIANTS: Partial<ChipProps>[] = [
-  { color: CHIP_PROPS.COLOR.PRIMARY, variant: "filterTag" },
-];
-
 recordInsertedRules();
 
 /**
@@ -117,10 +110,10 @@ function renderThemedChipStyles(
 /**
  * Names a test case after its variant, colour and size.
  * @param props - Chip props.
- * @returns E.g. "filled success small", or "filterTag primary no size".
+ * @returns E.g. "filled success small".
  */
 function toName(props: Partial<ChipProps>): string {
-  return [props.variant, props.color, props.size ?? "no size"].join(" ");
+  return [props.variant, props.color, props.size].join(" ");
 }
 
 describe("MuiChip theme styles", () => {
@@ -209,15 +202,6 @@ describe("MuiChip theme styles", () => {
     expect(root["&"].gap).toBeUndefined();
     expect(root["& .MuiChip-label"]).toBeUndefined();
   });
-
-  for (const customVariant of CUSTOM_VARIANTS) {
-    for (const size of [...SIZES, undefined]) {
-      const props = { ...customVariant, size };
-      it(`should keep the ${toName(props)} styles`, () => {
-        expect(renderStoryChipStyles(props)).toMatchSnapshot();
-      });
-    }
-  }
 });
 
 describe("MuiChip exported variants", () => {

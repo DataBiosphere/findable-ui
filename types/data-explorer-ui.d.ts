@@ -71,10 +71,6 @@ declare module "@mui/material/Chip" {
     info: true;
     warning: true;
   }
-
-  interface ChipPropsVariantOverrides {
-    filterTag: true;
-  }
 }
 
 declare module "@mui/material/IconButton" {

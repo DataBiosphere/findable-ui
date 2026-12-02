@@ -15,17 +15,21 @@ describe("deprecated CHIP_PROPS", () => {
     expect(CHIP_PROPS.VARIANT.STATUS).toBeUndefined();
     // @ts-expect-error -- The `ntag` variant is removed; apps use `NTagChip`.
     expect(CHIP_PROPS.VARIANT.N_TAG).toBeUndefined();
+    // @ts-expect-error -- The `filterTag` variant is removed; findable-ui's `FilterTag` uses `FilterChip`.
+    expect(CHIP_PROPS.VARIANT.FILTER_TAG).toBeUndefined();
     // @ts-expect-error -- `DEFAULT` was never a variant.
     expect(CHIP_PROPS.VARIANT.DEFAULT).toBeUndefined();
   });
 });
 
-describe("removed ntag Chip variant", () => {
-  it("should not compile as a Chip variant", () => {
-    // `npm run test-compile` enforces this: an app's `<Chip variant="ntag">` is a type error, not an unstyled chip. It also
-    // guards the theme, whose variant entries take `ChipProps`, so an `ntag` entry there no longer compiles.
+describe("removed custom Chip variants", () => {
+  it("should not compile as Chip variants", () => {
+    // `npm run test-compile` enforces these: an app's `<Chip variant="ntag">` is a type error, not an unstyled chip.
+    // They also guard the theme, whose variant entries take `ChipProps`, so an entry for either no longer compiles.
     // @ts-expect-error -- The `ntag` variant is removed; apps use `NTagChip`.
-    const variant: ChipProps["variant"] = "ntag";
-    expect(variant).toBe("ntag");
+    const nTag: ChipProps["variant"] = "ntag";
+    // @ts-expect-error -- The `filterTag` variant is removed; findable-ui's `FilterTag` uses `FilterChip`.
+    const filterTag: ChipProps["variant"] = "filterTag";
+    expect([nTag, filterTag]).toEqual(["ntag", "filterTag"]);
   });
 });
