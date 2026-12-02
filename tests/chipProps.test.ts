@@ -1,3 +1,4 @@
+import type { ChipProps } from "@mui/material";
 import { CHIP_PROPS } from "../src/styles/common/mui/chip";
 
 describe("deprecated CHIP_PROPS", () => {
@@ -12,7 +13,19 @@ describe("deprecated CHIP_PROPS", () => {
     // error in an app, not an `undefined` that draws the wrong chip. Jest only transpiles, so it checks the values.
     // @ts-expect-error -- The `status` variant is removed; apps use `StatusChip`.
     expect(CHIP_PROPS.VARIANT.STATUS).toBeUndefined();
+    // @ts-expect-error -- The `ntag` variant is removed; apps use `NTagChip`.
+    expect(CHIP_PROPS.VARIANT.N_TAG).toBeUndefined();
     // @ts-expect-error -- `DEFAULT` was never a variant.
     expect(CHIP_PROPS.VARIANT.DEFAULT).toBeUndefined();
+  });
+});
+
+describe("removed ntag Chip variant", () => {
+  it("should not compile as a Chip variant", () => {
+    // `npm run test-compile` enforces this: an app's `<Chip variant="ntag">` is a type error, not an unstyled chip. It also
+    // guards the theme, whose variant entries take `ChipProps`, so an `ntag` entry there no longer compiles.
+    // @ts-expect-error -- The `ntag` variant is removed; apps use `NTagChip`.
+    const variant: ChipProps["variant"] = "ntag";
+    expect(variant).toBe("ntag");
   });
 });

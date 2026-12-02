@@ -38,12 +38,11 @@ const REMOVABLE: Partial<ChipProps> = {
   onDelete: jest.fn(),
 };
 
-// Not in the FILLED_COMBINATIONS and OUTLINED_COMBINATIONS stories: the custom variants, which are, or are to become, their own components. Each
-// renders at both sizes and with no size, so the theme's default size and the order of the size variants against
-// these are pinned too.
+// Not in the FILLED_COMBINATIONS and OUTLINED_COMBINATIONS stories: the custom `filterTag` variant, which `FilterTag`
+// sets until it moves to `FilterChip` (#1292). It renders at both sizes and with no size, so the theme's default size
+// and the order of the size variants against it are pinned too.
 const CUSTOM_VARIANTS: Partial<ChipProps>[] = [
   { color: CHIP_PROPS.COLOR.PRIMARY, variant: "filterTag" },
-  { color: CHIP_PROPS.COLOR.DEFAULT, variant: "ntag" },
 ];
 
 recordInsertedRules();
@@ -118,7 +117,7 @@ function renderThemedChipStyles(
 /**
  * Names a test case after its variant, colour and size.
  * @param props - Chip props.
- * @returns E.g. "filled success small", or "ntag default no size".
+ * @returns E.g. "filled success small", or "filterTag primary no size".
  */
 function toName(props: Partial<ChipProps>): string {
   return [props.variant, props.color, props.size ?? "no size"].join(" ");
