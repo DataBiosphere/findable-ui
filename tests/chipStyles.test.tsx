@@ -2,6 +2,7 @@ import { jest } from "@jest/globals";
 import { CloseRounded } from "@mui/icons-material";
 import { Chip, type ChipProps, type Theme, ThemeProvider } from "@mui/material";
 import { composeStories } from "@storybook/react";
+import { render } from "@testing-library/react";
 import { CHIP_PROPS } from "../src/contracts/mui/Chip/constants";
 import * as stories from "../src/contracts/mui/Chip/stories/chip.stories";
 import {
@@ -21,7 +22,8 @@ import {
   type ResolvedStyles,
 } from "./utils/emotionStyles";
 
-const { DEFAULT } = composeStories(stories);
+const { DEFAULT, FILLED_COMBINATIONS, OUTLINED_COMBINATIONS } =
+  composeStories(stories);
 
 const LABEL = "Label";
 
@@ -36,7 +38,7 @@ const REMOVABLE: Partial<ChipProps> = {
   onDelete: jest.fn(),
 };
 
-// Not in the story's ALL_COMBINATIONS: the custom variants, which are, or are to become, their own components. Each
+// Not in the FILLED_COMBINATIONS and OUTLINED_COMBINATIONS stories: the custom variants, which are, or are to become, their own components. Each
 // renders at both sizes and with no size, so the theme's default size and the order of the size variants against
 // these are pinned too.
 const CUSTOM_VARIANTS: Partial<ChipProps>[] = [
@@ -47,6 +49,39 @@ const CUSTOM_VARIANTS: Partial<ChipProps>[] = [
 ];
 
 recordInsertedRules();
+
+/**
+ * Describes each chip in the rendered DOM by the variant, colour and size MUI drew it with, read from its classes, and
+ * whether it is removable and disabled. Reading the classes, not the label, pins the props the story passes.
+ * @param container - Element the chips rendered into.
+ * @returns E.g. "outlined primary small removable disabled", one entry per chip in DOM order.
+ */
+function describeChips(container: HTMLElement): string[] {
+  return Array.from(container.querySelectorAll(".MuiChip-root")).map((chip) =>
+    [
+      VARIANTS.find((variant) => chip.classList.contains(`MuiChip-${variant}`)),
+      getClassValue(chip, "MuiChip-color"),
+      getClassValue(chip, "MuiChip-size"),
+      chip.querySelector(".MuiChip-deleteIcon") ? "removable" : "",
+      chip.classList.contains("Mui-disabled") ? "disabled" : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
+}
+
+/**
+ * Reads a prop value from an MUI class with the given prefix, e.g. "primary" from "MuiChip-colorPrimary".
+ * @param element - Element whose classes to read.
+ * @param prefix - Class prefix, e.g. "MuiChip-color".
+ * @returns The value after the prefix with its first letter lowercased, or undefined when no class has the prefix.
+ */
+function getClassValue(element: Element, prefix: string): string | undefined {
+  const value = Array.from(element.classList)
+    .find((name) => name.startsWith(prefix))
+    ?.slice(prefix.length);
+  return value && value[0].toLowerCase() + value.slice(1);
+}
 
 /**
  * Renders the Chip story's DEFAULT with the given args, and returns only the styles findable-ui's theme changes: each
@@ -252,5 +287,31 @@ describe("MuiChip exported variants", () => {
     expect(base["&"].height).toBe("20px");
     expect(root["&"]["background-color"]).not.toBe(PALETTE.SUCCESS_LIGHT);
     expect(root["&"].height).not.toBe("20px");
+  });
+});
+
+describe("MuiChip combination stories", () => {
+  it("should render every variant, colour and size as a plain, a removable and a removable disabled chip", () => {
+    // Pins what the a11y test checks: the combinations are split across two stories (#1364), so dropping one, or a
+    // colour or size from one, fails here, and the count fails if one goes from the shared constants.
+    const { container } = render(
+      <>
+        <FILLED_COMBINATIONS />
+        <OUTLINED_COMBINATIONS />
+      </>,
+    );
+    const chips = describeChips(container);
+    expect(chips).toEqual(
+      VARIANTS.flatMap((variant) =>
+        COLORS.flatMap((color) =>
+          SIZES.flatMap((size) => [
+            `${variant} ${color} ${size}`,
+            `${variant} ${color} ${size} removable`,
+            `${variant} ${color} ${size} removable disabled`,
+          ]),
+        ),
+      ),
+    );
+    expect(chips).toHaveLength(84);
   });
 });

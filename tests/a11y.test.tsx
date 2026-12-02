@@ -1,3 +1,5 @@
+import createCache, { type EmotionCache } from "@emotion/cache";
+import { CacheProvider } from "@emotion/react";
 import { jest } from "@jest/globals";
 import { act, render, screen } from "@testing-library/react";
 import fs from "node:fs";
@@ -28,11 +30,10 @@ const { composeStories } = await import("@storybook/react");
 const SRC_DIR = fileURLToPath(new URL("../src", import.meta.url));
 
 // The detail and back page stories render whole pages, which axe takes several
-// seconds over in jsdom, past Jest's 5s default under a full parallel run. The
-// mui/Chip ALL_COMBINATIONS story's 84 chips took over 30s in CI's
-// install-without-lock job. A timed-out run keeps going and fails every later
-// story with "Axe is already running".
-const STORY_TIMEOUT_MS = 60000;
+// seconds over in jsdom, past Jest's 5s default under a full parallel run. A
+// timed-out run keeps going and fails every later story with "Axe is already
+// running".
+const STORY_TIMEOUT_MS = 30000;
 
 /**
  * Waits for stories whose content loads after the first render, keyed by story
@@ -135,10 +136,20 @@ describe("stories", () => {
   // failure to that story instead of failing every later one with "Axe is
   // already running".
   let axeRun: Promise<unknown> | undefined;
+  // Each story's styles, removed after it. axe's visibility checks call jsdom's
+  // getComputedStyle, which matches every CSS rule in the document on each
+  // call; Emotion never removes a rule, so with one shared cache every story
+  // would be checked against the CSS of every story before it (#1364).
+  let cache: EmotionCache;
+
+  beforeEach(() => {
+    cache = createCache({ key: "story" });
+  });
 
   afterEach(async () => {
     await axeRun?.catch(() => undefined);
     axeRun = undefined;
+    cache.sheet.flush();
   }, STORY_TIMEOUT_MS);
 
   it.each(STORIES)(
@@ -147,7 +158,11 @@ describe("stories", () => {
       // Lets async content (e.g. MarkdownRenderer) settle inside act before
       // axe reads the DOM.
       await act(async () => {
-        render(<Story />);
+        render(
+          <CacheProvider value={cache}>
+            <Story />
+          </CacheProvider>,
+        );
         await new Promise((resolve) => setTimeout(resolve, 0));
       });
       await STORY_READY[id]?.();
