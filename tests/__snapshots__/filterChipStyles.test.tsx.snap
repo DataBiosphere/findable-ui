@@ -1,0 +1,55 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FilterChip styles should keep its styles 1`] = `
+{
+  "label": {
+    "&": {
+      "font": "var(--font-body-small-400)",
+    },
+  },
+  "root": {
+    "&": {
+      "-ms-flex": "none",
+      "-webkit-flex": "none",
+      "background-color": "var(--palette-primary-main)",
+      "color": "var(--palette-primary-contrastText)",
+      "cursor": "pointer",
+      "flex": "none",
+      "font": "var(--font-body-small-500)",
+      "gap": "2px",
+      "height": "24px",
+      "justify-self": "flex-start",
+      "padding": "0 8px",
+    },
+    "& .MuiChip-deleteIcon": {
+      "color": "inherit",
+      "font-size": "16px",
+      "margin": "0 -2px 0 0",
+    },
+    "& .MuiChip-deleteIcon:active": {
+      "color": "inherit",
+    },
+    "& .MuiChip-deleteIcon:hover": {
+      "color": "inherit",
+    },
+    "& .MuiChip-icon": {
+      "color": "inherit",
+    },
+    "& .MuiChip-label": {
+      "font": "var(--font-body-small-500)",
+      "overflow": "hidden",
+      "padding": "0",
+      "text-overflow": "ellipsis",
+      "white-space": "nowrap",
+    },
+    "&.Mui-focusVisible": {
+      "background": "var(--palette-primary-dark)",
+      "background-color": "var(--palette-primary-dark)",
+    },
+    "&:focus-visible": {
+      "outline": "2px solid var(--palette-primary-main)",
+      "outline-offset": "2px",
+    },
+  },
+}
+`;
