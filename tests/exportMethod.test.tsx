@@ -15,7 +15,7 @@ const { ExportMethod } =
   await import("../src/components/Export/components/ExportMethod/exportMethod");
 
 describe("ExportMethod", () => {
-  it("should draw its coming soon chip as a StatusChip, not with the status variant", () => {
+  it("should draw its coming soon chip as a StatusChip", () => {
     render(
       <ThemeProvider theme={createAppTheme()}>
         <ExportMethod
@@ -30,6 +30,5 @@ describe("ExportMethod", () => {
       .getByText("Coming Soon")
       .closest(".MuiChip-root") as Element;
     expect(classList.contains("MuiChip-filled")).toBe(true);
-    expect(classList.contains("MuiChip-status")).toBe(false);
   });
 });

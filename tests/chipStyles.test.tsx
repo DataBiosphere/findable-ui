@@ -44,8 +44,6 @@ const REMOVABLE: Partial<ChipProps> = {
 const CUSTOM_VARIANTS: Partial<ChipProps>[] = [
   { color: CHIP_PROPS.COLOR.PRIMARY, variant: "filterTag" },
   { color: CHIP_PROPS.COLOR.DEFAULT, variant: "ntag" },
-  { color: CHIP_PROPS.COLOR.DEFAULT, variant: "status" },
-  { color: CHIP_PROPS.COLOR.SUCCESS, variant: "status" },
 ];
 
 recordInsertedRules();
@@ -120,7 +118,7 @@ function renderThemedChipStyles(
 /**
  * Names a test case after its variant, colour and size.
  * @param props - Chip props.
- * @returns E.g. "filled success small", or "status default no size".
+ * @returns E.g. "filled success small", or "ntag default no size".
  */
 function toName(props: Partial<ChipProps>): string {
   return [props.variant, props.color, props.size ?? "no size"].join(" ");

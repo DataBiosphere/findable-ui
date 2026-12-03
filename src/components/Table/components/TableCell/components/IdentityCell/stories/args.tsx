@@ -1,6 +1,6 @@
 import { Typography } from "@mui/material";
 import { type ComponentProps, Fragment, type JSX } from "react";
-import { CHIP_PROPS } from "../../../../../../../contracts/mui/Chip/constants";
+import { STATUS_CHIP_PROPS } from "../../../../../../../contracts/cc/StatusChip/constants";
 import { TYPOGRAPHY_PROPS } from "../../../../../../../styles/common/mui/typography";
 import type { IdentityChipProps } from "../components/Chips/components/Chip/types";
 import { IdentityCell } from "../identityCell";
@@ -42,9 +42,12 @@ const DONOR_TITLE = {
 
 export const COLORED_CHIPS_ARGS: ComponentProps<typeof IdentityCell> = {
   chips: [
-    { color: CHIP_PROPS.COLOR.SUCCESS, label: buildLabel("reference", "yes") },
     {
-      color: CHIP_PROPS.COLOR.WARNING,
+      color: STATUS_CHIP_PROPS.COLOR.SUCCESS,
+      label: buildLabel("reference", "yes"),
+    },
+    {
+      color: STATUS_CHIP_PROPS.COLOR.WARNING,
       label: buildLabel("priority", "high"),
       slotProps: {
         tooltip: { title: "Priority pathogen: Plasmodium falciparum" },
@@ -101,10 +104,9 @@ export const WITH_CHIP_SLOT_PROPS_ARGS: ComponentProps<typeof IdentityCell> = {
   chips: [
     ...CHIPS,
     {
-      color: CHIP_PROPS.COLOR.INFO,
-      label: buildLabel("slot props", "label + tooltip"),
+      color: STATUS_CHIP_PROPS.COLOR.INFO,
+      label: buildLabel("slot props", "tooltip"),
       slotProps: {
-        label: { style: { fontStyle: "italic" } },
         tooltip: { placement: "right", title: "Tooltip slot placed right" },
       },
     },
