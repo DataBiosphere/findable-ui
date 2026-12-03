@@ -12,3 +12,13 @@ export function closeAndRestoreFocus(
   onClose();
   if (anchorEl instanceof HTMLElement) anchorEl.focus({ preventScroll: true });
 }
+
+/**
+ * Returns true if focus is on the element or inside it.
+ * @param element - Element.
+ * @returns True if the element holds focus.
+ */
+export function isFocusWithin(element: HTMLElement | null): boolean {
+  if (!element) return false;
+  return element.contains(element.ownerDocument.activeElement);
+}

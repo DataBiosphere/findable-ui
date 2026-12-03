@@ -1,6 +1,6 @@
 import { dialogClasses, type PopperProps } from "@mui/material";
 import type { KeyboardEvent, KeyboardEventHandler } from "react";
-import { closeAndRestoreFocus } from "../../../utils/focus";
+import { closeAndRestoreFocus, isFocusWithin } from "../../../utils/focus";
 
 /**
  * Elements that can take focus from the keyboard, before excluding disabled, hidden, inert and negative tabindex ones.
@@ -143,16 +143,6 @@ function hasTabbableBeyond(
       Boolean(active.compareDocumentPosition(element) & position) &&
       isTabbable(element),
   );
-}
-
-/**
- * Returns true if focus is on the element or inside it.
- * @param element - Element.
- * @returns True if the element holds focus.
- */
-function isFocusWithin(element: HTMLElement | null): boolean {
-  if (!element) return false;
-  return element.contains(element.ownerDocument.activeElement);
 }
 
 /**

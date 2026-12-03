@@ -1,6 +1,6 @@
 import { ButtonGroup, Theme, useMediaQuery } from "@mui/material";
 import { RowData } from "@tanstack/react-table";
-import { ComponentProps, JSX } from "react";
+import { ComponentProps, JSX, useContext } from "react";
 import { Attribute } from "../../../../../../common/entities";
 import { bpDown820 } from "../../../../../../styles/common/mixins/breakpoints";
 import { BUTTON_PROPS } from "../../../../../../styles/common/mui/button";
@@ -9,10 +9,13 @@ import { ColumnFiltersAdapter } from "../../../../../Filter/components/adapters/
 import { Button } from "../../../../../Filter/components/surfaces/drawer/components/Button/button";
 import { Drawer } from "../../../../../Filter/components/surfaces/drawer/Drawer/drawer";
 import { ColumnFilter } from "../../../../../Table/components/TableFeatures/ColumnFilter/columnFilter";
+import { ColumnFilterButtonsContext } from "../../context";
 import { ColumnFiltersProps } from "./types";
+import { getButtonRef } from "./utils";
 
 /**
  * Data dictionary column filters: a button group with a filter for each filterable column, or, below 820px, a drawer of the column filters.
+ * Inside a `ColumnFilterButtonsProvider`, each column's filter button is stored in the provider's map, so its tags can return focus to it.
  * @param props - Component props.
  * @param props.table - TanStack table instance.
  * @returns The column filters, or null when column filters are not enabled on the table.
@@ -24,6 +27,7 @@ export const ColumnFilters = <T extends RowData = Attribute>({
   const columnFilters = columns.filter((column) => column.getCanFilter());
   const enableColumnFilters = table.options.enableColumnFilters;
   const isDrawer = useMediaQuery((theme: Theme) => bpDown820({ theme }));
+  const buttons = useContext(ColumnFilterButtonsContext);
 
   if (!enableColumnFilters) return null;
 
@@ -38,7 +42,11 @@ export const ColumnFilters = <T extends RowData = Attribute>({
   return (
     <ButtonGroup {...BUTTON_GROUP_PROPS.SECONDARY_OUTLINED}>
       {columnFilters.map((column) => (
-        <ColumnFilter key={column.id} column={column} />
+        <ColumnFilter
+          key={column.id}
+          column={column}
+          ref={getButtonRef(buttons, column.id)}
+        />
       ))}
     </ButtonGroup>
   );
