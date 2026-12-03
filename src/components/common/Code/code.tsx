@@ -12,36 +12,41 @@ export interface CodeProps {
 }
 
 /**
- * Renders a code block that copies its code to the clipboard on click, showing a copied state for 2 seconds.
+ * Renders a code block that copies its code to the clipboard on click, showing a copied state for 2 seconds after each
+ * successful copy.
  * @param props - Component props.
  * @param props.className - Class name applied to the code block.
  * @param props.code - Code to display and copy.
  * @returns The code block.
  */
 export const Code = ({ className, code }: CodeProps): JSX.Element => {
-  const [copied, setCopied] = useState<boolean>(false);
+  // When the last successful copy happened, or null when the copied state is off.
+  const [copiedAt, setCopiedAt] = useState<number | null>(null);
 
-  // Copies code to clipboard and sets copied state to true.
-  const onCopyCode = (str: string): void => {
-    copy(str, COPY_OPTIONS);
-    setCopied(true);
+  /**
+   * Copies code to clipboard and, when the copy succeeds, records when, which turns the copied state on.
+   * @param str - Code to copy to clipboard.
+   * @returns Promise that settles once the copy has finished.
+   */
+  const onCopyCode = async (str: string): Promise<void> => {
+    if (await copy(str, COPY_OPTIONS)) setCopiedAt(Date.now());
   };
 
-  // Copied state set to false after a specified time (2 seconds).
+  // Turns the copied state off 2 seconds after the last successful copy; each successful copy restarts the timer.
   useEffect(() => {
-    if (copied) {
+    if (copiedAt !== null) {
       const copiedTimeout = setTimeout(() => {
-        setCopied(false);
+        setCopiedAt(null);
       }, 2000);
       return (): void => clearTimeout(copiedTimeout);
     }
-  }, [copied]);
+  }, [copiedAt]);
 
   return (
     <CodeBlock
       className={className}
-      copied={copied}
-      onClick={(): void => onCopyCode(code)}
+      copied={copiedAt !== null}
+      onClick={(): Promise<void> => onCopyCode(code)}
     >
       <code>{code}</code>
     </CodeBlock>

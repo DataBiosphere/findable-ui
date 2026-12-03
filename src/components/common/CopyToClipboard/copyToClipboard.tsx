@@ -12,7 +12,8 @@ export interface CopyToClipboardProps {
 }
 
 /**
- * Renders an icon button that copies the given string to the clipboard, showing a "Link Copied" tooltip for 2 seconds.
+ * Renders an icon button that copies the given string to the clipboard, showing a "Link Copied" tooltip for 2 seconds
+ * after each successful copy.
  * @param props - Component props.
  * @param props.copyStr - String to copy to the clipboard.
  * @returns The copy to clipboard button.
@@ -20,32 +21,33 @@ export interface CopyToClipboardProps {
 export const CopyToClipboard = ({
   copyStr,
 }: CopyToClipboardProps): JSX.Element => {
-  const [showTooltip, setShowTooltip] = useState(false);
+  // When the last successful copy happened, or null when the tooltip is closed.
+  const [copiedAt, setCopiedAt] = useState<number | null>(null);
 
   /**
-   * Copies string to clipboard and sets showTooltip state to true.
+   * Copies string to clipboard and, when the copy succeeds, records when, which opens the tooltip.
    * @param str - String to copy to clipboard.
+   * @returns Promise that settles once the copy has finished.
    */
-  const onCopyToClipboard = (str: string): void => {
-    copy(str, COPY_OPTIONS);
-    setShowTooltip(true);
+  const onCopyToClipboard = async (str: string): Promise<void> => {
+    if (await copy(str, COPY_OPTIONS)) setCopiedAt(Date.now());
   };
 
-  // Timer to auto close the tooltip - the state showTooltip is set to false after a specified time (2 seconds).
+  // Closes the tooltip 2 seconds after the last successful copy; each successful copy restarts the timer.
   useEffect(() => {
-    if (showTooltip) {
+    if (copiedAt !== null) {
       const tooltipTimeout = setTimeout(() => {
-        setShowTooltip(false);
+        setCopiedAt(null);
       }, 2000);
       return (): void => clearTimeout(tooltipTimeout);
     }
-  }, [showTooltip]);
+  }, [copiedAt]);
 
   return (
     <Tooltip
       arrow
       disableHoverListener
-      open={showTooltip}
+      open={copiedAt !== null}
       placement="top"
       title={"Link Copied"}
     >
@@ -57,7 +59,7 @@ export const CopyToClipboard = ({
        */}
       <IconButton
         aria-label={ARIA_LABEL.COPY}
-        onClick={(): void => onCopyToClipboard(copyStr)}
+        onClick={(): Promise<void> => onCopyToClipboard(copyStr)}
         size="xxsmall"
       >
         <ContentCopyRounded color="primary" fontSize="small" />
