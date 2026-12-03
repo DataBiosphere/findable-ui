@@ -23,14 +23,13 @@ const SIZE = {
 
 const VARIANT = {
   FILLED: "filled",
-  FILTER_TAG: "filterTag",
   OUTLINED: "outlined",
 } as const satisfies Record<string, ChipProps["variant"]>;
 
 /**
- * MUI `Chip`'s prop values, including findable-ui's `filterTag` variant.
- * @deprecated Use `CHIP_PROPS` from `contracts/mui/Chip/constants`. Its `VARIANT` has no `FILTER_TAG`: use `FilterChip`
- * for `filterTag`, and `NTagChip` and `StatusChip` in place of the removed `ntag` and `status` variants.
+ * MUI `Chip`'s prop values.
+ * @deprecated Use `CHIP_PROPS` from `contracts/mui/Chip/constants`. `FilterChip`, `NTagChip` and `StatusChip` replace
+ * the removed `filterTag`, `ntag` and `status` variants.
  */
 export const CHIP_PROPS: ChipPropsOptions = {
   COLOR,

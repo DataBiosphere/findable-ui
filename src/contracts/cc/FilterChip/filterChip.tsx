@@ -12,7 +12,9 @@ import type { FilterChipProps } from "./types";
  * "Remove filter: " and the label, from visually hidden text before the label, so a screen reader says what activating
  * it does; the visible label is unchanged. It sets every style itself, so a change to the theme's MuiChip can't change
  * how it looks. Its colour, size, variant and delete icon are fixed. `className` and `ref` reach the chip's root, so a
- * tooltip can anchor to it and an app can restyle one chip with `styled(FilterChip)`.
+ * tooltip can anchor to it and an app can restyle one chip with `styled(FilterChip)`. A MUI `Tooltip` around it needs
+ * `describeChild`: without it, a text title becomes the chip's `aria-label`, which replaces "Remove filter: " and the
+ * label.
  * @param props - Filter chip props.
  * @param props.label - Label, any node.
  * @param props.onClick - Removes the filter when the chip is clicked, or Enter or Space is pressed on it.

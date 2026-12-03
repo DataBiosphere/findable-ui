@@ -5,8 +5,6 @@ import { PALETTE } from "../../../styles/common/constants/palette";
 import { CHIP_PROPS } from "./constants";
 import type { ChipStateVariant, ChipVariant } from "./types";
 
-const FLEX_START = "flex-start";
-
 export const SIZE_SMALL: ChipVariant = {
   props: { size: CHIP_PROPS.SIZE.SMALL },
   style: {
@@ -127,22 +125,6 @@ export const DELETABLE_OUTLINED: ChipStateVariant = {
   },
 };
 
-export const FILTER_TAG: ChipVariant = {
-  props: { variant: "filterTag" },
-  style: {
-    cursor: "pointer", // "pointer" cursor required to restore "clickable" ui
-    font: FONT.BODY_SMALL_500,
-    gap: 2,
-    height: 24,
-    justifySelf: FLEX_START,
-    padding: "0 8px",
-    // eslint-disable-next-line sort-keys -- disabling key order for readability
-    "& .MuiChip-label": {
-      padding: 0,
-    },
-  },
-};
-
 /**
  * `MuiChip`'s variants, in cascade order: a later entry wins over an earlier one.
  * MUI's theme merge replaces arrays, so an app overrides one variant by spreading
@@ -160,7 +142,6 @@ export const CHIP_VARIANTS: (ChipStateVariant | ChipVariant)[] = [
   COLOR_CAUTION,
   DELETABLE,
   DELETABLE_OUTLINED,
-  FILTER_TAG,
 ];
 
 export const MuiChip: Components<Theme>["MuiChip"] = {
