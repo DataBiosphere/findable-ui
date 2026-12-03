@@ -144,22 +144,6 @@ export const FILTER_TAG: ChipVariant = {
 };
 
 /**
- * Styles for the `ntag` variant, kept for chips that set it until it is removed.
- * @deprecated Use `NTagChip` from `contracts/cc/NTagChip/nTagChip`, which draws the same chip without it.
- */
-export const N_TAG: ChipVariant = {
-  props: { variant: "ntag" },
-  style: {
-    backgroundColor: PALETTE.SMOKE_MAIN,
-    boxShadow: `0 0 0 2px ${PALETTE.COMMON_WHITE}`,
-    font: FONT.BODY_SMALL_400,
-    height: 24,
-    justifySelf: FLEX_START,
-    minWidth: 0,
-  },
-};
-
-/**
  * `MuiChip`'s variants, in cascade order: a later entry wins over an earlier one.
  * MUI's theme merge replaces arrays, so an app overrides one variant by spreading
  * this list and appending its own entry with the same `props`.
@@ -177,7 +161,6 @@ export const CHIP_VARIANTS: (ChipStateVariant | ChipVariant)[] = [
   DELETABLE,
   DELETABLE_OUTLINED,
   FILTER_TAG,
-  N_TAG,
 ];
 
 export const MuiChip: Components<Theme>["MuiChip"] = {

@@ -33,7 +33,6 @@ describe("NTagCell", () => {
     expect(chips).toHaveLength(1);
     expect(chips[0]).toHaveTextContent("2 species");
     expect(chips[0]).toHaveClass("MuiChip-filled");
-    expect(chips[0]).not.toHaveClass("MuiChip-ntag");
   });
 
   it("should list the values in a tooltip on hover", async () => {

@@ -74,10 +74,6 @@ declare module "@mui/material/Chip" {
 
   interface ChipPropsVariantOverrides {
     filterTag: true;
-    /**
-     * @deprecated Use `NTagChip` from `contracts/cc/NTagChip/nTagChip`.
-     */
-    ntag: true;
   }
 }
 

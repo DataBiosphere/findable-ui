@@ -20,21 +20,6 @@ const { DEFAULT } = composeStories(stories);
 
 const LABEL = "3 species";
 
-// Label declarations the deprecated `ntag` variant gets, which NTagChip must set to the same values.
-const NTAG_LABEL_PROPERTIES = ["font", "padding-left", "padding-right"];
-
-// Root declarations a default-colour `ntag` chip gets from the deprecated `ntag` variant and the theme's default colour,
-// which NTagChip must set to the same values.
-const NTAG_ROOT_PROPERTIES = [
-  "background-color",
-  "box-shadow",
-  "color",
-  "font",
-  "height",
-  "justify-self",
-  "min-width",
-];
-
 const OVERRIDE_COLOR = "rgb(1, 2, 3)";
 
 // An app restyling one tag through `className`.
@@ -61,27 +46,6 @@ describe("NTagChip styles", () => {
       label: diffStyles(chip.label, base.label),
       root: diffStyles(chip.root, base.root),
     }).toMatchSnapshot();
-  });
-
-  it("should draw the tag as the ntag variant does", () => {
-    // Under MUI's default theme, so NTagChip's own styles are the only source of each value.
-    const chip = renderChipStyles(
-      <ThemeProvider theme={MUI_THEME}>
-        <NTagChip label={LABEL} />
-      </ThemeProvider>,
-    );
-    // The deprecated `ntag` variant, under findable-ui's theme at its default size.
-    const nTag = renderChipStyles(
-      <ThemeProvider theme={THEME}>
-        <Chip label={LABEL} variant="ntag" />
-      </ThemeProvider>,
-    );
-    expect(pickStyles(chip.root, "&", NTAG_ROOT_PROPERTIES)).toEqual(
-      pickStyles(nTag.root, "&", NTAG_ROOT_PROPERTIES),
-    );
-    expect(
-      pickStyles(chip.root, "& .MuiChip-label", NTAG_LABEL_PROPERTIES),
-    ).toEqual(pickStyles(nTag.label, "&", NTAG_LABEL_PROPERTIES));
   });
 
   it("should keep the theme's focus ring", () => {
