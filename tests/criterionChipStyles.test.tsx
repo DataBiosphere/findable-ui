@@ -1,7 +1,9 @@
 import styled from "@emotion/styled";
+import { jest } from "@jest/globals";
 import { Chip, type Theme, ThemeProvider } from "@mui/material";
 import { composeStories } from "@storybook/react";
-import { render } from "@testing-library/react";
+import "@testing-library/jest-dom";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { CriterionChip } from "../src/contracts/cc/CriterionChip/criterionChip";
 import * as stories from "../src/contracts/cc/CriterionChip/stories/criterionChip.stories";
@@ -70,7 +72,12 @@ function renderCriterionChipStyles(
 ): Record<string, ResolvedStyles> {
   return renderChipStyles(
     <ThemeProvider theme={theme}>
-      <CriterionChip {...extraProps} label={LABEL} onDelete={noop} />
+      <CriterionChip
+        {...extraProps}
+        label={LABEL}
+        onClick={noop}
+        onDelete={noop}
+      />
     </ThemeProvider>,
   );
 }
@@ -117,11 +124,8 @@ describe("CriterionChip styles", () => {
     );
   });
 
-  it("should show a pointer on the chip only when it has an onClick", () => {
-    expect(renderCriterionChipStyles(THEME).root["&"].cursor).toBe("default");
-    expect(
-      renderCriterionChipStyles(THEME, { onClick: noop }).root["&"].cursor,
-    ).toBe("pointer");
+  it("should show a pointer on the chip", () => {
+    expect(renderCriterionChipStyles(THEME).root["&"].cursor).toBe("pointer");
   });
 
   it("should keep the close icon's pointer when the theme's MuiChip sets another cursor", () => {
@@ -135,7 +139,7 @@ describe("CriterionChip styles", () => {
     ).toBe("pointer");
   });
 
-  it("should stay unclickable when given an onClick", () => {
+  it("should stay unclickable", () => {
     const { container } = render(
       <ThemeProvider theme={THEME}>
         <CriterionChip label={LABEL} onClick={noop} onDelete={noop} />
@@ -148,10 +152,53 @@ describe("CriterionChip styles", () => {
     expect(selectors).not.toContain("&:active");
   });
 
+  it("should name the chip as removing its filter", () => {
+    render(
+      <ThemeProvider theme={THEME}>
+        <CriterionChip label={LABEL} onClick={noop} onDelete={noop} />
+      </ThemeProvider>,
+    );
+    expect(
+      screen.getByRole("button", { name: `Remove filter: ${LABEL}` }),
+    ).toBeInTheDocument();
+  });
+
+  it("should keep the name's removal text out of view", () => {
+    render(
+      <ThemeProvider theme={THEME}>
+        <CriterionChip label={LABEL} onClick={noop} onDelete={noop} />
+      </ThemeProvider>,
+    );
+    expect(
+      pickStyles(getEmotionStyles(screen.getByText("Remove filter:")), "&", [
+        "clip",
+        "position",
+      ]),
+    ).toEqual({
+      clip: "rect(0 0 0 0)",
+      position: "absolute",
+    });
+  });
+
+  it("should remove the criterion when Enter or Space is pressed on it", () => {
+    const onClick = jest.fn();
+    const onDelete = jest.fn();
+    render(
+      <ThemeProvider theme={THEME}>
+        <CriterionChip label={LABEL} onClick={onClick} onDelete={onDelete} />
+      </ThemeProvider>,
+    );
+    const chip = screen.getByRole("button");
+    fireEvent.keyDown(chip, { key: "Enter" });
+    fireEvent.keyUp(chip, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(2);
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
   it("should draw a CloseRounded delete icon", () => {
     const { container } = render(
       <ThemeProvider theme={THEME}>
-        <CriterionChip label={LABEL} onDelete={noop} />
+        <CriterionChip label={LABEL} onClick={noop} onDelete={noop} />
       </ThemeProvider>,
     );
     expect(
@@ -164,7 +211,7 @@ describe("CriterionChip styles", () => {
   it("should let a className override the colours", () => {
     const { root } = renderChipStyles(
       <ThemeProvider theme={THEME}>
-        <OverriddenCriterionChip label={LABEL} onDelete={noop} />
+        <OverriddenCriterionChip label={LABEL} onClick={noop} onDelete={noop} />
       </ThemeProvider>,
     );
     expect(root["&"]["background-color"]).toBe(OVERRIDE_COLOR);
@@ -175,7 +222,7 @@ describe("CriterionChip styles", () => {
     const ref = createRef<HTMLDivElement>();
     const { container } = render(
       <ThemeProvider theme={THEME}>
-        <CriterionChip label={LABEL} onDelete={noop} ref={ref} />
+        <CriterionChip label={LABEL} onClick={noop} onDelete={noop} ref={ref} />
       </ThemeProvider>,
     );
     expect(ref.current).toBe(container.querySelector(".MuiChip-root"));

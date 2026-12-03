@@ -15,7 +15,7 @@ exports[`CriterionChip styles should keep its styles 1`] = `
       "border-radius": "4px",
       "box-shadow": "0 0 0 2px var(--palette-common-white)",
       "color": "var(--palette-ink-main)",
-      "cursor": "default",
+      "cursor": "pointer",
       "flex": "none",
       "font": "var(--font-body-small-400)",
       "gap": "8px",

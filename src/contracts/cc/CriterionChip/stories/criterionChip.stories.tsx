@@ -8,6 +8,7 @@ import { CriterionChip } from "../criterionChip";
 const meta = {
   args: {
     label: "Recommended",
+    onClick: fn(),
     onDelete: fn(),
   },
   component: CriterionChip,
