@@ -11,6 +11,8 @@ export type GetFocusFallback = () => HTMLElement | null;
 export interface PendingRemoval {
   /** Number of chips in the list before the removal. */
   count: number;
+  /** Element that held focus when the removal was recorded: the removed chip, or "Clear all". */
+  focused: HTMLElement;
   getFallback: GetFocusFallback;
   index: number;
 }

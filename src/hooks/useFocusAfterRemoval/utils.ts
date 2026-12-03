@@ -16,10 +16,13 @@ export function buildPendingRemoval(
 ): PendingRemoval | null {
   if (!container || !isFocusWithin(container)) return null;
   const chips = getChips(container);
-  const index = chips.indexOf(
-    container.ownerDocument.activeElement as HTMLElement,
-  );
-  return { count: chips.length, getFallback, index };
+  const focused = container.ownerDocument.activeElement as HTMLElement;
+  return {
+    count: chips.length,
+    focused,
+    getFallback,
+    index: chips.indexOf(focused),
+  };
 }
 
 /**
@@ -52,13 +55,16 @@ export function getFocusTarget(
 
 /**
  * Returns true when focus can be moved after a removal without taking it from where the user put it: it fell to the
- * body when the focused chip unmounted, or is still inside the list.
- * @param container - Element holding the chips, or null once it has unmounted.
+ * body when the focused chip unmounted, or is still on the element that held it when the removal was recorded (a chip
+ * keyed by index can stay mounted with the next chip's label). Focus anywhere else, including another chip, was moved
+ * by the user.
+ * @param pending - The pending removal.
  * @returns True when focus can be moved.
  */
-export function isFocusInPlace(container: HTMLElement | null): boolean {
-  const active = document.activeElement;
-  return !active || active === document.body || isFocusWithin(container);
+export function isFocusInPlace(pending: PendingRemoval): boolean {
+  const { focused } = pending;
+  const active = focused.ownerDocument.activeElement;
+  return !active || active === focused.ownerDocument.body || active === focused;
 }
 
 /**
@@ -87,6 +93,6 @@ export function settlePendingRemoval(
   pending: PendingRemoval | null,
 ): PendingRemoval | null {
   if (!pending || getChips(container).length >= pending.count) return pending;
-  if (isFocusInPlace(container)) getFocusTarget(container, pending)?.focus();
+  if (isFocusInPlace(pending)) getFocusTarget(container, pending)?.focus();
   return null;
 }

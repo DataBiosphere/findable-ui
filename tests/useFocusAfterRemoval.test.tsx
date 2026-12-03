@@ -116,6 +116,15 @@ describe("useFocusAfterRemoval", () => {
     expect(document.activeElement).toBe(elsewhere);
   });
 
+  it("should leave focus on another chip the user moved to before the list shrinks", async () => {
+    render(<Harness delay={100} items={ITEMS} />);
+    await deleteChip("Lung");
+    const brain = screen.getByRole("button", { name: "Brain" });
+    act(() => brain.focus());
+    await waitFor(() => expect(screen.queryByText("Lung")).toBeNull());
+    expect(document.activeElement).toBe(brain);
+  });
+
   it("should forget a removal once it has moved focus", async () => {
     render(<Harness items={ITEMS} />);
     await deleteChip("Heart");
@@ -174,10 +183,24 @@ describe("settlePendingRemoval", () => {
     const { list, outside } = buildList(2);
     const pending = {
       count: 2,
+      focused: outside,
       getFallback: (): HTMLElement => outside,
       index: 0,
     };
     expect(settlePendingRemoval(list, pending)).toBe(pending);
+  });
+
+  it("should move focus when it is still on the element that held it", () => {
+    const { chips, list, outside } = buildList(2);
+    chips[1].focus();
+    const pending = {
+      count: 3,
+      focused: chips[1],
+      getFallback: (): HTMLElement => outside,
+      index: 0,
+    };
+    settlePendingRemoval(list, pending);
+    expect(document.activeElement).toBe(chips[0]);
   });
 
   it("should drop the removal once the list has shrunk", () => {
@@ -185,6 +208,7 @@ describe("settlePendingRemoval", () => {
     chips[0].focus();
     const pending = {
       count: 2,
+      focused: chips[0],
       getFallback: (): HTMLElement => outside,
       index: 1,
     };
