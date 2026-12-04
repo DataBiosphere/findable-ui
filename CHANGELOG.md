@@ -1,5 +1,18 @@
 # Changelog
 
+## [65.0.0](https://github.com/DataBiosphere/findable-ui/compare/v64.0.0...v65.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* tell screen readers that a column filter tag removes its filter ([#1359](https://github.com/DataBiosphere/findable-ui/issues/1359)) (#1377)
+
+### Bug Fixes
+
+* keep keyboard focus in place when a filter tag is removed ([#1378](https://github.com/DataBiosphere/findable-ui/issues/1378)) ([#1387](https://github.com/DataBiosphere/findable-ui/issues/1387)) ([ab3f948](https://github.com/DataBiosphere/findable-ui/commit/ab3f948491a0160f708b96eb5eab735375d99c9c))
+* show the copy confirmation only when copying succeeds ([#1350](https://github.com/DataBiosphere/findable-ui/issues/1350)) ([#1383](https://github.com/DataBiosphere/findable-ui/issues/1383)) ([37a185a](https://github.com/DataBiosphere/findable-ui/commit/37a185a98918a5b0abd319e2df14925ac61148e3))
+* tell screen readers that a column filter tag removes its filter ([#1359](https://github.com/DataBiosphere/findable-ui/issues/1359)) ([#1377](https://github.com/DataBiosphere/findable-ui/issues/1377)) ([30fcab1](https://github.com/DataBiosphere/findable-ui/commit/30fcab17f5ba602743fb91cf84abe9215f46aa8e))
+
 ## [64.0.0](https://github.com/DataBiosphere/findable-ui/compare/v63.0.0...v64.0.0) (2026-12-03)
 
 
