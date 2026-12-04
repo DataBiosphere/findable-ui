@@ -55,3 +55,7 @@ export const REQUIRED: PartialColumn = {
 };
 
 export const COLUMNS = [DESCRIPTION, REQUIRED, BIONETWORK, EXAMPLE];
+
+export const WITH_TAGS_FILTER_STORE: Record<string, unknown> = {
+  bioNetwork: ["Brain", "Lung"],
+};

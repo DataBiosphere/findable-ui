@@ -1,5 +1,5 @@
 import { Paper } from "@mui/material";
-import { JSX, useId, useState } from "react";
+import { JSX, useId, useRef, useState } from "react";
 import { isRangeCategoryView } from "../../../../common/categories/views/range/typeGuards";
 import { PAPER_PROPS } from "../../../../styles/common/mui/paper";
 import { TEST_IDS } from "../../../../tests/testIds";
@@ -20,6 +20,7 @@ import { ClickAway } from "./components/ClickAway/clickAway";
 import { DrawerTransition } from "./components/DrawerTransition/drawerTransition";
 import { MenuTransition } from "./components/MenuTransition/menuTransition";
 import { POPPER_PROPS } from "./components/Popper/constants";
+import { FilterLabelRefContext } from "./context";
 import { StyledPopper } from "./filter.styles";
 import { FilterProps } from "./types";
 import { getCloseCategoryLabel, getPopperOptions } from "./utils";
@@ -28,7 +29,7 @@ import { getCloseCategoryLabel, getPopperOptions } from "./utils";
  * Category filter: a label button that opens the category's filter panel, followed by the given tags.
  * The panel is a non-modal dialog, showing a range form for range categories and a menu of values otherwise. In the drawer it slides in over a backdrop with a close button, and closing it from the backdrop, with Escape, or with the close button also invokes closeAncestor.
  * Otherwise it grows as a menu below its label, kept clear of the header. The page and the sidebar scroll while it is open: it follows its label, and hides while the label is scrolled out of view. A click away from it, which still reaches what it lands on, or Escape closes it, and its label toggles it.
- * Focus moves to the panel's first control as it opens (or stays on its search box), and Tab flows on from its edges as if the panel sat right after its label: Tab from its last control closes it and moves to what follows the label, and Shift+Tab from its first control returns to the label. Escape, or closing it from its own close control, returns focus to the label. When the label sits in a MUI dialog, the panel renders inside the dialog, so the dialog's focus trap doesn't pull focus back out of it.
+ * Focus moves to the panel's first control as it opens (or stays on its search box), and Tab flows on from its edges as if the panel sat right after its label: Tab from its last control closes it and moves to what follows the label, and Shift+Tab from its first control returns to the label. Escape, or closing it from its own close control, returns focus to the label, as does removing the last of the tags when they are `FilterTags`. When the label sits in a MUI dialog, the panel renders inside the dialog, so the dialog's focus trap doesn't pull focus back out of it.
  * TODO(cc) refactor: build tags from categoryView for selected values.
  * TODO(cc) tests: add tests for selected values (rending of tags) for select and range categories.
  * @param props - Component props.
@@ -58,6 +59,8 @@ export const Filter = ({
   // The dialog the label sits in, if any, found when the panel opens. Kept after
   // it closes, so the panel doesn't move to the body during its exit transition.
   const [container, setContainer] = useState<HTMLElement | null>(null);
+  // The label, where focus returns once the last of the category's tags is removed.
+  const labelRef = useRef<HTMLButtonElement>(null);
   return (
     <PopperProvider>
       {({ anchorEl, onClose, onOpen, open }): JSX.Element => {
@@ -80,6 +83,7 @@ export const Filter = ({
                 trackFilterOpened?.({ category: categoryView.key });
               }}
               panelId={panelId}
+              ref={labelRef}
               surfaceType={surfaceType}
             />
             {isDrawer && (
@@ -167,7 +171,9 @@ export const Filter = ({
                 );
               }}
             </StyledPopper>
-            {tags}
+            <FilterLabelRefContext.Provider value={labelRef}>
+              {tags}
+            </FilterLabelRefContext.Provider>
           </>
         );
       }}

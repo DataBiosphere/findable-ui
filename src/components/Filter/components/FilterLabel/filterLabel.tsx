@@ -1,5 +1,5 @@
 import { ArrowDropDownRounded } from "@mui/icons-material";
-import { JSX, MouseEvent } from "react";
+import type { JSX, MouseEvent, Ref } from "react";
 import { DataDictionaryAnnotation } from "../../../../common/entities";
 import { getPopupAriaProps, HAS_POPUP } from "../../../../utils/ariaPopup";
 import { Tooltip } from "../../../DataDictionary/components/Tooltip/tooltip";
@@ -22,6 +22,8 @@ export interface FilterLabelProps {
    * expanded state but names no controlled surface.
    */
   panelId?: string;
+  /** Ref to the label's button, e.g. to return focus to it once the category's last tag is removed. */
+  ref?: Ref<HTMLButtonElement>;
   surfaceType: SURFACE_TYPE;
 }
 
@@ -36,6 +38,7 @@ export interface FilterLabelProps {
  * @param props.label - Filter label.
  * @param props.onClick - Function invoked when the button is clicked.
  * @param props.panelId - Id of the filter panel this label opens; without it, no aria-controls is set.
+ * @param props.ref - Ref to the label's button.
  * @param props.surfaceType - Filter surface type.
  * @returns The filter label.
  */
@@ -47,6 +50,7 @@ export const FilterLabel = ({
   label,
   onClick,
   panelId,
+  ref,
   surfaceType,
 }: FilterLabelProps): JSX.Element => {
   const filterLabel = count ? `${label}\xa0(${count})` : label; // When the count is present, a non-breaking space is used to prevent it from being on its own line
@@ -78,6 +82,7 @@ export const FilterLabel = ({
         fullWidth
         isOpen={isOpen}
         onClick={onClick}
+        ref={ref}
         surfaceType={surfaceType}
       >
         {filterLabel}

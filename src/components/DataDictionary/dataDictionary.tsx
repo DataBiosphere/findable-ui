@@ -12,6 +12,7 @@ import { Description } from "./components/Description/description";
 import { Entities } from "./components/Entities/entities";
 import { ColumnFilterTags } from "./components/Filters/components/ColumnFilterTags/columnFilterTags";
 import { Filters } from "./components/Filters/filters";
+import { ColumnFilterButtonsProvider } from "./components/Filters/provider";
 import { EntitiesLayout as DefaultEntitiesLayout } from "./components/Layout/components/EntitiesLayout/entitiesLayout";
 import { FiltersLayout as DefaultFiltersLayout } from "./components/Layout/components/FiltersLayout/filtersLayout";
 import { OutlineLayout as DefaultOutlineLayout } from "./components/Layout/components/OutlineLayout/outlineLayout";
@@ -27,6 +28,7 @@ import { extractColumnId, getValidColumnIds } from "./utils";
 
 /**
  * Data dictionary view: the title, the outline of classes, the filters with their tags, and the description and entities.
+ * A filter tag's column filter button takes focus once the last tag is removed.
  * Throws during render when no configured data dictionary has a matching path, or when the column filters URL param is malformed or names an unknown column.
  * From 1024px up, a grid of title, outline, filters and entities areas: the title pins below the header in a fixed-height row (a long title truncates), and the outline and filters pin below the title.
  * The filters are measured once mounted, for the HTML scroll-padding-top, with a server-rendered fallback until then.
@@ -86,10 +88,12 @@ export const DataDictionary = <T extends RowData = Attribute>({
       <OutlineLayout>
         <Outline outline={outline} />
       </OutlineLayout>
-      <FiltersLayout ref={filtersRef}>
-        <Filters download={download} table={table} />
-        <ColumnFilterTags table={table} />
-      </FiltersLayout>
+      <ColumnFilterButtonsProvider>
+        <FiltersLayout ref={filtersRef}>
+          <Filters download={download} table={table} />
+          <ColumnFilterTags table={table} />
+        </FiltersLayout>
+      </ColumnFilterButtonsProvider>
       <Fade in={isMeasured}>
         {/* Fade in entities after hydration, once the filters are measured. */}
         <EntitiesLayout>

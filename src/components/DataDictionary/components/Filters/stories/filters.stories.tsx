@@ -1,14 +1,12 @@
 import { Box } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { functionalUpdate, Table } from "@tanstack/react-table";
 import { JSX } from "react";
-import { action } from "storybook/actions";
+import { ColumnFilterTags } from "../components/ColumnFilterTags/columnFilterTags";
 import { Filters } from "../filters";
+import { ColumnFilterButtonsProvider } from "../provider";
 import type { FiltersProps } from "../types";
-import { COLUMNS, DOWNLOAD } from "./constants";
-import { useFilterStore, useGlobalFilterStore } from "./hook";
-import { PartialColumn } from "./types";
-import { buildColumnFilters } from "./utils";
+import { DOWNLOAD, WITH_TAGS_FILTER_STORE } from "./constants";
+import { useMockTable } from "./hook";
 
 const meta: Meta<typeof Filters> = {
   component: Filters,
@@ -28,36 +26,18 @@ type Story = StoryObj<typeof meta>;
 const DefaultStory = ({
   download,
 }: Pick<FiltersProps, "download">): JSX.Element => {
-  const { filterStore, setFilterStore } = useFilterStore();
-  const { globalFilter, setGlobalFilter } = useGlobalFilterStore();
-
-  // Builds column filters from filter store.
-  const columnFilters = buildColumnFilters(filterStore);
-
-  const makeColumn = (column: PartialColumn): PartialColumn => ({
-    ...column,
-    getFilterValue: () => filterStore[column.id],
-    getIsFiltered: () => !!filterStore[column.id],
-    setFilterValue: (updaterOrValue: unknown): unknown => {
-      const next = functionalUpdate(updaterOrValue, filterStore[column.id]);
-      setFilterStore({ ...filterStore, [column.id]: next });
-      action("setFilterValue")(next);
-      return next;
-    },
-  });
-
-  // Make the columns.
-  const columns = COLUMNS.map(makeColumn);
-
-  const table = {
-    getAllColumns: () => columns,
-    getColumn: (columnId: string) => columns.find(({ id }) => id === columnId)!,
-    getState: () => ({ columnFilters, globalFilter }),
-    options: { enableColumnFilters: true, enableGlobalFilter: true },
-    setGlobalFilter,
-  } as Table<unknown>;
-
+  const table = useMockTable();
   return <Filters download={download} table={table} />;
+};
+
+const WithTagsStory = (): JSX.Element => {
+  const table = useMockTable(WITH_TAGS_FILTER_STORE);
+  return (
+    <ColumnFilterButtonsProvider>
+      <Filters table={table} />
+      <ColumnFilterTags table={table} />
+    </ColumnFilterButtonsProvider>
+  );
 };
 
 export const Default: Story = {
@@ -66,4 +46,8 @@ export const Default: Story = {
 
 export const WithDownload: Story = {
   render: () => <DefaultStory download={DOWNLOAD} />,
+};
+
+export const WithTags: Story = {
+  render: () => <WithTagsStory />,
 };

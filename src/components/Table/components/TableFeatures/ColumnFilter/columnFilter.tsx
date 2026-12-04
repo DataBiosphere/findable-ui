@@ -35,6 +35,7 @@ import { ColumnFilterProps } from "./types";
  * @param props.className - Class name applied to the panel.
  * @param props.column - TanStack column.
  * @param props.placement - Edge of the button the panel lines up with; defaults to its end.
+ * @param props.ref - Ref to the button opening the panel.
  * @returns The column filter button and panel.
  */
 export const ColumnFilter = <T extends RowData>({
@@ -42,6 +43,7 @@ export const ColumnFilter = <T extends RowData>({
   className,
   column,
   placement = COLUMN_FILTER_PLACEMENT.BOTTOM_END,
+  ref,
 }: ColumnFilterProps<T>): JSX.Element => {
   // Grab the unique values for the column.
   const facetedUniqueValues = column.getFacetedUniqueValues();
@@ -73,6 +75,7 @@ export const ColumnFilter = <T extends RowData>({
             endIcon={<DropDownIcon color={SVG_ICON_PROPS.COLOR.INK_LIGHT} />}
             onClick={(e) => (open ? onClose() : onOpen(e))}
             open={open}
+            ref={ref}
             size={BUTTON_PROPS.SIZE.LARGE}
           >
             <Grid {...GRID_PROPS}>

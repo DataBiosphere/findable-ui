@@ -8,4 +8,6 @@ export interface ColumnFilterTagProps<
   T extends RowData,
 > extends BaseComponentProps {
   column: Column<T>;
+  /** Function invoked just before a chip's value is removed from the filter. */
+  onRemoving?: () => void;
 }
