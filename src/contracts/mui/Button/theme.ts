@@ -68,8 +68,6 @@ export const OUTLINED_SECONDARY: ButtonVariant = {
 export const SIZE_LARGE: ButtonVariant = {
   props: { size: BUTTON_PROPS.SIZE.LARGE },
   style: {
-    padding: "10px 16px",
-    // eslint-disable-next-line sort-keys -- disabling key order for readability
     ".MuiButton-icon": {
       ".MuiSvgIcon-root": {
         fontSize: "20px",
@@ -91,7 +89,6 @@ export const TEXT_PRIMARY: ButtonVariant = {
   style: {
     alignSelf: "center",
     color: PALETTE.PRIMARY_MAIN,
-    minWidth: 0,
     padding: 0,
     // eslint-disable-next-line sort-keys -- disabling key order for readability
     "&:hover": {
@@ -109,9 +106,6 @@ export const ACTIVE_NAV: ButtonVariant = {
   style: {
     backgroundColor: PALETTE.SMOKE_LIGHT,
     color: PALETTE.INK_MAIN,
-    font: FONT.BODY_500,
-    minWidth: 0,
-    textTransform: "capitalize",
     whiteSpace: "nowrap",
     // eslint-disable-next-line sort-keys -- disabling key order for readability
     "&:hover, &.Mui-focusVisible": {
@@ -125,8 +119,6 @@ export const BACK_NAV: ButtonVariant = {
   style: ({ theme }) => ({
     ...theme.typography["heading-small"],
     color: PALETTE.INK_MAIN,
-    minWidth: 0,
-    textTransform: "capitalize",
     whiteSpace: "nowrap",
     // eslint-disable-next-line sort-keys -- disabling key order for readability
     "&:hover, &.Mui-focusVisible": {
@@ -139,9 +131,6 @@ export const NAV: ButtonVariant = {
   props: { variant: "nav" },
   style: {
     color: PALETTE.INK_MAIN,
-    font: FONT.BODY_500,
-    minWidth: 0,
-    textTransform: "capitalize",
     whiteSpace: "nowrap",
     // eslint-disable-next-line sort-keys -- disabling key order for readability
     "&:hover, &.Mui-focusVisible": {
@@ -194,6 +183,7 @@ export const MuiButton: Components<Theme>["MuiButton"] = {
       font: FONT.BODY_500,
       gap: 4,
       letterSpacing: "normal",
+      minWidth: 0,
       padding: "10px 16px",
       textTransform: "capitalize",
       variants: BUTTON_VARIANTS,
