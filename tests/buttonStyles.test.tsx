@@ -139,6 +139,19 @@ describe("MuiButton theme styles", () => {
   }
 });
 
+describe("MuiButton min-width", () => {
+  // Every button fits its label, matching the Findable-Contract Figma library: the root
+  // override replaces MUI's default 64px minimum width for every variant.
+  for (const combination of [...COMBINATIONS, ...NAV_VARIANTS]) {
+    for (const size of Object.values(BUTTON_PROPS.SIZE)) {
+      const props = { ...combination, size };
+      it(`should have a min-width of 0 for the ${toName(props)} button`, () => {
+        expect(renderButtonStyles(props).root["&"]["min-width"]).toBe("0");
+      });
+    }
+  }
+});
+
 describe("MuiButton exported variants", () => {
   // These render outside the story, because the story's decorator always applies
   // the default theme. An app overrides one variant by spreading BUTTON_VARIANTS and appending its
