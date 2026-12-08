@@ -206,6 +206,31 @@ describe("useRequestFileLocation", () => {
     );
   });
 
+  it("stops polling once the page unmounts while the file is still being prepared", async () => {
+    jest.useFakeTimers();
+    const fetchMock = jest.fn<typeof fetch>().mockResolvedValue(
+      createFileLocationResponse({
+        Location: RETRY_URL,
+        "Retry-After": 1,
+        Status: FILE_LOCATION_PENDING,
+      }),
+    );
+    global.fetch = fetchMock;
+
+    const { result, unmount } = renderHook(() =>
+      useRequestFileLocation(REQUEST_URL),
+    );
+
+    act(() => {
+      result.current.run();
+    });
+    unmount();
+    await flushScheduledRequest();
+    await flushScheduledRequest(1000);
+
+    expect(fetchMock).not.toHaveBeenCalledWith(RETRY_URL, expect.anything());
+  });
+
   describe("when the request fails", () => {
     beforeEach(() => {
       // React logs errors caught by the boundary.
@@ -225,6 +250,12 @@ describe("useRequestFileLocation", () => {
             json: () => Promise.reject(new Error("Invalid JSON")),
           } as Response),
         "Invalid JSON",
+      ],
+      [
+        "the file location status is neither pending nor found",
+        (): Promise<Response> =>
+          Promise.resolve(createFileLocationResponse({ Status: 500 })),
+        "File location request failed with status 500",
       ],
     ])(
       "should reject the request, rather than leave it pending, when %s",

@@ -32,7 +32,7 @@ export interface UseRequestFileLocationResult {
 export type Method = METHOD;
 
 type ResolveFn = (file: FileLocation | PromiseLike<FileLocation>) => void;
-type RejectFn = (reason: Error | FileLocation) => void;
+type RejectFn = (reason: Error) => void;
 type AccessTokenGetter = () => string | undefined;
 
 /**
@@ -77,7 +77,7 @@ export const getFileLocation = async (
 /**
  * Function that will recursively keep making requests to get the file location until gets a 302 or an error.
  * A failed request (network error, or a response that is not JSON) rejects the promise, rather than leaving it
- * pending indefinitely.
+ * pending indefinitely. A terminal status other than 302 rejects with an error that names the status.
  * @param url - url for the get request
  * @param getAccessToken - Access token getter.
  * @param resolve - function to resolve the running promise
@@ -100,10 +100,11 @@ const scheduleFileLocation = (
       (result: FileLocation) => {
         if (result.status === FILE_LOCATION_PENDING) {
           if (!active.current) {
-            reject({
-              location: "",
-              status: 499, //Client Closed Request
-            });
+            reject(
+              new Error(
+                "File location request cancelled because the component unmounted",
+              ),
+            );
             return;
           }
           scheduleFileLocation(
@@ -117,7 +118,11 @@ const scheduleFileLocation = (
         } else if (result.status === FILE_LOCATION_SUCCESSFULLY) {
           resolve(result);
         } else {
-          reject(result);
+          reject(
+            new Error(
+              `File location request failed with status ${result.status}`,
+            ),
+          );
         }
       },
       reject,
