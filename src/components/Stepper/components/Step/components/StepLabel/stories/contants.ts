@@ -11,9 +11,3 @@ export const DISABLED_CONTROLS: (keyof ComponentProps<typeof StepLabel>)[] = [
   "slotProps",
   "slots",
 ];
-
-export const EXCLUDED_CONTROLS: (keyof ComponentProps<typeof StepLabel>)[] = [
-  "componentsProps", // deprecated
-  "StepIconComponent", // deprecated
-  "StepIconProps", // deprecated
-];

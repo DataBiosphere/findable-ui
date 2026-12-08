@@ -232,11 +232,11 @@ describe("LightboxFigure", () => {
       ).disabled,
     ).toBe(true);
     // `outlined` `secondary` is the white button; `contained` `secondary` has no theme styles.
-    expect(
-      within(dialog)
-        .getByRole("button", { name: "Fit to screen" })
-        .classList.contains("MuiButton-outlinedSecondary"),
-    ).toBe(true);
+    const { classList } = within(dialog).getByRole("button", {
+      name: "Fit to screen",
+    });
+    expect(classList.contains("MuiButton-outlined")).toBe(true);
+    expect(classList.contains("MuiButton-colorSecondary")).toBe(true);
   });
 
   it("links View original and Download to the original file", async () => {

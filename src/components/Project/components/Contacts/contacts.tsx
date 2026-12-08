@@ -26,7 +26,7 @@ export const Contacts = ({ contacts }: ContactsProps): JSX.Element => {
         contacts.map(({ email, institution, name }, c) => (
           <SectionContentListItem key={`${name}${c}`}>
             <Typography
-              fontWeight={500}
+              sx={{ fontWeight: 500 }}
               variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400_2_LINES}
             >
               {name}

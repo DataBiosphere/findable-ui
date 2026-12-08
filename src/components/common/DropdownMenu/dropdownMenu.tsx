@@ -47,10 +47,7 @@ export interface DropdownMenuProps extends Omit<
  * @param props.children - Builds the menu items, given a function that closes the menu.
  * @param props.className - Class name applied to the menu.
  * @param props.disabled - Whether the control that opens the menu is disabled.
- * @param props.MenuListProps - Deprecated Mui menu list props, merged into the menu's slot props.
- * @param props.PaperProps - Deprecated Mui paper props, merged into the menu's slot props.
  * @param props.slotProps - Mui menu slot props, merged with the default dropdown menu slot props.
- * @param props.TransitionProps - Deprecated Mui transition props, merged into the menu's slot props.
  * @returns The menu control and the menu.
  */
 export const DropdownMenu = ({
@@ -58,10 +55,7 @@ export const DropdownMenu = ({
   children,
   className,
   disabled,
-  MenuListProps,
-  PaperProps,
   slotProps,
-  TransitionProps,
   ...props /* Spread props to allow for Mui Menu specific prop overrides e.g. "anchorOrigin". */
 }: DropdownMenuProps): JSX.Element => {
   const {
@@ -87,12 +81,10 @@ export const DropdownMenu = ({
         onClose={closeMenu}
         open={open}
         {...props}
-        slotProps={getSlotProps(DEFAULT_DROPDOWN_MENU_PROPS.slotProps, {
-          MenuListProps,
-          PaperProps,
-          TransitionProps,
+        slotProps={getSlotProps(
+          DEFAULT_DROPDOWN_MENU_PROPS.slotProps,
           slotProps,
-        })}
+        )}
       >
         {children ? children({ closeMenu }) : null}
       </StyledMenu>

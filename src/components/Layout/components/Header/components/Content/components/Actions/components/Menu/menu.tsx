@@ -1,5 +1,5 @@
 import { MenuRounded } from "@mui/icons-material";
-import { Fade, IconButton, Dialog as MDialog } from "@mui/material";
+import { IconButton, Dialog as MDialog } from "@mui/material";
 import type { Ref } from "react";
 import { CSSProperties, Fragment, JSX, useEffect, useId } from "react";
 import {
@@ -90,8 +90,10 @@ export const Menu = ({
         {...DIALOG_PROPS}
         onClose={closeMenu}
         open={open}
-        slotProps={{ paper: applySlotId(dialogId, DIALOG_PAPER_PROPS) }}
-        TransitionComponent={Fade}
+        slotProps={{
+          ...DIALOG_PROPS.slotProps,
+          paper: applySlotId(dialogId, DIALOG_PAPER_PROPS),
+        }}
       >
         <AppBar component="div" elevation={0}>
           <Toolbar onClose={closeMenu} {...headerProps} />

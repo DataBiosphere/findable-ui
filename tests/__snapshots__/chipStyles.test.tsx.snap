@@ -2798,6 +2798,13 @@ exports[`MuiChip theme styles should keep the styles of a chip with no size 1`] 
       "font-family": "Inter",
       "height": "20px",
     },
+    "& .MuiChip-avatar": {
+      "font-size": "0.625rem",
+      "height": "18px",
+      "margin-left": "4px",
+      "margin-right": "-4px",
+      "width": "18px",
+    },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "font-size": "16px",

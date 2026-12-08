@@ -55,7 +55,7 @@ export const Left = styled.div`
   grid-area: left;
   justify-content: flex-start;
 
-  .MuiButton-navPrimary {
+  .MuiButton-nav.MuiButton-colorPrimary {
     &:first-child:not(style)${ignoreSsrWarning} {
       margin-left: 24px;
     }

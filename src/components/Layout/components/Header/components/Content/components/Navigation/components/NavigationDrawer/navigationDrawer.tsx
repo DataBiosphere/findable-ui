@@ -9,7 +9,6 @@ import { DrawerNavigation as Navigation } from "../../../Actions/components/Menu
 import { Toolbar } from "../../../Actions/components/Menu/components/Toolbar/toolbar";
 import { MenuItem } from "../NavigationMenuItems/navigationMenuItems";
 import { DIALOG_PROPS } from "./common/constants";
-import { Slide } from "./components/Slide/slide";
 import {
   Button as BackButton,
   Content,
@@ -66,12 +65,7 @@ export const NavigationDrawer = ({
       >
         {menuLabel}
       </Button>
-      <Dialog
-        {...DIALOG_PROPS}
-        onClose={closeDrawers}
-        open={open}
-        TransitionComponent={Slide}
-      >
+      <Dialog {...DIALOG_PROPS} onClose={closeDrawers} open={open}>
         <AppBar component="div" elevation={1}>
           <Toolbar onClose={closeDrawers} {...headerProps} />
         </AppBar>

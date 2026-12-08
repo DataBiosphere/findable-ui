@@ -42,7 +42,7 @@ export const TerraSetUpForm = ({
   return (
     <StyledFluidPaper>
       <StyledStack direction={STACK_PROPS.DIRECTION.ROW} useFlexGap>
-        <Stack gap={1} useFlexGap>
+        <Stack sx={{ gap: 1 }} useFlexGap>
           <SectionTitle title="Complete your setup" />
           <Typography
             color={TYPOGRAPHY_PROPS.COLOR.INK_LIGHT}

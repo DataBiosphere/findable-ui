@@ -28,14 +28,13 @@ export const DEFAULT: Story = {
  */
 export const ALL_COMBINATIONS: Story = {
   render: () => (
-    <Stack gap={4} padding={4}>
+    <Stack sx={{ gap: 4, padding: 4 }}>
       {COMBINATIONS.map((combination) =>
         SIZES.map((size) => (
           <Stack
             key={`${combination.variant}-${combination.color}-${size}`}
-            alignItems="center"
             direction="row"
-            gap={6}
+            sx={{ alignItems: "center", gap: 6 }}
           >
             <Button {...combination} size={size}>
               {`${combination.variant} ${combination.color} ${size}`}

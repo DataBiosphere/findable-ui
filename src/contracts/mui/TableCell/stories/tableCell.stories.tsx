@@ -49,7 +49,7 @@ export const DEFAULT: Story = {
  */
 export const ALL_COMBINATIONS: Story = {
   render: () => (
-    <Stack gap={4}>
+    <Stack sx={{ gap: 4 }}>
       {SIZES.map((size) => (
         <Table key={size} size={size}>
           <TableHead>

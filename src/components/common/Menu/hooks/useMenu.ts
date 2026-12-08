@@ -4,7 +4,6 @@ import {
   getMenuSlotProps,
   getPopupAriaProps,
   HAS_POPUP,
-  MenuSlotPropsSource,
   PopupAriaProps,
 } from "../../../../utils/ariaPopup";
 
@@ -15,14 +14,12 @@ export interface UseMenu<E extends HTMLElement> {
   anchorEl: E | null;
   /**
    * Returns `slotProps` for the menu with its id on the `role="menu"` list,
-   * merged over the component's defaults and the caller's slot props —
-   * including the deprecated `MenuListProps`, `PaperProps` and
-   * `TransitionProps`, which setting `slotProps` would otherwise drop. Pass the
+   * merged over the component's defaults and the caller's slot props. Pass the
    * result as the menu's `slotProps`; see `getMenuSlotProps` for the details.
    */
   getSlotProps: (
     defaults?: MenuProps["slotProps"],
-    caller?: MenuSlotPropsSource,
+    slotProps?: MenuProps["slotProps"],
   ) => MenuProps["slotProps"];
   /**
    * Per-instance DOM id for the surface this menu opens, for the trigger's
@@ -76,8 +73,8 @@ export const useMenu = <E extends HTMLElement>({
   );
 
   const getSlotProps = useCallback(
-    (defaults?: MenuProps["slotProps"], caller?: MenuSlotPropsSource) =>
-      getMenuSlotProps(id, defaults, caller),
+    (defaults?: MenuProps["slotProps"], slotProps?: MenuProps["slotProps"]) =>
+      getMenuSlotProps(id, defaults, slotProps),
     [id],
   );
 

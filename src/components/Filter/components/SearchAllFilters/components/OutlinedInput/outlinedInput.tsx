@@ -10,24 +10,24 @@ import { isButtonIn } from "./utils";
 /**
  * Search all filters input, with a search adornment and a clear button that invokes the autocomplete context's onClear. The clear button shows while the autocomplete is open: always in the popper drawer, otherwise only with a search term.
  * The clear button is out of the tab order, so Tab moves from the input to the next control; Escape clears the search from the keyboard.
- * @param props - Component props, the Mui Autocomplete input params; the input label props are not applied.
+ * @param props - Component props, the Mui Autocomplete input params; the input label slot props are not applied.
  * @returns The search all filters input.
  */
 export const OutlinedInput = (
   props: AutocompleteRenderInputParams,
 ): JSX.Element => {
-  // Destructure InputLabelProps out so it isn't spread onto the component.
+  // The input slot props go on the input root and the html input slot props, which carry the combobox role, on the input element; the input label slot props are not applied.
   const {
-    InputLabelProps: _InputLabelProps,
-    InputProps,
+    slotProps: { htmlInput, input },
     ...outlinedInputProps
   } = props;
   const { onClear, open, searchTerm, surfaceType } = useAutocomplete();
   return (
     <StyledOutlinedInput
       {...TEXT_FIELD_PROPS}
-      {...InputProps}
+      {...input}
       {...outlinedInputProps}
+      inputProps={htmlInput}
       endAdornment={
         <ClearInputAdornment
           in={isButtonIn(surfaceType, searchTerm, open)}

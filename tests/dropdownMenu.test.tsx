@@ -50,11 +50,11 @@ describe("DropdownMenu", () => {
     expectControlsResolveToMenu(trigger);
   });
 
-  // MUI Menu builds `{ list: MenuListProps, ...slotProps }`, so setting the
-  // list slot for the id would silently drop a caller's deprecated MenuListProps.
-  it("should keep a caller's MenuListProps alongside the id", () => {
+  // The id goes on the list slot, so it must be merged with a caller's list
+  // slot props rather than replace them.
+  it("should keep a caller's list slot props alongside the id", () => {
     renderDropdownMenu({
-      MenuListProps: { className: "from-menu-list-props" },
+      slotProps: { list: { className: "from-menu-list-props" } },
     });
     const trigger = screen.getByRole("button", { name: TRIGGER_NAME });
 

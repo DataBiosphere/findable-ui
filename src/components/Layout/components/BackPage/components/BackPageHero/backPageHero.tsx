@@ -49,7 +49,7 @@ export const BackPageHero = ({
   return (
     <Fragment>
       <HeroHeadline>
-        <HeroHeader gap={1}>
+        <HeroHeader sx={{ gap: 1 }}>
           {breadcrumbs ? (
             isBreadcrumbArray(breadcrumbs) ? (
               <Breadcrumbs breadcrumbs={breadcrumbs} />

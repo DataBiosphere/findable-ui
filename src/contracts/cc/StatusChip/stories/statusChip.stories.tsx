@@ -22,7 +22,7 @@ export const DEFAULT: Story = {};
  */
 export const ALL_COLORS: Story = {
   render: () => (
-    <Stack direction="row" gap={4} padding={4}>
+    <Stack direction="row" sx={{ gap: 4, padding: 4 }}>
       {Object.values(STATUS_CHIP_PROPS.COLOR).map((color) => (
         <StatusChip key={color} color={color} label={color} />
       ))}

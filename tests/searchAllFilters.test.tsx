@@ -116,10 +116,10 @@ describe("SearchAllFilters keyboard", () => {
       pickStyles(
         getEmotionStyles(within(option).getByText(", Biological Sex")),
         "&",
-        ["clip", "height", "overflow", "position", "width"],
+        ["clip-path", "height", "overflow", "position", "width"],
       ),
     ).toEqual({
-      clip: "rect(0 0 0 0)",
+      "clip-path": "inset(50%)",
       height: "1px",
       overflow: "hidden",
       position: "absolute",

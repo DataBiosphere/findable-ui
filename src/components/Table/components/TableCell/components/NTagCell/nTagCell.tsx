@@ -51,7 +51,7 @@ export const NTagCell = ({
           Tag={<NTagChip label={`${metadataCount} ${label}`} tabIndex={0} />}
           TooltipTitle={
             <Typography
-              display="block"
+              sx={{ display: "block" }}
               variant={TYPOGRAPHY_PROPS.VARIANT.BODY_SMALL_400}
             >
               {stringifyMetadataValues(values)}

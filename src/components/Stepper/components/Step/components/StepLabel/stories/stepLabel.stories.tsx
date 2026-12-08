@@ -9,7 +9,7 @@ import { configureControls } from "../../../../../../../storybook/controls/utils
 import * as stories from "../components/Label/stories/label.stories";
 import { Optional } from "../components/Optional/optional";
 import { StepLabel } from "../stepLabel";
-import { DISABLED_CONTROLS, EXCLUDED_CONTROLS } from "./contants";
+import { DISABLED_CONTROLS } from "./contants";
 
 const { Default: Label, WithIcon: LabelWithIcon } = composeStories(stories);
 
@@ -19,7 +19,6 @@ const meta: Meta<typeof StepLabel> = {
     CONTROL_TYPE.DISABLED,
   ),
   component: StepLabel,
-  parameters: { controls: { exclude: EXCLUDED_CONTROLS } },
   title: "Components/Stepper/StepLabel",
 };
 

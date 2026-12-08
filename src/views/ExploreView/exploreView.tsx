@@ -153,7 +153,7 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
           <StyledStack>
             <StyledGrid data-testid={TEST_IDS.FILTER_CONTROLS}>
               <SidebarLabel label={"Filters"} />
-              <Stack direction="row" gap={4}>
+              <Stack direction="row" sx={{ gap: 4 }}>
                 <ClearAllFilters />
                 <FilterSort
                   enabled={filterSortEnabled}

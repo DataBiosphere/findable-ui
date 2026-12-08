@@ -41,7 +41,7 @@ export const GROUP: Story = {
         <div key={figure.alt} style={{ marginBottom: 32 }}>
           <Typography
             component="p"
-            mb={2}
+            sx={{ mb: 2 }}
             variant={TYPOGRAPHY_PROPS.VARIANT.BODY_LARGE_400}
           >
             Body copy before the figure. Click the figure to open it, then zoom

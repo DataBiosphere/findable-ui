@@ -26,8 +26,8 @@ export const StoryTable = ({
 }: StoryTableProps): JSX.Element => {
   const table = useStoryTable(initialColumnVisibility, grouping);
   return (
-    <Stack gap={4}>
-      <Stack alignItems="center" direction="row" gap={2}>
+    <Stack sx={{ gap: 4 }}>
+      <Stack direction="row" sx={{ alignItems: "center", gap: 2 }}>
         <ColumnVisibilityPresets tableInstance={table} />
         <ColumnVisibility tableInstance={table} />
       </Stack>

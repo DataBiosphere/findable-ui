@@ -61,7 +61,7 @@ export const Index = ({
         <Tabs />
         <Grid container offset="auto">
           <Summary />
-          <Grid container gap={2}>
+          <Grid container sx={{ gap: 2 }}>
             <ActionButton />
             <ExportButton />
             <FilterButton />

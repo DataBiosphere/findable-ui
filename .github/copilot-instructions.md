@@ -8,7 +8,7 @@ This is a TypeScript library package (`@databiosphere/findable-ui`) that provide
 
 - **Language**: TypeScript with strict mode enabled
 - **Node Version**: 22.13.0 (enforced)
-- **UI Framework**: React 18 with Material-UI (MUI) v7
+- **UI Framework**: React 18 with Material-UI (MUI) v9
 - **Build System**: TypeScript compiler (tsc)
 - **Testing**: Jest with React Testing Library
 - **Package Type**: Library package that compiles to `lib/` directory
@@ -144,7 +144,7 @@ describe("ComponentName", () => {
 This package has extensive peer dependencies that consuming applications must provide:
 
 - React 18.3+
-- Material-UI (@mui/material, @mui/icons-material) v7
+- Material-UI (@mui/material, @mui/icons-material) v9
 - Next.js 14.2+ and next-auth
 - Emotion (@emotion/react, @emotion/styled)
 - TanStack Table and Virtual (@tanstack/react-table, @tanstack/react-virtual)

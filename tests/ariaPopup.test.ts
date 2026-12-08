@@ -134,7 +134,7 @@ describe("getMenuSlotProps", () => {
       getMenuSlotProps(
         SURFACE_ID,
         { list: { component: "div" } },
-        { slotProps: { list: { dense: true } } },
+        { list: { dense: true } },
       ),
     ).toEqual({ list: { component: "div", dense: true, id: SURFACE_ID } });
   });
@@ -146,7 +146,7 @@ describe("getMenuSlotProps", () => {
       getMenuSlotProps(
         SURFACE_ID,
         { paper: { variant: "menu" } },
-        { slotProps: { paper: { elevation: 2 } } },
+        { paper: { elevation: 2 } },
       ),
     ).toEqual({
       list: { id: SURFACE_ID },
@@ -159,42 +159,12 @@ describe("getMenuSlotProps", () => {
       getMenuSlotProps(
         SURFACE_ID,
         { paper: { variant: "menu" } },
-        { slotProps: { paper: { variant: "outlined" } } },
+        { paper: { variant: "outlined" } },
       ),
     ).toEqual({ list: { id: SURFACE_ID }, paper: { variant: "outlined" } });
   });
 
-  // MUI Menu builds `{ list: MenuListProps, ..., ...slotProps }`, so setting
-  // slotProps would silently drop a caller's deprecated props; the helper folds
-  // them in, so a call site cannot forget to.
-  it("should fold the caller's deprecated slot props into their slots", () => {
-    expect(
-      getMenuSlotProps(
-        SURFACE_ID,
-        { paper: { variant: "menu" } },
-        {
-          MenuListProps: { dense: true },
-          PaperProps: { elevation: 2 },
-          TransitionProps: { timeout: 100 },
-        },
-      ),
-    ).toEqual({
-      list: { dense: true, id: SURFACE_ID },
-      paper: { elevation: 2, variant: "menu" },
-      transition: { timeout: 100 },
-    });
-  });
-
-  it("should let the caller's slotProps win over its deprecated props", () => {
-    expect(
-      getMenuSlotProps(SURFACE_ID, undefined, {
-        MenuListProps: { dense: true },
-        slotProps: { list: { dense: false } },
-      }),
-    ).toEqual({ list: { dense: false, id: SURFACE_ID } });
-  });
-
-  // MUI v7 allows a slot prop to be an (ownerState) => props callback, which a
+  // MUI allows a slot prop to be an (ownerState) => props callback, which a
   // spread would silently drop.
   it("should keep a callback list slot and still apply the id", () => {
     const slotProps = getMenuSlotProps(SURFACE_ID, {
@@ -214,11 +184,7 @@ describe("getMenuSlotProps", () => {
     const slotProps = getMenuSlotProps(
       SURFACE_ID,
       { list: { className: "base", onKeyDown } },
-      {
-        slotProps: {
-          list: { className: "caller", onKeyDown: callerOnKeyDown },
-        },
-      },
+      { list: { className: "caller", onKeyDown: callerOnKeyDown } },
     );
     const list = slotProps?.list;
     if (typeof list !== "object") throw new Error("Expected a props object");
@@ -236,9 +202,7 @@ describe("getMenuSlotProps", () => {
   // points at, so honouring a caller's id would leave that reference dangling.
   it("should override a caller's list id", () => {
     expect(
-      getMenuSlotProps(SURFACE_ID, undefined, {
-        slotProps: { list: { id: "caller-id" } },
-      }),
+      getMenuSlotProps(SURFACE_ID, undefined, { list: { id: "caller-id" } }),
     ).toEqual({ list: { id: SURFACE_ID } });
   });
 });

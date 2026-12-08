@@ -21,6 +21,10 @@ exports[`FilterChip styles should keep its styles 1`] = `
       "justify-self": "flex-start",
       "padding": "0 8px",
     },
+    "& .MuiChip-avatar": {
+      "background-color": "var(--palette-primary-dark)",
+      "color": "var(--palette-primary-contrastText)",
+    },
     "& .MuiChip-deleteIcon": {
       "color": "inherit",
       "font-size": "16px",

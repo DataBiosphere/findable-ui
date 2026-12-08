@@ -21,7 +21,7 @@ export const AccordionStory: Story = {
 
 export const AccordionsStory: Story = {
   render: () => (
-    <Box bgcolor="white">
+    <Box sx={{ bgcolor: "white" }}>
       <Accordion title={AccordionStory.args?.title || ""}>
         {AccordionStory.args?.children || ""}
       </Accordion>

@@ -1,4 +1,4 @@
-import { DialogProps as MDialogProps, PaperProps } from "@mui/material";
+import { Fade, DialogProps as MDialogProps, PaperProps } from "@mui/material";
 
 export const ARIA_LABEL = {
   // Names the fullscreen dialog itself. Its only heading-like content is the
@@ -18,8 +18,9 @@ export const DIALOG_PAPER_PROPS: PaperProps = {
 };
 
 export const DIALOG_PROPS: Partial<MDialogProps> = {
-  TransitionProps: { easing: "ease-out" },
   fullScreen: true,
   hideBackdrop: true,
   keepMounted: false,
+  slotProps: { transition: { easing: "ease-out" } },
+  slots: { transition: Fade },
 };
