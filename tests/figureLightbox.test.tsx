@@ -46,6 +46,10 @@ jest.unstable_mockModule(
   () => ({ loadFigureLightbox }),
 );
 
+// Load the lightbox before any test runs, so the first test that opens it
+// doesn't race findByRole's 1000 ms timeout while the module is first imported.
+await import("../src/components/common/FigureLightbox/figureLightbox");
+
 const { LightboxFigure } =
   await import("../src/components/common/FigureLightbox/components/LightboxFigure/lightboxFigure");
 const { FigureLightboxProvider } =
