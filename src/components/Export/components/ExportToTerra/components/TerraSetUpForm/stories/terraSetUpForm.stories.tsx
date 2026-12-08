@@ -33,7 +33,7 @@ const meta: Meta<typeof TerraSetUpForm> = {
       >
         <TerraProfileContext.Provider value={MOCK_TERRA_PROFILE_INCOMPLETE}>
           <TerraSetUpUIProvider>
-            <Box m={8}>
+            <Box sx={{ m: 8 }}>
               <Story />
             </Box>
           </TerraSetUpUIProvider>

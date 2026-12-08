@@ -1,17 +1,17 @@
 import { Stack as MStack, StackProps as MStackProps } from "@mui/material";
-import { JSX, ReactNode } from "react";
+import type { CSSProperties, JSX, ReactNode } from "react";
 
 /**
  * Props for the Stack component.
  */
 export interface StackProps {
-  alignItems?: MStackProps["alignItems"];
+  alignItems?: CSSProperties["alignItems"];
   children: ReactNode | ReactNode[];
   className?: string;
   direction?: MStackProps["direction"];
   divider?: MStackProps["divider"];
   gap?: number;
-  justifyContent?: MStackProps["justifyContent"];
+  justifyContent?: CSSProperties["justifyContent"];
   spacing?: number;
 }
 
@@ -45,10 +45,8 @@ export const Stack = ({
       className={className}
       direction={direction}
       divider={divider}
-      justifyContent={justifyContent}
-      alignItems={alignItems}
-      gap={gap}
       spacing={spacing}
+      sx={{ alignItems, gap, justifyContent }}
     >
       {children}
     </MStack>

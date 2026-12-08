@@ -27,14 +27,13 @@ export const DEFAULT: Story = {
 const COMBINATIONS: Story = {
   parameters: { controls: { disable: true } },
   render: ({ variant }) => (
-    <Stack gap={4} padding={4}>
+    <Stack sx={{ gap: 4, padding: 4 }}>
       {COLORS.map((color) =>
         SIZES.map((size) => (
           <Stack
             key={`${color}-${size}`}
-            alignItems="center"
             direction="row"
-            gap={6}
+            sx={{ alignItems: "center", gap: 6 }}
           >
             <Chip
               color={color}

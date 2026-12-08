@@ -13,10 +13,9 @@ export const COLUMN_FILTER_PLACEMENT = {
 } as const;
 
 export const GRID_PROPS: GridProps = {
-  alignItems: "center",
   container: true,
   direction: "row",
-  gap: 1,
+  sx: { alignItems: "center", gap: 1 },
 };
 
 /**

@@ -53,7 +53,7 @@ export const SidebarDrawer = ({
       onClose={onClose}
       open={open}
       slotProps={slotProps}
-      TransitionComponent={DrawerTransition}
+      slots={{ transition: DrawerTransition }}
     >
       <IconButton
         aria-label={ARIA_LABEL.CLOSE}

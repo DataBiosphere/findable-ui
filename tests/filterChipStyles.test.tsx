@@ -227,11 +227,11 @@ describe("FilterChip styles", () => {
     );
     expect(
       pickStyles(getEmotionStyles(screen.getByText("Remove filter:")), "&", [
-        "clip",
+        "clip-path",
         "position",
       ]),
     ).toEqual({
-      clip: "rect(0 0 0 0)",
+      "clip-path": "inset(50%)",
       position: "absolute",
     });
   });

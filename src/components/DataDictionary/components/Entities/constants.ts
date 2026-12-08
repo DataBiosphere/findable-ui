@@ -5,9 +5,7 @@ import { StyledRoundedPaper } from "./entities.styles";
 
 export const GRID_PROPS: GridProps = {
   container: true,
-  direction: "column",
-  flexWrap: "nowrap",
-  rowGap: 8,
+  sx: { flexDirection: "column", flexWrap: "nowrap", rowGap: 8 },
 };
 
 export const NO_RESULTS_PROPS: ComponentProps<typeof NoResults> = {

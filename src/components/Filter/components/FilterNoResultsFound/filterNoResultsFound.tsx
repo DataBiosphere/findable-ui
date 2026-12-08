@@ -33,8 +33,7 @@ export const FilterNoResultsFound = ({
       <Typography
         color={TYPOGRAPHY_PROPS.COLOR.INK_LIGHT}
         component="div"
-        mb={onClearSearchTerm ? 2 : 0}
-        mt={1}
+        sx={{ mb: onClearSearchTerm ? 2 : 0, mt: 1 }}
         variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400}
       >
         Try adjusting your search or filter to find what you’re looking for.

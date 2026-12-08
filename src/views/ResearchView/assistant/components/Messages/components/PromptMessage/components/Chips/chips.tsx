@@ -20,7 +20,7 @@ export const Chips = ({
   if (!suggestions || suggestions.length === 0) return null;
 
   return (
-    <StyledStack className={className} gap={2} useFlexGap>
+    <StyledStack className={className} sx={{ gap: 2 }} useFlexGap>
       {suggestions.map((suggestion) => (
         <Chip
           key={`${suggestion.label}-${suggestion.query}`}

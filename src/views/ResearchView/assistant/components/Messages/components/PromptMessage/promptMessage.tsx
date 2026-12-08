@@ -16,7 +16,7 @@ export const PromptMessage = ({
   message,
 }: PromptMessageProps): JSX.Element => {
   return (
-    <Stack gap={4} useFlexGap>
+    <Stack sx={{ gap: 4 }} useFlexGap>
       <Typography variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400}>
         {message.text}
       </Typography>

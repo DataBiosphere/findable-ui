@@ -31,7 +31,7 @@ export const StyledTabs = styled(MTabs)`
     margin: 0;
   }
 
-  .MuiTabs-flexContainer {
+  .MuiTabs-list {
     gap: 0;
   }
 

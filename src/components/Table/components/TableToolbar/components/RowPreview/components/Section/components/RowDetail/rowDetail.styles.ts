@@ -21,7 +21,7 @@ export const Section = styled.div`
     grid-template-columns: inherit;
   }
 
-  > .MuiButton-textPrimary {
+  > .MuiButton-text.MuiButton-colorPrimary {
     grid-column: 1 / -1;
     justify-self: flex-start;
     text-align: left;

@@ -5,7 +5,7 @@ import { Attribute } from "../../../../common/entities";
 import { TYPOGRAPHY_PROPS } from "../../../../styles/common/mui/typography";
 import { AnchorLink } from "../../../common/AnchorLink/anchorLink";
 import { Table } from "../Table/table";
-import { GRID_PROPS } from "./constants";
+import { GRID_PROPS, GRID_SX } from "./constants";
 import { StyledDescription, StyledTypography } from "./entity.styles";
 import { EntityProps } from "./types";
 import { getClassMeta } from "./utils";
@@ -32,9 +32,9 @@ export const Entity = <T extends RowData = Attribute>({
   if (!cls) return null;
 
   return (
-    <Grid {...GRID_PROPS} rowGap={4}>
+    <Grid {...GRID_PROPS} sx={{ ...GRID_SX, rowGap: 4 }}>
       {/* Class title and description */}
-      <Grid {...GRID_PROPS} rowGap={1}>
+      <Grid {...GRID_PROPS} sx={{ ...GRID_SX, rowGap: 1 }}>
         <StyledTypography
           component="h3"
           id={classKey}

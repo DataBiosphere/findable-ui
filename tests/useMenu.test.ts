@@ -31,7 +31,7 @@ describe("useMenu", () => {
     expect(
       result.current.getSlotProps(
         { list: { component: "div" }, paper: { variant: "menu" } },
-        { MenuListProps: { dense: true } },
+        { list: { dense: true } },
       ),
     ).toEqual({
       list: { component: "div", dense: true, id: result.current.id },

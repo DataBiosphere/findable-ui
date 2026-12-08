@@ -93,7 +93,7 @@ describe("Filter drawer button", () => {
     ).toBeTruthy();
   });
 
-  // MUI v7 allows a slot prop to be an (ownerState) => props callback. The id
+  // MUI allows a slot prop to be an (ownerState) => props callback. The id
   // is merged onto the paper, and a spread would drop such a callback silently.
   it("should keep a caller's paper slot callback alongside the id", () => {
     render(
@@ -134,26 +134,5 @@ describe("Filter drawer button", () => {
     const drawer = screen.getByRole("dialog", { hidden: true });
     expect(drawer.classList.contains("from-callback")).toBe(true);
     expect(drawer.classList.contains("drawer-root")).toBe(false);
-  });
-
-  // MUI Drawer builds `{ paper: PaperProps, ...slotProps }`, so setting the
-  // paper slot for the id would silently drop a caller's deprecated PaperProps.
-  it("should keep a caller's PaperProps alongside the id", () => {
-    render(
-      <Drawer
-        categoryFilters={[]}
-        count={0}
-        filterSortEnabled={false}
-        onFilter={(): void => {}}
-        PaperProps={{ className: "from-paper-props" }}
-      />,
-    );
-    const trigger = screen.getByRole("button", { name: TRIGGER_NAME });
-
-    fireEvent.click(trigger);
-
-    const drawer = screen.getByRole("dialog", { hidden: true });
-    expect(drawer.classList.contains("from-paper-props")).toBe(true);
-    expect(drawer.id).toBe(trigger.getAttribute("aria-controls"));
   });
 });

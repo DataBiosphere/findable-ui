@@ -22,7 +22,7 @@ export const DEFAULT: Story = {};
  */
 export const ALL_STATUSES: Story = {
   render: (args) => (
-    <Stack direction="row" gap={4} padding={4}>
+    <Stack direction="row" sx={{ gap: 4, padding: 4 }}>
       {Object.values(ICON_STATUS_CHIP_PROPS.STATUS).map((status) => (
         <IconStatusChip key={status} label={args.label} status={status} />
       ))}

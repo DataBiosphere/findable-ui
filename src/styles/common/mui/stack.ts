@@ -1,4 +1,5 @@
 import { StackProps } from "@mui/material";
+import type { CSSProperties } from "react";
 
 type StackPropsOptions = {
   ALIGN_ITEMS: typeof ALIGN_ITEMS;
@@ -6,7 +7,7 @@ type StackPropsOptions = {
   FLEX_WRAP: typeof FLEX_WRAP;
 };
 
-const ALIGN_ITEMS: Record<string, StackProps["alignItems"]> = {
+const ALIGN_ITEMS: Record<string, CSSProperties["alignItems"]> = {
   BASELINE: "baseline",
   CENTER: "center",
   FLEX_END: "flex-end",
@@ -21,7 +22,7 @@ const DIRECTION: Record<string, StackProps["direction"]> = {
   ROW_REVERSE: "row-reverse",
 } as const;
 
-const FLEX_WRAP: Record<string, StackProps["flexWrap"]> = {
+const FLEX_WRAP: Record<string, CSSProperties["flexWrap"]> = {
   WRAP: "wrap",
   WRAP_REVERSE: "wrap-reverse",
 } as const;

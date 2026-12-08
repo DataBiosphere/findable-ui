@@ -15,10 +15,10 @@ describe("TerraSetUpForm Button", () => {
     );
 
     // `outlined` `secondary` is the white button; `contained` `secondary` has no theme styles.
-    expect(
-      screen
-        .getByRole("button", { name: "Save & continue later" })
-        .classList.contains("MuiButton-outlinedSecondary"),
-    ).toBe(true);
+    const { classList } = screen.getByRole("button", {
+      name: "Save & continue later",
+    });
+    expect(classList.contains("MuiButton-outlined")).toBe(true);
+    expect(classList.contains("MuiButton-colorSecondary")).toBe(true);
   });
 });

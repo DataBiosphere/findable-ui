@@ -17,15 +17,6 @@ export const HAS_POPUP = {
 type MenuSlotProps = MenuProps["slotProps"];
 
 /**
- * The menu props `getMenuSlotProps` reads from a caller: its `slotProps` and
- * the deprecated per-slot props that MUI would otherwise fold into them.
- */
-export type MenuSlotPropsSource = Pick<
-  MenuProps,
-  "MenuListProps" | "PaperProps" | "slotProps" | "TransitionProps"
->;
-
-/**
  * Options for building the ARIA attributes of a control that opens a popup or disclosure.
  */
 export interface PopupAriaOptions {
@@ -71,33 +62,25 @@ export interface PopupAriaProps {
  * would have the trigger's `aria-controls` resolve to the backdrop container
  * rather than to the `role="menu"` list.
  *
- * Setting `slotProps` on a `Menu` bypasses MUI's own folding of the deprecated
- * `MenuListProps`, `PaperProps` and `TransitionProps` into their slots — MUI
- * builds `{ list: MenuListProps, ..., ...slotProps }` — so a caller's
- * deprecated props would be silently dropped. They are folded in here instead,
- * from the caller's props, so every call site gets that for free.
- *
- * Precedence, lowest first: the defaults, the caller's deprecated props, the
- * caller's `slotProps`, then the id. Every slot is merged with MUI's
- * `mergeSlotProps` rather than replaced — so a default's paper or list props
+ * Precedence, lowest first: the defaults, the caller's `slotProps`, then the
+ * id. Every slot is merged with MUI's `mergeSlotProps` rather than replaced —
+ * so a default's paper or list props
  * survive a caller setting other props on that slot, callback slot props are
  * honoured, and `className`, `style`, `sx` and event handlers are combined. The
  * one exception is `id` itself, which overrides a caller's: it is what the
  * trigger's `aria-controls` points at.
  * @param id - DOM id to place on the menu's list.
  * @param defaults - The component's default slot props.
- * @param caller - The caller's menu props; only the slot-related ones are read.
+ * @param slotProps - The caller's slot props.
  * @returns Slot props carrying the id on the list slot.
  */
 export function getMenuSlotProps(
   id: string,
   defaults?: MenuSlotProps,
-  caller: MenuSlotPropsSource = {},
+  slotProps?: MenuSlotProps,
 ): MenuSlotProps {
-  const { MenuListProps, PaperProps, slotProps, TransitionProps } = caller;
   const merged = mergeSlotPropsRecords<NonNullable<MenuSlotProps>>(
     defaults,
-    { list: MenuListProps, paper: PaperProps, transition: TransitionProps },
     slotProps,
   );
   return { ...merged, list: applySlotId(id, merged.list) };

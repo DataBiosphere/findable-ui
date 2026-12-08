@@ -16,8 +16,8 @@ export const Chips = ({ chips = [] }: ChipsProps): JSX.Element | null => {
   return (
     <Stack
       direction={STACK_PROPS.DIRECTION.ROW}
-      flexWrap={STACK_PROPS.FLEX_WRAP.WRAP}
       spacing={2}
+      sx={{ flexWrap: STACK_PROPS.FLEX_WRAP.WRAP }}
       useFlexGap
     >
       {chips.map((chip, i) => (

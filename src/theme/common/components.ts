@@ -843,10 +843,20 @@ const MuiTab: Components["MuiTab"] = {
         color: PALETTE.INK_MAIN,
       },
       // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "& > .MuiTab-iconWrapper": {
+      "& > .MuiTab-icon": {
         marginRight: 0,
       },
     },
+  },
+};
+
+/**
+ * MUI 9's Stepper renders an `<ol>`, but findable-ui's `Step` renders a `<div>` (`FluidPaper`), and an `<ol>` may only
+ * contain `<li>`. The Stepper renders a `<div>`, as it did before MUI 9, so a stepper of findable-ui steps stays valid.
+ */
+const MuiStepper: Components<Theme>["MuiStepper"] = {
+  defaultProps: {
+    component: "div",
   },
 };
 
@@ -856,10 +866,15 @@ const MuiTabs: Components<Theme>["MuiTabs"] = {
     variant: "scrollable",
   },
   styleOverrides: {
-    flexContainer: {
+    indicator: {
+      borderTopLeftRadius: 12,
+      borderTopRightRadius: 12,
+      height: 3,
+    },
+    list: {
       gap: 8,
       // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&:not(.MuiTabs-flexContainerVertical)": {
+      "&:not(.MuiTabs-vertical)": {
         ".MuiTab-root": {
           "&:hover": {
             color: PALETTE.INK_MAIN,
@@ -888,11 +903,6 @@ const MuiTabs: Components<Theme>["MuiTabs"] = {
           },
         },
       },
-    },
-    indicator: {
-      borderTopLeftRadius: 12,
-      borderTopRightRadius: 12,
-      height: 3,
     },
     root: {
       boxShadow: `inset 0 -1px 0 0 ${PALETTE.SMOKE_MAIN}`,
@@ -1012,6 +1022,16 @@ const MuiTypography: Components["MuiTypography"] = {
           props: { variant: TYPOGRAPHY_PROPS.VARIANT.UPPERCASE_500 },
           style: { textTransform: "uppercase" },
         },
+        // MUI 9's Typography maps `color` only to palette keys with a `main` and to `text*` keys, so the theme maps
+        // the ink palette paths.
+        {
+          props: { color: TYPOGRAPHY_PROPS.COLOR.INK_LIGHT },
+          style: { color: PALETTE.INK_LIGHT },
+        },
+        {
+          props: { color: TYPOGRAPHY_PROPS.COLOR.INK_MAIN },
+          style: { color: PALETTE.INK_MAIN },
+        },
       ],
     },
   },
@@ -1054,6 +1074,7 @@ export const components: ThemeOptions["components"] = {
   MuiPaper,
   MuiRadio,
   MuiSelect,
+  MuiStepper,
   MuiSvgIcon,
   MuiTab,
   MuiTableCell: MuiTableCell,

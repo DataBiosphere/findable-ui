@@ -22,7 +22,10 @@ export const Grid = ({
   ...props /* Spread props to allow for Mui Box specific prop overrides. */
 }: GridProps): JSX.Element => {
   return (
-    <Box display="grid" sx={gridSx} {...props}>
+    <Box
+      sx={[{ display: "grid" }, ...(Array.isArray(gridSx) ? gridSx : [gridSx])]}
+      {...props}
+    >
       {children}
     </Box>
   );

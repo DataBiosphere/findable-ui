@@ -44,7 +44,7 @@ export const Breadcrumbs = ({
                 {text}
               </Link>
             ) : (
-              <Typography key={`${path}${b}`} maxWidth={180} noWrap>
+              <Typography key={`${path}${b}`} noWrap sx={{ maxWidth: 180 }}>
                 {text}
               </Typography>
             ),

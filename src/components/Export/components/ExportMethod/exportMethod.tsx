@@ -71,9 +71,8 @@ export const ExportMethod = ({
         />
         <CardContent>
           <Stack
-            alignItems={STACK_PROPS.ALIGN_ITEMS.FLEX_START}
             direction={STACK_PROPS.DIRECTION.ROW}
-            gap={2}
+            sx={{ alignItems: STACK_PROPS.ALIGN_ITEMS.FLEX_START, gap: 2 }}
             useFlexGap
           >
             {icon}

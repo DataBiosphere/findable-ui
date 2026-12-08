@@ -152,14 +152,14 @@ describe("IconStatusChip status", () => {
     ) as Element;
     expect(
       pickStyles(getEmotionStyles(name), "&", [
-        "clip",
+        "clip-path",
         "height",
         "overflow",
         "position",
         "width",
       ]),
     ).toEqual({
-      clip: "rect(0 0 0 0)",
+      "clip-path": "inset(50%)",
       height: "1px",
       overflow: "hidden",
       position: "absolute",
@@ -194,12 +194,10 @@ describe("IconStatusChip icon", () => {
   });
 
   it("should give the default chip's icon the chip's text colour, not MUI's grey", () => {
-    const icon = renderChipRoot(STATUS.REQUIRED).querySelector(
-      ".MuiChip-icon",
-    ) as Element;
-    // MUI's grey applies to an icon that carries this class; an icon with `color="inherit"` doesn't get it.
-    expect(icon.classList.contains("MuiChip-iconColorDefault")).toBe(false);
-    expect(icon.classList.contains("MuiChip-iconColorInherit")).toBe(true);
+    const root = renderChipRoot(STATUS.REQUIRED);
+    // MUI sets its grey on the chip's icon rule when the icon's colour matches the chip's; an icon with
+    // `color="inherit"` doesn't match, so the rule carries no colour and the icon takes the chip's text colour.
+    expect(getEmotionStyles(root)["& .MuiChip-icon"].color).toBeUndefined();
   });
 
   it("should let a className change the icon size", () => {

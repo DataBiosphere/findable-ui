@@ -9,7 +9,7 @@ This is a TypeScript library package (`@databiosphere/findable-ui`) that provide
 **Key Facts:**
 
 - **Node Version:** 22.13.0 (enforced by package.json)
-- **UI Framework:** React 19 with Material-UI v7 and Emotion for styling
+- **UI Framework:** React 19 with Material-UI v9 and Emotion for styling
 - **Build System:** TypeScript compiler (`tsc`) with strict mode enabled
 - **Import Pattern:** External apps import as `@databiosphere/findable-ui/lib/<path>`
 
@@ -191,7 +191,7 @@ describe("ComponentName", () => {
 **Peer Dependencies:** Consuming applications must provide:
 
 - React 19.2.3+
-- Material-UI v7 (@mui/material, @mui/icons-material)
+- Material-UI v9 (@mui/material, @mui/icons-material)
 - Next.js 14.2+ and next-auth
 - Emotion (@emotion/react, @emotion/styled)
 - TanStack Table, Virtual and Query (findable-ui creates its own query client; apps need no `QueryClientProvider`)

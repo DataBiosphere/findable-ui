@@ -19,7 +19,7 @@ export const DIALOG_CONTENT_TEXT_PROPS: DialogContentTextProps = {
 };
 
 export const DIALOG_PROPS: Partial<DialogProps> = {
-  PaperProps: { elevation: 0 },
+  slotProps: { paper: { elevation: 0 } },
 };
 
 export const DIALOG_TITLE_PROPS: DialogTitleProps = {

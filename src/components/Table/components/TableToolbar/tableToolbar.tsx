@@ -12,7 +12,7 @@ import { ColumnVisibility } from "./components/ColumnVisibility/columnVisibility
 import { ColumnVisibilityPresets } from "./components/ColumnVisibilityPresets/columnVisibilityPresets";
 import { RowPreview } from "./components/RowPreview/rowPreview";
 import { RowSelection } from "./components/RowSelection/rowSelection";
-import { GRID_PROPS } from "./constants";
+import { GRID_PROPS, GRID_SX } from "./constants";
 import { StyledToolbar } from "./tableToolbar.styles";
 
 /**
@@ -43,7 +43,7 @@ export const TableToolbar = <T extends RowData>({
   return (
     <Fragment>
       <StyledToolbar>
-        <Grid {...GRID_PROPS} gap={6}>
+        <Grid {...GRID_PROPS} sx={{ ...GRID_SX, gap: 6 }}>
           <ViewToggle />
           {isAnyRowSelected(tableInstance) ? (
             <RowSelection
@@ -58,7 +58,7 @@ export const TableToolbar = <T extends RowData>({
             />
           )}
         </Grid>
-        <Grid {...GRID_PROPS}>
+        <Grid {...GRID_PROPS} sx={GRID_SX}>
           <TableDownload table={tableInstance} />
           <ColumnGrouping tableInstance={tableInstance} />
           <ColumnVisibilityPresets tableInstance={tableInstance} />

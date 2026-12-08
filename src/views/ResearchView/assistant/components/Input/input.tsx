@@ -30,7 +30,7 @@ export const Input = ({ disabled, ...props }: InputProps): JSX.Element => {
           value={value}
           {...props}
         />
-        <Stack direction={STACK_PROPS.DIRECTION.ROW} gap={2}>
+        <Stack direction={STACK_PROPS.DIRECTION.ROW} sx={{ gap: 2 }}>
           <IconButton
             aria-label={ARIA_LABEL.SUBMIT}
             color={ICON_BUTTON_PROPS.COLOR.SECONDARY}

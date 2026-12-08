@@ -20,7 +20,6 @@ import { getPaperSlotProps } from "./utils";
  * @param props.className - Class name applied to the drawer.
  * @param props.count - Filter count, shown on the button.
  * @param props.onFilter - Function invoked when a filter changes or all filters are cleared.
- * @param props.PaperProps - Deprecated Mui paper props, merged into the paper slot props.
  * @returns The filters drawer.
  */
 export const Drawer = ({
@@ -29,7 +28,6 @@ export const Drawer = ({
   className,
   count,
   onFilter,
-  PaperProps,
   ...props /* MuiDrawerProps */
 }: DrawerProps): JSX.Element | null => {
   return (
@@ -45,7 +43,7 @@ export const Drawer = ({
             {...props}
             slotProps={{
               ...props.slotProps,
-              paper: getPaperSlotProps(id, PaperProps, props.slotProps?.paper),
+              paper: getPaperSlotProps(id, props.slotProps?.paper),
             }}
           >
             {/* Closes drawer */}
