@@ -31,6 +31,7 @@
     "baseline widely available"
   ],
   "files": [
+    "docs/upgrade",
     "lib",
     "static/**/*.css",
     "static/**/*.js",
