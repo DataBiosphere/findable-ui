@@ -1022,6 +1022,16 @@ const MuiTypography: Components["MuiTypography"] = {
           props: { variant: TYPOGRAPHY_PROPS.VARIANT.UPPERCASE_500 },
           style: { textTransform: "uppercase" },
         },
+        // MUI 9's Typography maps `color` only to palette keys with a `main` and to `text*` keys, so the theme maps
+        // the ink palette paths.
+        {
+          props: { color: TYPOGRAPHY_PROPS.COLOR.INK_LIGHT },
+          style: { color: PALETTE.INK_LIGHT },
+        },
+        {
+          props: { color: TYPOGRAPHY_PROPS.COLOR.INK_MAIN },
+          style: { color: PALETTE.INK_MAIN },
+        },
       ],
     },
   },
