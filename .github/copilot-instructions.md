@@ -134,6 +134,7 @@ describe("ComponentName", () => {
 
 1. **Make minimal changes**: This is a library package - changes impact all consumers
 2. **Maintain backward compatibility**: Breaking changes require major version bumps
+   - A pull request with a breaking change, including a bump to a peer dependency's major version, adds its section to the next major's upgrade guide, `docs/upgrade/<next major>.md`, in the format of `docs/upgrade/65.md`
 3. **Update documentation**: Keep README and inline docs current
 4. **No breaking test changes**: Don't remove or modify existing tests unless fixing bugs
 5. **Test compilation**: Always run `npm run test-compile` to ensure TypeScript compilation succeeds
