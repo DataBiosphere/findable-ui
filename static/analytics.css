@@ -900,13 +900,14 @@
   padding: var(--fui-space-8) var(--fui-space-12);
   position: absolute;
   text-align: start;
+  /* Wraps the content under a nowrap ancestor, such as .fui-nowrap, and keeps
+     the line breaks it inherits */
+  text-wrap: wrap;
   transform: translateX(-50%);
   transition:
     opacity 150ms,
     visibility 150ms;
   visibility: hidden;
-  /* Wraps the content under a nowrap ancestor, such as .fui-nowrap */
-  white-space: normal;
   width: max-content;
   z-index: 1500;
 }
