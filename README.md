@@ -15,55 +15,30 @@ Each major release from 65 on ships an upgrade guide in [`docs/upgrade/`](docs/u
 ## Supported browsers
 
 findable-ui supports the browsers that
-[Baseline widely available](https://web.dev/baseline) covers: the versions of
-Chrome, Edge, Firefox and Safari, on desktop and mobile, that support every
-feature that has worked in all four for at least 30 months. findable-ui relies only on those features; a
-newer one is used only behind a check such as `@supports`, with a fallback.
-`package.json` declares this as `"browserslist": ["baseline widely available"]`.
-The browser versions move forward as time passes; run `npx browserslist` to
-print the current list.
+[Baseline widely available](https://web.dev/baseline) covers: Chrome, Edge,
+Firefox and Safari, on desktop and mobile, in the versions that support every
+feature that has worked in all four for at least 30 months. `package.json`
+declares this as `"browserslist": ["baseline widely available"]`; run
+`npx browserslist` to print the current list. findable-ui uses a newer feature
+only behind a check such as `@supports`, with a fallback.
 
-Apps that use findable-ui can keep Next.js's default targets (Chrome, Edge and
-Firefox 111, Safari 16.4). Those reach older browsers than Baseline widely
-available, so they cover every browser findable-ui supports, but they don't
-widen that support: findable-ui may use a feature those older browsers lack.
-To check an app's own code against the same target, add the two lint plugins
-below with `available: "widely"`. Declaring the same `browserslist` in the
-app's `package.json` would also make Next.js compile for those browsers instead
-of its defaults, dropping the older ones, so only do that to narrow the app's
-support on purpose.
+Apps can keep Next.js's default targets. Those reach older browsers, so they
+cover every browser findable-ui supports, but findable-ui may use a feature the
+older ones lack. Copying findable-ui's `browserslist` into an app makes Next.js
+compile for it and drop those older browsers, so do that only on purpose.
 
-Two lint checks keep findable-ui's code within the target:
-
-- `npm run lint` checks the JavaScript and TypeScript in `src/` and
-  `static/*.js` for JavaScript features and browser APIs outside it
-  (`eslint-plugin-baseline-js`).
-- `npm run lint-css` checks the stylesheets in `static/`
-  (`stylelint-plugin-use-baseline`). A newer feature behind `@supports` passes
-  when the condition names it; otherwise its line needs a disable comment that
-  gives the reason.
-
-Both read Baseline's own data rather than the `browserslist` field, so each
-sets `available: "widely"` in its config too. Neither covers the Emotion
-styles in `*.styles.ts(x)`, or methods called on an instance such as
-`array.toSorted()`, so check those by hand.
+`npm run lint` (`eslint-plugin-baseline-js`, over `src/` and `static/*.js`) and
+`npm run lint-css` (`stylelint-plugin-use-baseline`, over `static/`) keep
+findable-ui's code within the target; each sets `available: "widely"` in its
+config. A newer CSS feature passes `lint-css` behind an `@supports` that names
+it, or with a disable comment that gives the reason. Neither check covers the
+Emotion styles in `*.styles.ts(x)`, or methods called on an instance such as
+`array.toSorted()`, so check those by hand. An app can add the same two plugins
+to check its own code.
 
 ## Consumer setup
 
-An app that uses findable-ui (Next.js Pages Router, static export) must wire up MUI's Emotion cache helpers in `_app.tsx` and `_document.tsx`. Without this wiring, the browser will report React hydration warnings on components styled by MUI + Emotion (which is most of findable-ui).
-
-### Terminology note
-
-This setup involves a package called `@mui/material-nextjs` and a helper called `documentGetInitialProps`. The naming uses "SSR" / "document" terminology because the package targets Next.js generally, including deployments that do run a runtime HTTP server. **It still applies to static-export deployments.** All the work described below runs at `next build` time, during the same step that generates the static `.html` files. There is no runtime server involved.
-
-When the docs say "extract styles on the server," read it as "extract styles during the static HTML build step."
-
-### Why this is needed
-
-- findable-ui components are styled with MUI + Emotion (CSS-in-JS).
-- Emotion generates `css-XXXXXXX` class names by hashing styles in the order they are first encountered during the React render tree walk.
-- Next.js builds the static HTML by running the React tree once during `next build`, then the browser runs the same tree again during hydration. For hydration to succeed, both passes must produce the same class names, or React 19 reports a hydration mismatch.
-- The fix: capture Emotion's style cache during the build's HTML generation step and inject the resulting `<style>` tags into the static HTML. The browser then hydrates against the exact class names the build wrote.
+An app that uses findable-ui (Next.js Pages Router, static export) must wire up MUI's Emotion cache helpers in `_app.tsx` and `_document.tsx`. The wiring collects Emotion's styles while `next build` writes each page's HTML and adds them to the page, so the browser hydrates against the same class names. Without it, React reports hydration mismatches on components styled with MUI and Emotion, which is most of findable-ui. The helpers' names say "SSR" and "document", but they run at build time, so they apply to static export.
 
 ### Required packages
 
