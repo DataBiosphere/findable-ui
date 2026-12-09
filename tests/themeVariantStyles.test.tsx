@@ -17,6 +17,10 @@ import {
 import { render } from "@testing-library/react";
 import { type ComponentType, createElement, type ReactNode } from "react";
 import {
+  PAPER_VARIANTS,
+  VARIANT_PANEL,
+} from "../src/contracts/mui/Paper/theme";
+import {
   COLOR as ALERT_COLOR,
   SEVERITY as ALERT_SEVERITY,
   VARIANT as ALERT_VARIANT,
@@ -30,6 +34,7 @@ import {
   diffStyles,
   getEmotionStyles,
   MUI_THEME,
+  pickStyles,
   recordInsertedRules,
   type ResolvedStyles,
 } from "./utils/emotionStyles";
@@ -44,6 +49,8 @@ interface VariantCase {
   render: () => ReactNode;
   selector: string;
 }
+
+const OVERRIDE_COLOR = "rgb(1, 2, 3)";
 
 const THEME = createAppTheme();
 
@@ -241,4 +248,60 @@ describe("theme variant styles", () => {
       ).toMatchSnapshot();
     });
   }
+});
+
+describe("replacing one theme variant", () => {
+  // An app replaces one variant by spreading the exported list and appending its own entry with the same props,
+  // because MUI's theme merge replaces the whole variants array.
+  const overrideTheme = createAppTheme({
+    components: {
+      MuiPaper: {
+        styleOverrides: {
+          root: {
+            variants: [
+              ...PAPER_VARIANTS,
+              {
+                props: VARIANT_PANEL.props,
+                style: { borderColor: OVERRIDE_COLOR },
+              },
+            ],
+          },
+        },
+      },
+    },
+  });
+
+  it("should apply the app's replacement variant", () => {
+    const styles = renderStyles(
+      <Paper variant="panel" />,
+      ".MuiPaper-root",
+      overrideTheme,
+    );
+    expect(pickStyles(styles, "&", ["border-color"])).toEqual({
+      "border-color": OVERRIDE_COLOR,
+    });
+  });
+
+  it("should keep the variants the app didn't replace", () => {
+    const styles = renderStyles(
+      <Paper variant="menu" />,
+      ".MuiPaper-root",
+      overrideTheme,
+    );
+    expect(
+      pickStyles(styles, "&", [
+        "border-color",
+        "border-radius",
+        "border-style",
+        "border-width",
+        "box-shadow",
+      ]),
+    ).toEqual({
+      "border-color": "var(--palette-smoke-dark)",
+      "border-radius": "8px",
+      "border-style": "solid",
+      "border-width": "1px",
+      "box-shadow": "var(--shadows-2)",
+    });
+  });
 });
