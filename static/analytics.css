@@ -857,7 +857,7 @@
 
 /* Keeps a tooltip or toggletip trigger on the line with the word before it */
 .fui-nowrap {
-  white-space: nowrap;
+  text-wrap: nowrap;
 }
 
 /* Removes the button styling, so the trigger looks like the text around it */
