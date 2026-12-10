@@ -1,21 +1,27 @@
 import { Components, Theme, ThemeOptions } from "@mui/material";
 import { DropDownIcon } from "../../components/common/Form/components/Select/components/DropDownIcon/dropDownIcon";
+import { MuiAlert } from "../../contracts/mui/Alert/theme";
 import { MuiButton } from "../../contracts/mui/Button/theme";
+import { MuiButtonGroup } from "../../contracts/mui/ButtonGroup/theme";
+import { MuiCheckbox } from "../../contracts/mui/Checkbox/theme";
 import { MuiChip } from "../../contracts/mui/Chip/theme";
+import { MuiCircularProgress } from "../../contracts/mui/CircularProgress/theme";
+import { MuiIconButton } from "../../contracts/mui/IconButton/theme";
+import { MuiInputBase } from "../../contracts/mui/InputBase/theme";
+import { MuiOutlinedInput } from "../../contracts/mui/OutlinedInput/theme";
+import { MuiPaper } from "../../contracts/mui/Paper/theme";
+import { MuiSvgIcon } from "../../contracts/mui/SvgIcon/theme";
 import { MuiTableCell } from "../../contracts/mui/TableCell/theme";
 import { MuiTableSortLabel } from "../../contracts/mui/TableSortLabel/theme";
+import { MuiToggleButton } from "../../contracts/mui/ToggleButton/theme";
+import { MuiTypography } from "../../contracts/mui/Typography/theme";
 import { APP } from "../../styles/common/constants/app";
 import { COLOR_MIXES } from "../../styles/common/constants/colorMixes";
 import { FONT } from "../../styles/common/constants/font";
 import { PALETTE } from "../../styles/common/constants/palette";
 import { SHADOWS } from "../../styles/common/constants/shadows";
 import { bpUpLg, bpUpSm, bpUpXs } from "../../styles/common/mixins/breakpoints";
-import { OUTLINED_INPUT_PROPS } from "../../styles/common/mui/outlinedInput";
-import { TOGGLE_BUTTON_PROPS } from "../../styles/common/mui/toggleButton";
-import { TYPOGRAPHY_PROPS } from "../../styles/common/mui/typography";
-import { MuiAlert } from "../components/muiAlert";
 import { MuiAlertTitle } from "../components/muiAlertTitle";
-import { MuiButtonGroup } from "../components/muiButtonGroup";
 
 // Constants
 const FLEX_START = "flex-start";
@@ -132,50 +138,6 @@ const MuiCard: Components["MuiCard"] = {
       borderRadius: 8,
     },
   },
-};
-
-const MuiCheckbox: Components["MuiCheckbox"] = {
-  defaultProps: {
-    size: "xsmall",
-  },
-  styleOverrides: {
-    root: {
-      color: PALETTE.SMOKE_DARK,
-      padding: 0,
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&.Mui-disabled": {
-        color: PALETTE.SMOKE_DARK,
-      },
-    },
-  },
-  variants: [
-    {
-      props: {
-        size: "xsmall",
-      },
-      style: {
-        fontSize: "18px",
-      },
-    },
-  ],
-};
-
-const MuiCircularProgress: Components["MuiCircularProgress"] = {
-  styleOverrides: {
-    circle: {
-      strokeLinecap: "round",
-    },
-  },
-  variants: [
-    {
-      props: {
-        color: "alert",
-      },
-      style: {
-        color: PALETTE.ALERT_MAIN,
-      },
-    },
-  ],
 };
 
 const MuiCssBaseline: Components["MuiCssBaseline"] = {
@@ -317,160 +279,6 @@ const MuiFormHelperText: Components["MuiFormHelperText"] = {
   },
 };
 
-const MuiIconButton: Components["MuiIconButton"] = {
-  defaultProps: {
-    disableRipple: true,
-  },
-  styleOverrides: {
-    colorPrimary: {
-      backgroundColor: PALETTE.PRIMARY_MAIN,
-      boxShadow: `0 1px 0 0 ${PALETTE.PRIMARY_DARK}`,
-      color: PALETTE.COMMON_WHITE,
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&.Mui-disabled": {
-        backgroundColor: PALETTE.PRIMARY_MAIN,
-        color: PALETTE.COMMON_WHITE,
-        opacity: 0.5,
-      },
-      "&:hover": {
-        backgroundColor: PALETTE.PRIMARY_DARK,
-      },
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&:active": {
-        backgroundColor: PALETTE.PRIMARY_DARK,
-        boxShadow: "none",
-      },
-    },
-    colorSecondary: {
-      backgroundColor: PALETTE.COMMON_WHITE,
-      boxShadow: `inset 0 0 0 1px ${PALETTE.SMOKE_DARK}, 0 1px 0 0 ${COLOR_MIXES.COMMON_BLACK_05}`,
-      color: PALETTE.INK_MAIN,
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&.Mui-disabled": {
-        boxShadow: `inset 0 0 0 1px ${PALETTE.SMOKE_DARK}`,
-        color: PALETTE.INK_LIGHT,
-        opacity: 0.5,
-      },
-      "&:hover": {
-        backgroundColor: PALETTE.SMOKE_LIGHTEST,
-      },
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&:active": {
-        backgroundColor: PALETTE.SMOKE_LIGHTEST,
-        boxShadow: `inset 0 0 0 1px ${PALETTE.SMOKE_DARK}`,
-      },
-    },
-    root: {
-      borderRadius: 4,
-    },
-    sizeLarge: {
-      padding: 10,
-    },
-    sizeMedium: {
-      padding: 8,
-    },
-    sizeSmall: {
-      padding: 6,
-    },
-  },
-  variants: [
-    {
-      props: {
-        color: "ink",
-      },
-      style: {
-        color: PALETTE.INK_MAIN,
-        // eslint-disable-next-line sort-keys -- disabling key order for readability
-        "&:hover": {
-          backgroundColor: PALETTE.SMOKE_LIGHT,
-        },
-      },
-    },
-    {
-      props: {
-        color: "inkLight",
-      },
-      style: {
-        color: PALETTE.INK_LIGHT,
-        // eslint-disable-next-line sort-keys -- disabling key order for readability
-        "&:hover": {
-          backgroundColor: PALETTE.SMOKE_LIGHT,
-        },
-      },
-    },
-    {
-      props: {
-        edge: "end",
-        size: "small",
-      },
-      style: {
-        marginRight: -6,
-      },
-    },
-    {
-      props: {
-        size: "xlarge",
-      },
-      style: {
-        padding: 14,
-      },
-    },
-    {
-      props: {
-        size: "xsmall",
-      },
-      style: {
-        padding: 4,
-      },
-    },
-    {
-      props: {
-        edge: "end",
-        size: "xsmall",
-      },
-      style: {
-        marginRight: -4,
-      },
-    },
-    {
-      props: {
-        size: "xxsmall",
-      },
-      style: {
-        padding: 0,
-      },
-    },
-  ],
-};
-
-const MuiInputBase: Components<Theme>["MuiInputBase"] = {
-  styleOverrides: {
-    multiline: {
-      height: "unset",
-    },
-    root: ({ theme }) => ({
-      font: FONT.BODY_400,
-      fontSize: 16, // overrides default 14px to prevent IOS zoom on focus.
-      height: 40,
-      letterSpacing: "normal",
-      [bpUpSm({ theme })]: {
-        fontSize: "14px",
-      },
-      variants: [
-        /* PRIMARY */ /* TODO: remove `adornedStart` when all input components are refactored to color: secondary */
-        {
-          props: { color: "primary" },
-          style: {
-            adornedStart: {
-              gap: 8,
-            },
-          },
-        },
-      ],
-    }),
-  },
-};
-
 const MuiLink: Components["MuiLink"] = {
   defaultProps: {
     underline: "always",
@@ -541,178 +349,6 @@ const MuiMenuItem: Components["MuiMenuItem"] = {
   },
 };
 
-const MuiOutlinedInput: Components["MuiOutlinedInput"] = {
-  styleOverrides: {
-    input: {
-      color: PALETTE.INK_LIGHT,
-      height: 20,
-      padding: "10px 14px 10px 0",
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&:focus": {
-        color: PALETTE.INK_MAIN,
-      },
-    },
-    notchedOutline: {
-      borderColor: PALETTE.SMOKE_DARK,
-    },
-    root: {
-      backgroundColor: PALETTE.COMMON_WHITE,
-      boxShadow: `inset 0 2px 0 0 ${COLOR_MIXES.COMMON_BLACK_04}`,
-      paddingLeft: 12, // TODO: remove when all input components are refactored to color: secondary.
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&:hover": {
-        "& .MuiOutlinedInput-notchedOutline": {
-          borderColor: PALETTE.SMOKE_DARK,
-        },
-      },
-      // eslint-disable-next-line sort-keys -- disabling key order for specificity
-      "&.Mui-focused": {
-        "& .MuiOutlinedInput-notchedOutline": {
-          borderColor: PALETTE.INK_MAIN,
-          borderWidth: 1,
-        },
-      },
-      // eslint-disable-next-line sort-keys -- disabling key order for specificity
-      "&.Mui-disabled": {
-        "& .MuiOutlinedInput-notchedOutline": {
-          borderColor: PALETTE.SMOKE_DARK,
-          borderWidth: 1,
-        },
-      },
-      "&.Mui-error": {
-        backgroundColor: PALETTE.ALERT_LIGHTEST,
-        // eslint-disable-next-line sort-keys -- disabling key order for specificity
-        "& .MuiOutlinedInput-notchedOutline": {
-          borderColor: PALETTE.ALERT_MAIN,
-          borderWidth: 1,
-        },
-      },
-      variants: [
-        /* PRIMARY */
-        {
-          props: { color: OUTLINED_INPUT_PROPS.COLOR.PRIMARY },
-          style: {
-            "& .MuiSvgIcon-root": {
-              color: PALETTE.INK_LIGHT, // Adornment e.g. "SearchIcon". TODO: remove when all input components are refactored to color: secondary.
-            },
-            "&.Mui-focused": {
-              "& .MuiSvgIcon-root": {
-                color: PALETTE.INK_MAIN, // Adornment e.g. "SearchIcon". TODO: remove when all input components are refactored to color: secondary.
-              },
-            },
-            // eslint-disable-next-line sort-keys -- disabling key order for specificity
-            "&.Mui-disabled": {
-              "& .MuiSvgIcon-root": {
-                color: PALETTE.INK_LIGHT, // TODO: remove when all input components are refactored to color: secondary.
-              },
-            },
-          },
-        },
-        /* SECONDARY */
-        {
-          props: { color: OUTLINED_INPUT_PROPS.COLOR.SECONDARY },
-          style: {
-            backgroundColor: PALETTE.COMMON_WHITE,
-            boxShadow: `inset 0 2px 0 0 ${COLOR_MIXES.COMMON_BLACK_04}`,
-            color: PALETTE.INK_LIGHT,
-            padding: "0 12px",
-            // eslint-disable-next-line sort-keys -- disabling key order for specificity
-            ".MuiOutlinedInput-input": {
-              color: "inherit",
-              height: 20,
-              padding: "10px 0",
-              // eslint-disable-next-line sort-keys -- disabling key order for specificity
-              "&::placeholder": {
-                color: "inherit",
-                opacity: 0.8,
-              },
-            },
-            ".MuiOutlinedInput-notchedOutline": {
-              borderColor: PALETTE.SMOKE_DARK,
-              borderWidth: 1,
-            },
-            // eslint-disable-next-line sort-keys -- disabling key order for specificity
-            "&.Mui-focused": {
-              color: PALETTE.INK_MAIN,
-              // eslint-disable-next-line sort-keys -- disabling key order for specificity
-              ".MuiOutlinedInput-input": {
-                "&::placeholder": {
-                  opacity: 0,
-                },
-              },
-              ".MuiOutlinedInput-notchedOutline": {
-                borderColor: PALETTE.INK_MAIN,
-                borderWidth: 1,
-              },
-            },
-            // eslint-disable-next-line sort-keys -- disabling key order for specificity
-            "&.Mui-disabled": {
-              backgroundColor: PALETTE.SMOKE_LIGHT,
-              color: PALETTE.INK_LIGHT,
-              // eslint-disable-next-line sort-keys -- disabling key order for specificity
-              ".MuiOutlinedInput-input": {
-                WebkitTextFillColor: "unset",
-                // eslint-disable-next-line sort-keys -- disabling key order for specificity
-                "&::placeholder": {
-                  color: "inherit",
-                  opacity: 1,
-                },
-              },
-              ".MuiOutlinedInput-notchedOutline": {
-                borderColor: PALETTE.SMOKE_DARK,
-                borderWidth: 1,
-              },
-            },
-          },
-        },
-      ],
-    },
-  },
-};
-
-const MuiPaper: Components["MuiPaper"] = {
-  variants: [
-    {
-      props: { elevation: 1 },
-      style: {
-        boxShadow: SHADOWS["01"],
-      },
-    },
-    {
-      props: { elevation: 2 },
-      style: {
-        boxShadow: SHADOWS["02"],
-      },
-    },
-    {
-      props: { variant: "footer" },
-      style: {
-        backgroundColor: PALETTE.SMOKE_LIGHT,
-        boxShadow: `inset 0 1px 0 0 ${PALETTE.SMOKE_MAIN}, inset 0 -1px 0 0 ${PALETTE.SMOKE_MAIN}`,
-      },
-    },
-    {
-      props: { variant: "menu" },
-      style: {
-        borderColor: PALETTE.SMOKE_DARK,
-        borderRadius: 8,
-        borderStyle: "solid",
-        borderWidth: 1,
-        boxShadow: SHADOWS["02"],
-      },
-    },
-    {
-      props: { variant: "panel" },
-      style: {
-        borderColor: PALETTE.SMOKE_MAIN,
-        borderStyle: "solid",
-        borderWidth: 1,
-        boxShadow: SHADOWS["01"],
-      },
-    },
-  ],
-};
-
 const MuiRadio: Components["MuiRadio"] = {
   defaultProps: {
     disableRipple: true,
@@ -751,73 +387,6 @@ const MuiSelect: Components["MuiSelect"] = {
       paddingRight: "36px !important", // Overrides MuiSelect css selector specificity.
     },
   },
-};
-
-const MuiSvgIcon: Components["MuiSvgIcon"] = {
-  styleOverrides: {
-    fontSizeLarge: {
-      fontSize: "32px",
-    },
-    fontSizeSmall: {
-      fontSize: "20px",
-    },
-    root: {
-      "&.MuiSelect-icon": {
-        color: PALETTE.INK_MAIN,
-        right: 8,
-      },
-    },
-  },
-  variants: [
-    {
-      props: {
-        color: "inkLight",
-      },
-      style: {
-        color: PALETTE.INK_LIGHT,
-      },
-    },
-    {
-      props: {
-        color: "inkMain",
-      },
-      style: {
-        color: PALETTE.INK_MAIN,
-      },
-    },
-    {
-      props: {
-        fontSize: "medium",
-      },
-      style: {
-        fontSize: "24px",
-      },
-    },
-    {
-      props: {
-        fontSize: "xsmall",
-      },
-      style: {
-        fontSize: "18px",
-      },
-    },
-    {
-      props: {
-        fontSize: "xxlarge",
-      },
-      style: {
-        fontSize: "40px",
-      },
-    },
-    {
-      props: {
-        fontSize: "xxsmall",
-      },
-      style: {
-        fontSize: "16px",
-      },
-    },
-  ],
 };
 
 const MuiTab: Components["MuiTab"] = {
@@ -919,37 +488,6 @@ const MuiTabs: Components<Theme>["MuiTabs"] = {
   },
 };
 
-const MuiToggleButton: Components<Theme>["MuiToggleButton"] = {
-  styleOverrides: {
-    root: {
-      backgroundColor: PALETTE.SMOKE_MAIN,
-      border: "none",
-      borderRadius: 4,
-      color: PALETTE.INK_MAIN,
-      flex: 1,
-      font: FONT.BODY_500,
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&:hover": {
-        backgroundColor: PALETTE.SMOKE_LIGHTEST,
-      },
-      // eslint-disable-next-line sort-keys -- disabling key order for readability
-      "&.Mui-selected": {
-        backgroundColor: PALETTE.COMMON_WHITE,
-        // eslint-disable-next-line sort-keys -- disabling key order for readability
-        "&:hover": {
-          backgroundColor: PALETTE.COMMON_WHITE,
-        },
-      },
-      variants: [
-        {
-          props: { size: TOGGLE_BUTTON_PROPS.SIZE.MEDIUM },
-          style: { padding: "8px 16px" },
-        },
-      ],
-    },
-  },
-};
-
 const MuiToggleButtonGroup: Components["MuiToggleButtonGroup"] = {
   styleOverrides: {
     grouped: {
@@ -1004,35 +542,6 @@ const MuiTooltip: Components["MuiTooltip"] = {
       boxSizing: "content-box",
       font: FONT.BODY_SMALL_400,
       padding: "8px 12px",
-    },
-  },
-};
-
-const MuiTypography: Components["MuiTypography"] = {
-  defaultProps: {
-    variant: "inherit",
-  },
-  styleOverrides: {
-    gutterBottom: {
-      marginBottom: 8,
-    },
-    root: {
-      variants: [
-        {
-          props: { variant: TYPOGRAPHY_PROPS.VARIANT.UPPERCASE_500 },
-          style: { textTransform: "uppercase" },
-        },
-        // MUI 9's Typography maps `color` only to palette keys with a `main` and to `text*` keys, so the theme maps
-        // the ink palette paths.
-        {
-          props: { color: TYPOGRAPHY_PROPS.COLOR.INK_LIGHT },
-          style: { color: PALETTE.INK_LIGHT },
-        },
-        {
-          props: { color: TYPOGRAPHY_PROPS.COLOR.INK_MAIN },
-          style: { color: PALETTE.INK_MAIN },
-        },
-      ],
     },
   },
 };

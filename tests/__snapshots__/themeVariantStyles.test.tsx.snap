@@ -1,0 +1,679 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`theme variant styles should keep the MuiAlert color=ink styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-ink-main)",
+    "border": "1px solid color-mix(in srgb, var(--palette-success-main) 32%, transparent)",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-common-white)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-success-main)",
+  },
+  "& .MuiLink-root": {
+    "color": "var(--palette-common-white)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiAlert color=primary styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-primary-main)",
+    "border": "1px solid color-mix(in srgb, var(--palette-success-main) 32%, transparent)",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-common-white)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-success-main)",
+  },
+  "& .MuiLink-root": {
+    "color": "var(--palette-common-white)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiAlert color=smoke styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-smoke-light)",
+    "border": "1px solid color-mix(in srgb, var(--palette-success-main) 32%, transparent)",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-ink-main)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-success-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiAlert severity=error styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-alert-lightest)",
+    "border": "1px solid color-mix(in srgb, var(--palette-alert-main) 32%, transparent)",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-ink-main)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-alert-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiAlert severity=info styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-info-lightest)",
+    "border": "1px solid color-mix(in srgb, var(--palette-info-main) 32%, transparent)",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-ink-main)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-info-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiAlert severity=success styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-success-lightest)",
+    "border": "1px solid color-mix(in srgb, var(--palette-success-main) 32%, transparent)",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-ink-main)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-success-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiAlert severity=warning styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-warning-lightest)",
+    "border": "1px solid color-mix(in srgb, var(--palette-warning-main) 32%, transparent)",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-ink-main)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-warning-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiAlert variant=filled styles 1`] = `
+{
+  "&": {
+    "-ms-flex-align": "flex-start",
+    "-webkit-align-items": "flex-start",
+    "-webkit-box-align": "flex-start",
+    "align-items": "flex-start",
+    "background-color": "var(--palette-success-lightest)",
+    "border": "none",
+    "border-radius": "8px",
+    "box-shadow": "var(--shadows-1)",
+    "color": "var(--palette-ink-main)",
+    "font-family": "Inter",
+    "padding": "16px",
+  },
+  "& .MuiAlert-icon": {
+    "color": "var(--palette-success-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiButtonGroup color=primary variant=contained styles 1`] = `
+{
+  "&": {
+    "box-shadow": "none",
+  },
+  "& .MuiButtonGroup-grouped": {
+    "border-color": "var(--palette-primary-dark)",
+    "box-shadow": "0 1px 0 0 var(--palette-primary-dark)",
+    "min-width": "0",
+  },
+  "& .MuiButtonGroup-grouped:active": {
+    "box-shadow": "none",
+  },
+  "& .MuiButtonGroup-grouped:hover": {
+    "box-shadow": "0 1px 0 0 var(--palette-primary-dark)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiButtonGroup color=secondary variant=outlined styles 1`] = `
+{
+  "&": {
+    "box-shadow": "none",
+  },
+  "& .MuiButtonGroup-grouped": {
+    "background-color": "var(--palette-common-white)",
+    "box-shadow": "inset 0 0 0 1px var(--palette-smoke-dark),0 1px 0 0 color-mix(in srgb, var(--palette-common-black) 8%, transparent)",
+    "color": "var(--palette-ink-main)",
+    "min-width": "0",
+  },
+  "& .MuiButtonGroup-grouped.Mui-focusVisible": {
+    "background-color": "var(--palette-smoke-lightest)",
+    "box-shadow": "inset 0 0 0 1px var(--palette-smoke-dark),0 1px 0 0 color-mix(in srgb, var(--palette-common-black) 8%, transparent)",
+  },
+  "& .MuiButtonGroup-grouped:active": {
+    "background-color": "var(--palette-smoke-lightest)",
+    "box-shadow": "inset 0 0 0 1px var(--palette-smoke-dark)",
+  },
+  "& .MuiButtonGroup-grouped:hover": {
+    "background-color": "var(--palette-smoke-lightest)",
+    "box-shadow": "inset 0 0 0 1px var(--palette-smoke-dark),0 1px 0 0 color-mix(in srgb, var(--palette-common-black) 8%, transparent)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiButtonGroup size=small styles 1`] = `
+{
+  "&": {
+    "box-shadow": "none",
+  },
+  "& .MuiButtonGroup-grouped": {
+    "padding": "6px 8px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiCheckbox size=xsmall styles 1`] = `
+{
+  "&": {
+    "-ms-flex": "none",
+    "-webkit-flex": "none",
+    "color": "var(--palette-smoke-dark)",
+    "flex": "none",
+    "font-family": "var(--app-fontFamily)",
+    "font-size": "18px",
+    "padding": "0",
+  },
+  "&.Mui-disabled": {
+    "color": "var(--palette-smoke-dark)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiCircularProgress color=alert styles 1`] = `
+{
+  "&": {
+    "color": "var(--palette-alert-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiIconButton color=ink styles 1`] = `
+{
+  "&": {
+    "--IconButton-hoverBg": "rgba(var(--palette-ink-mainChannel) / calc(var(--palette-action-hoverOpacity)))",
+    "border-radius": "4px",
+    "color": "var(--palette-ink-main)",
+    "font-family": "var(--app-fontFamily)",
+  },
+  "&:hover": {
+    "background-color": "var(--palette-smoke-light)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiIconButton color=inkLight styles 1`] = `
+{
+  "&": {
+    "border-radius": "4px",
+    "color": "var(--palette-ink-light)",
+    "font-family": "var(--app-fontFamily)",
+  },
+  "&:hover": {
+    "background-color": "var(--palette-smoke-light)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiIconButton edge=end size=small styles 1`] = `
+{
+  "&": {
+    "border-radius": "4px",
+    "font-family": "var(--app-fontFamily)",
+    "margin-right": "-6px",
+    "padding": "6px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiIconButton edge=end size=xsmall styles 1`] = `
+{
+  "&": {
+    "border-radius": "4px",
+    "font-family": "var(--app-fontFamily)",
+    "margin-right": "-4px",
+    "padding": "4px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiIconButton size=xlarge styles 1`] = `
+{
+  "&": {
+    "border-radius": "4px",
+    "font-family": "var(--app-fontFamily)",
+    "padding": "14px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiIconButton size=xsmall styles 1`] = `
+{
+  "&": {
+    "border-radius": "4px",
+    "font-family": "var(--app-fontFamily)",
+    "padding": "4px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiIconButton size=xxsmall styles 1`] = `
+{
+  "&": {
+    "border-radius": "4px",
+    "font-family": "var(--app-fontFamily)",
+    "padding": "0",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiInputBase color=primary styles 1`] = `
+{
+  "&": {
+    "font": "var(--font-body-400)",
+    "font-size": "16px",
+    "height": "40px",
+    "letter-spacing": "normal",
+  },
+  "& adornedStart": {
+    "gap": "8px",
+  },
+  "@media (min-width:768px) &": {
+    "font-size": "14px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiOutlinedInput color=primary styles 1`] = `
+{
+  "&": {
+    "background-color": "var(--palette-common-white)",
+    "box-shadow": "inset 0 2px 0 0 color-mix(in srgb, var(--palette-common-black) 4%, transparent)",
+    "font": "var(--font-body-400)",
+    "font-size": "16px",
+    "height": "40px",
+    "letter-spacing": "normal",
+    "padding-left": "12px",
+  },
+  "& .MuiSvgIcon-root": {
+    "color": "var(--palette-ink-light)",
+  },
+  "& adornedStart": {
+    "gap": "8px",
+  },
+  "&.Mui-disabled .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-smoke-dark)",
+    "border-width": "1px",
+  },
+  "&.Mui-disabled .MuiSvgIcon-root": {
+    "color": "var(--palette-ink-light)",
+  },
+  "&.Mui-error": {
+    "background-color": "var(--palette-alert-lightest)",
+  },
+  "&.Mui-error .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-alert-main)",
+    "border-width": "1px",
+  },
+  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-ink-main)",
+    "border-width": "1px",
+  },
+  "&.Mui-focused .MuiSvgIcon-root": {
+    "color": "var(--palette-ink-main)",
+  },
+  "&:hover .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-smoke-dark)",
+  },
+  "@media (min-width:768px) &": {
+    "font-size": "14px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiOutlinedInput color=secondary styles 1`] = `
+{
+  "&": {
+    "background-color": "var(--palette-common-white)",
+    "box-shadow": "inset 0 2px 0 0 color-mix(in srgb, var(--palette-common-black) 4%, transparent)",
+    "color": "var(--palette-ink-light)",
+    "font": "var(--font-body-400)",
+    "font-size": "16px",
+    "height": "40px",
+    "letter-spacing": "normal",
+    "padding": "0 12px",
+  },
+  "& .MuiOutlinedInput-input": {
+    "color": "inherit",
+    "height": "20px",
+    "padding": "10px 0",
+  },
+  "& .MuiOutlinedInput-input:-ms-input-placeholder": {
+    "color": "inherit",
+    "opacity": "0.8",
+  },
+  "& .MuiOutlinedInput-input::-moz-placeholder": {
+    "color": "inherit",
+    "opacity": "0.8",
+  },
+  "& .MuiOutlinedInput-input::-webkit-input-placeholder": {
+    "color": "inherit",
+    "opacity": "0.8",
+  },
+  "& .MuiOutlinedInput-input::placeholder": {
+    "color": "inherit",
+    "opacity": "0.8",
+  },
+  "& .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-smoke-dark)",
+    "border-width": "1px",
+  },
+  "&.Mui-disabled": {
+    "background-color": "var(--palette-smoke-light)",
+    "color": "var(--palette-ink-light)",
+  },
+  "&.Mui-disabled .MuiOutlinedInput-input": {
+    "-webkit-text-fill-color": "unset",
+  },
+  "&.Mui-disabled .MuiOutlinedInput-input:-ms-input-placeholder": {
+    "color": "inherit",
+    "opacity": "1",
+  },
+  "&.Mui-disabled .MuiOutlinedInput-input::-moz-placeholder": {
+    "color": "inherit",
+    "opacity": "1",
+  },
+  "&.Mui-disabled .MuiOutlinedInput-input::-webkit-input-placeholder": {
+    "color": "inherit",
+    "opacity": "1",
+  },
+  "&.Mui-disabled .MuiOutlinedInput-input::placeholder": {
+    "color": "inherit",
+    "opacity": "1",
+  },
+  "&.Mui-disabled .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-smoke-dark)",
+    "border-width": "1px",
+  },
+  "&.Mui-error": {
+    "background-color": "var(--palette-alert-lightest)",
+  },
+  "&.Mui-error .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-alert-main)",
+    "border-width": "1px",
+  },
+  "&.Mui-focused": {
+    "color": "var(--palette-ink-main)",
+  },
+  "&.Mui-focused .MuiOutlinedInput-input:-ms-input-placeholder": {
+    "opacity": "0",
+  },
+  "&.Mui-focused .MuiOutlinedInput-input::-moz-placeholder": {
+    "opacity": "0",
+  },
+  "&.Mui-focused .MuiOutlinedInput-input::-webkit-input-placeholder": {
+    "opacity": "0",
+  },
+  "&.Mui-focused .MuiOutlinedInput-input::placeholder": {
+    "opacity": "0",
+  },
+  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-ink-main)",
+    "border-width": "1px",
+  },
+  "&:hover .MuiOutlinedInput-notchedOutline": {
+    "border-color": "var(--palette-smoke-dark)",
+  },
+  "@media (min-width:768px) &": {
+    "font-size": "14px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiPaper elevation=1 styles 1`] = `
+{
+  "&": {
+    "box-shadow": "var(--shadows-1)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiPaper elevation=2 styles 1`] = `
+{
+  "&": {
+    "box-shadow": "var(--shadows-2)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiPaper variant=footer styles 1`] = `
+{
+  "&": {
+    "background-color": "var(--palette-smoke-light)",
+    "box-shadow": "inset 0 1px 0 0 var(--palette-smoke-main),inset 0 -1px 0 0 var(--palette-smoke-main)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiPaper variant=menu styles 1`] = `
+{
+  "&": {
+    "border-color": "var(--palette-smoke-dark)",
+    "border-radius": "8px",
+    "border-style": "solid",
+    "border-width": "1px",
+    "box-shadow": "var(--shadows-2)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiPaper variant=panel styles 1`] = `
+{
+  "&": {
+    "border-color": "var(--palette-smoke-main)",
+    "border-style": "solid",
+    "border-width": "1px",
+    "box-shadow": "var(--shadows-1)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiSvgIcon color=inkLight styles 1`] = `
+{
+  "&": {
+    "color": "var(--palette-ink-light)",
+    "font-size": "24px",
+  },
+  "&.MuiSelect-icon": {
+    "color": "var(--palette-ink-main)",
+    "right": "8px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiSvgIcon color=inkMain styles 1`] = `
+{
+  "&": {
+    "color": "var(--palette-ink-main)",
+    "font-size": "24px",
+  },
+  "&.MuiSelect-icon": {
+    "color": "var(--palette-ink-main)",
+    "right": "8px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiSvgIcon fontSize=medium styles 1`] = `
+{
+  "&": {
+    "font-size": "24px",
+  },
+  "&.MuiSelect-icon": {
+    "color": "var(--palette-ink-main)",
+    "right": "8px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiSvgIcon fontSize=xsmall styles 1`] = `
+{
+  "&": {
+    "font-size": "18px",
+  },
+  "&.MuiSelect-icon": {
+    "color": "var(--palette-ink-main)",
+    "right": "8px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiSvgIcon fontSize=xxlarge styles 1`] = `
+{
+  "&": {
+    "font-size": "40px",
+  },
+  "&.MuiSelect-icon": {
+    "color": "var(--palette-ink-main)",
+    "right": "8px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiSvgIcon fontSize=xxsmall styles 1`] = `
+{
+  "&": {
+    "font-size": "16px",
+  },
+  "&.MuiSelect-icon": {
+    "color": "var(--palette-ink-main)",
+    "right": "8px",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiToggleButton size=medium styles 1`] = `
+{
+  "&": {
+    "-ms-flex": "1",
+    "-webkit-flex": "1",
+    "background-color": "var(--palette-smoke-main)",
+    "border": "none",
+    "border-radius": "4px",
+    "color": "var(--palette-ink-main)",
+    "flex": "1",
+    "font": "var(--font-body-500)",
+    "padding": "8px 16px",
+  },
+  "&.Mui-selected": {
+    "background-color": "var(--palette-common-white)",
+  },
+  "&.Mui-selected:hover": {
+    "background-color": "var(--palette-common-white)",
+  },
+  "&:hover": {
+    "background-color": "var(--palette-smoke-lightest)",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiTypography color=ink.light styles 1`] = `
+{
+  "&": {
+    "color": "var(--palette-ink-light)",
+    "font": "inherit",
+    "letter-spacing": "inherit",
+    "line-height": "inherit",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiTypography color=ink.main styles 1`] = `
+{
+  "&": {
+    "color": "var(--palette-ink-main)",
+    "font": "inherit",
+    "letter-spacing": "inherit",
+    "line-height": "inherit",
+  },
+}
+`;
+
+exports[`theme variant styles should keep the MuiTypography variant=uppercase-500 styles 1`] = `
+{
+  "&": {
+    "font-family": "Inter",
+    "font-size": "12px",
+    "font-weight": "500",
+    "line-height": "16px",
+    "text-transform": "uppercase",
+  },
+}
+`;
