@@ -1,4 +1,4 @@
-import { Button, Divider, Typography } from "@mui/material";
+import { Box, Button, Divider, Typography } from "@mui/material";
 import Link from "next/link";
 import { JSX } from "react";
 import { BUTTON_PRESETS } from "../../contracts/mui/Button/presets";
@@ -6,7 +6,6 @@ import { useExploreState } from "../../hooks/useExploreState";
 import { ExploreActionKind } from "../../providers/exploreState";
 import { TYPOGRAPHY_PROPS } from "../../styles/common/mui/typography";
 import { AlertIcon } from "../common/CustomIcon/components/AlertIcon/alertIcon";
-import { Grid } from "../common/Grid/grid";
 import { RoundedPaper } from "../common/Paper/paper.styles";
 import {
   SectionContent as Content,
@@ -123,14 +122,14 @@ export const Error = ({
         {(requestUrlMessage || errorMessage) && (
           <>
             <Divider />
-            <Grid gridSx={{ gap: 6 }}>
+            <Box sx={{ display: "grid", gap: 6 }}>
               {requestUrlMessage && (
                 <ErrorMessage detail={requestUrlMessage} title="Request URL" />
               )}
               {errorMessage && (
                 <ErrorMessage detail={errorMessage} title="Error Message" />
               )}
-            </Grid>
+            </Box>
           </>
         )}
       </CustomError>
