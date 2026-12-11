@@ -1,0 +1,258 @@
+{
+  "components": [
+    {
+      "component": "AddCircleRounded",
+      "id": "mui-icons-AddCircleRounded",
+      "source": "@mui/icons-material/AddCircleRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-9"
+    },
+    {
+      "component": "AddCommentRounded",
+      "id": "mui-icons-AddCommentRounded",
+      "source": "@mui/icons-material/AddCommentRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-17"
+    },
+    {
+      "component": "AddRounded",
+      "id": "mui-icons-AddRounded",
+      "source": "@mui/icons-material/AddRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=8-46"
+    },
+    {
+      "component": "ArrowBackRounded",
+      "id": "mui-icons-ArrowBackRounded",
+      "source": "@mui/icons-material/ArrowBackRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-25"
+    },
+    {
+      "component": "ArrowDropDownRounded",
+      "id": "mui-icons-ArrowDropDownRounded",
+      "source": "@mui/icons-material/ArrowDropDownRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=8-52"
+    },
+    {
+      "component": "ArrowForwardRounded",
+      "id": "mui-icons-ArrowForwardRounded",
+      "source": "@mui/icons-material/ArrowForwardRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-33"
+    },
+    {
+      "component": "AutoAwesome",
+      "id": "mui-icons-AutoAwesome",
+      "source": "@mui/icons-material/AutoAwesome",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-41"
+    },
+    {
+      "component": "CheckCircleRounded",
+      "id": "mui-icons-CheckCircleRounded",
+      "source": "@mui/icons-material/CheckCircleRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-49"
+    },
+    {
+      "component": "ChevronRightRounded",
+      "id": "mui-icons-ChevronRightRounded",
+      "source": "@mui/icons-material/ChevronRightRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-57"
+    },
+    {
+      "component": "CloseRounded",
+      "id": "mui-icons-CloseRounded",
+      "source": "@mui/icons-material/CloseRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=100-9"
+    },
+    {
+      "component": "ContentCopyRounded",
+      "id": "mui-icons-ContentCopyRounded",
+      "source": "@mui/icons-material/ContentCopyRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-65"
+    },
+    {
+      "component": "DnsOutlined",
+      "id": "mui-icons-DnsOutlined",
+      "source": "@mui/icons-material/DnsOutlined",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-73"
+    },
+    {
+      "component": "Download",
+      "id": "mui-icons-Download",
+      "source": "@mui/icons-material/Download",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-81"
+    },
+    {
+      "component": "EastRounded",
+      "id": "mui-icons-EastRounded",
+      "source": "@mui/icons-material/EastRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-89"
+    },
+    {
+      "component": "FilterListRounded",
+      "id": "mui-icons-FilterListRounded",
+      "source": "@mui/icons-material/FilterListRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=21-9"
+    },
+    {
+      "component": "FitScreenRounded",
+      "id": "mui-icons-FitScreenRounded",
+      "source": "@mui/icons-material/FitScreenRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-97"
+    },
+    {
+      "component": "FolderZipRounded",
+      "id": "mui-icons-FolderZipRounded",
+      "source": "@mui/icons-material/FolderZipRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-105"
+    },
+    {
+      "component": "Info",
+      "id": "mui-icons-Info",
+      "source": "@mui/icons-material/Info",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-113"
+    },
+    {
+      "component": "InfoOutlined",
+      "id": "mui-icons-InfoOutlined",
+      "source": "@mui/icons-material/InfoOutlined",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-121"
+    },
+    {
+      "component": "KeyboardArrowDownRounded",
+      "id": "mui-icons-KeyboardArrowDownRounded",
+      "source": "@mui/icons-material/KeyboardArrowDownRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-129"
+    },
+    {
+      "component": "KeyboardArrowRightRounded",
+      "id": "mui-icons-KeyboardArrowRightRounded",
+      "source": "@mui/icons-material/KeyboardArrowRightRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-137"
+    },
+    {
+      "alias": "LinkIcon",
+      "component": "Link",
+      "id": "mui-icons-Link",
+      "source": "@mui/icons-material/Link",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-145"
+    },
+    {
+      "component": "LinkRounded",
+      "id": "mui-icons-LinkRounded",
+      "source": "@mui/icons-material/LinkRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-153"
+    },
+    {
+      "component": "LoginRounded",
+      "id": "mui-icons-LoginRounded",
+      "source": "@mui/icons-material/LoginRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=8-61"
+    },
+    {
+      "component": "LogoutRounded",
+      "id": "mui-icons-LogoutRounded",
+      "source": "@mui/icons-material/LogoutRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-161"
+    },
+    {
+      "component": "MailOutlineRounded",
+      "id": "mui-icons-MailOutlineRounded",
+      "source": "@mui/icons-material/MailOutlineRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-172"
+    },
+    {
+      "component": "MenuRounded",
+      "id": "mui-icons-MenuRounded",
+      "source": "@mui/icons-material/MenuRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-180"
+    },
+    {
+      "component": "MoreVert",
+      "id": "mui-icons-MoreVert",
+      "source": "@mui/icons-material/MoreVert",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-188"
+    },
+    {
+      "component": "MoreVertRounded",
+      "id": "mui-icons-MoreVertRounded",
+      "source": "@mui/icons-material/MoreVertRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-196"
+    },
+    {
+      "component": "OpenInFullRounded",
+      "id": "mui-icons-OpenInFullRounded",
+      "source": "@mui/icons-material/OpenInFullRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-204"
+    },
+    {
+      "component": "RemoveRounded",
+      "id": "mui-icons-RemoveRounded",
+      "source": "@mui/icons-material/RemoveRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-212"
+    },
+    {
+      "component": "Search",
+      "id": "mui-icons-Search",
+      "source": "@mui/icons-material/Search",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-220"
+    },
+    {
+      "component": "SettingsOutlined",
+      "id": "mui-icons-SettingsOutlined",
+      "source": "@mui/icons-material/SettingsOutlined",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-228"
+    },
+    {
+      "component": "SouthRounded",
+      "id": "mui-icons-SouthRounded",
+      "source": "@mui/icons-material/SouthRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=128-9"
+    },
+    {
+      "component": "Star",
+      "id": "mui-icons-Star",
+      "source": "@mui/icons-material/Star",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-236"
+    },
+    {
+      "component": "StarBorder",
+      "id": "mui-icons-StarBorder",
+      "source": "@mui/icons-material/StarBorder",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-244"
+    },
+    {
+      "component": "UploadFile",
+      "id": "mui-icons-UploadFile",
+      "source": "@mui/icons-material/UploadFile",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-252"
+    },
+    {
+      "component": "ViewColumn",
+      "id": "mui-icons-ViewColumn",
+      "source": "@mui/icons-material/ViewColumn",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-260"
+    },
+    {
+      "component": "ViewListOutlined",
+      "id": "mui-icons-ViewListOutlined",
+      "source": "@mui/icons-material/ViewListOutlined",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-268"
+    },
+    {
+      "component": "WestRounded",
+      "id": "mui-icons-WestRounded",
+      "source": "@mui/icons-material/WestRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-276"
+    },
+    {
+      "component": "ZoomInRounded",
+      "id": "mui-icons-ZoomInRounded",
+      "source": "@mui/icons-material/ZoomInRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-284"
+    },
+    {
+      "component": "ZoomOutRounded",
+      "id": "mui-icons-ZoomOutRounded",
+      "source": "@mui/icons-material/ZoomOutRounded",
+      "url": "https://www.figma.com/design/xZwI610J55BigYvLkOOGV5/Findable-Contract?node-id=265-292"
+    }
+  ],
+  "templateFile": "./icons.figma.batch.ts"
+}

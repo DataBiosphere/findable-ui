@@ -56,6 +56,7 @@ module.exports = {
     "src/*/**/*.{ts,tsx}",
     "static/analytics.js",
     "!src/**/*.figma.ts",
+    "!src/**/*.figma.batch.ts",
     "!src/**/*.stories.{ts,tsx}",
     "!src/**/stories/**",
     "!src/mocks/**",

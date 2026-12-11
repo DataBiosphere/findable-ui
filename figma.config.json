@@ -1,7 +1,10 @@
 {
   "codeConnect": {
     "parser": "react",
-    "include": ["src/contracts/**/*.figma.ts"],
+    "include": [
+      "src/contracts/**/*.figma.ts",
+      "src/contracts/**/*.figma.batch.json"
+    ],
     "label": "React",
     "language": "tsx"
   }
