@@ -8,7 +8,7 @@ This is a TypeScript library package (`@databiosphere/findable-ui`) that provide
 
 **Key Facts:**
 
-- **Node Version:** 22.13.0 (enforced by package.json)
+- **Node Version:** the version in `.nvmrc` for development and CI; apps may use any version in `package.json`'s `engines` range
 - **UI Framework:** React 19 with Material-UI v9 and Emotion for styling
 - **Build System:** TypeScript compiler (`tsc`) with strict mode enabled
 - **Import Pattern:** External apps import as `@databiosphere/findable-ui/lib/<path>`

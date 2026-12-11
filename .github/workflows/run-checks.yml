@@ -8,8 +8,15 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  checks:
+    name: checks (Node ${{ matrix.node-version || '.nvmrc' }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node-version-file: .nvmrc
+          - node-version: "26"
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -21,7 +28,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22.13.0"
+          node-version: ${{ matrix.node-version }}
+          node-version-file: ${{ matrix.node-version-file }}
           cache: "npm"
 
       - name: Set up uv
@@ -67,8 +75,28 @@ jobs:
         env:
           BASE: ${{ github.base_ref }}
 
-  install-without-lock:
+  # The ruleset on main requires a check named "build". The matrix names its
+  # checks per Node version, so this job keeps the "build" name and passes only
+  # when every checks leg passed.
+  build:
+    if: ${{ always() }}
+    needs: checks
     runs-on: ubuntu-latest
+    steps:
+      - name: Require every checks leg to pass
+        run: test "$CHECKS_RESULT" = success
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+
+  install-without-lock:
+    name: install-without-lock (Node ${{ matrix.node-version || '.nvmrc' }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node-version-file: .nvmrc
+          - node-version: "26"
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,7 +106,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22.13.0"
+          node-version: ${{ matrix.node-version }}
+          node-version-file: ${{ matrix.node-version-file }}
           cache: "npm"
 
       - name: Remove package lock
