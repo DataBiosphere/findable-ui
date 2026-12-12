@@ -1,5 +1,62 @@
 # Changelog
 
+## [65.0.0](https://github.com/DataBiosphere/findable-ui/compare/v64.0.0...v65.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* delete the `Stack` wrapper, and default `KeyValuePairs` rows to `KeyValueElType` ([#1401](https://github.com/DataBiosphere/findable-ui/issues/1401)) (#1420)
+* `useQuery` sends `chat_submitted` for each query a `QueryContext` provider accepts. An app whose provider calls `track(EVENT_NAME.CHAT_SUBMITTED)` in its `onSubmit` must remove that call, or each query is counted twice. Keep calls on paths that don't go through `useQuery().onSubmit`. See `docs/upgrade/65.md`.
+* `@databiosphere/findable-ui/lib/components/common/Grid/grid` (`Grid`, `GridProps`) and `@databiosphere/findable-ui/lib/components/common/Grid/components/GridItem/gridItem` (`GridItem`, `GridItemProps`) are removed. Use MUI's `Box` with `sx`.
+* `MuiAlert` and `MuiButtonGroup` moved from `lib/theme/components/muiAlert` and `lib/theme/components/muiButtonGroup` to `lib/contracts/mui/Alert/theme` and `lib/contracts/mui/ButtonGroup/theme`. The variants of `MuiCheckbox`, `MuiCircularProgress`, `MuiIconButton`, `MuiPaper` and `MuiSvgIcon` moved from `variants` to `styleOverrides.root.variants`, which changes how an app's theme overrides for those components combine with them. See `docs/upgrade/65.md`.
+* upgrade to MUI 9 (`@mui/material` and `@mui/icons-material`) ([#1392](https://github.com/DataBiosphere/findable-ui/issues/1392)) (#1398)
+* tell screen readers that a column filter tag removes its filter ([#1359](https://github.com/DataBiosphere/findable-ui/issues/1359)) (#1377)
+
+### Features
+
+* add `.fui-nowrap` to keep a tooltip or toggletip's ⓘ with the word before it ([#1396](https://github.com/DataBiosphere/findable-ui/issues/1396)) ([#1406](https://github.com/DataBiosphere/findable-ui/issues/1406)) ([4673cba](https://github.com/DataBiosphere/findable-ui/commit/4673cbabfe74f9bbe0932feb9d3b7d64d410eb78))
+* add 36 MUI icons to Findable-Contract with Code Connect ([#1391](https://github.com/DataBiosphere/findable-ui/issues/1391)) ([#1408](https://github.com/DataBiosphere/findable-ui/issues/1408)) ([7cd9ffe](https://github.com/DataBiosphere/findable-ui/commit/7cd9ffe144a20ac049bd81520b0c60303e4024f7))
+* delete the `Grid` and `GridItem` wrappers, and use MUI's `Box` instead ([#1400](https://github.com/DataBiosphere/findable-ui/issues/1400)) ([#1410](https://github.com/DataBiosphere/findable-ui/issues/1410)) ([e6c0480](https://github.com/DataBiosphere/findable-ui/commit/e6c04806d341b20080cecd0aac37aeee10696b49))
+* delete the `Stack` wrapper, and default `KeyValuePairs` rows to `KeyValueElType` ([#1401](https://github.com/DataBiosphere/findable-ui/issues/1401)) ([#1420](https://github.com/DataBiosphere/findable-ui/issues/1420)) ([e8e8ea1](https://github.com/DataBiosphere/findable-ui/commit/e8e8ea1bc21495c9febee06a1fa14e7c743d516d))
+* export each theme variant and move 11 theme components to `lib/contracts/mui` ([#1397](https://github.com/DataBiosphere/findable-ui/issues/1397)) ([#1411](https://github.com/DataBiosphere/findable-ui/issues/1411)) ([46eb3d9](https://github.com/DataBiosphere/findable-ui/commit/46eb3d95ffecab82ec87b6f7b3e1cb2187a26edd))
+* send `chat_submitted` from `useQuery`, whichever provider supplies `QueryContext` ([#1417](https://github.com/DataBiosphere/findable-ui/issues/1417)) ([#1418](https://github.com/DataBiosphere/findable-ui/issues/1418)) ([a9ef637](https://github.com/DataBiosphere/findable-ui/commit/a9ef63762c6d4ae2eb11f440b74e82f23a6df194))
+* ship an upgrade guide for each major release in the package, starting with 65 ([#1388](https://github.com/DataBiosphere/findable-ui/issues/1388)) ([#1402](https://github.com/DataBiosphere/findable-ui/issues/1402)) ([7956ed9](https://github.com/DataBiosphere/findable-ui/commit/7956ed964822939f930d12b14342aa9e13ff5582))
+* support Node 26 alongside Node 22 by widening `engines` to `>=22.13.0 <27` ([#1413](https://github.com/DataBiosphere/findable-ui/issues/1413)) ([#1415](https://github.com/DataBiosphere/findable-ui/issues/1415)) ([937dbd9](https://github.com/DataBiosphere/findable-ui/commit/937dbd90f2f273bc68cff45af518203116e53415))
+* upgrade to MUI 9 (`@mui/material` and `@mui/icons-material`) ([#1392](https://github.com/DataBiosphere/findable-ui/issues/1392)) ([#1398](https://github.com/DataBiosphere/findable-ui/issues/1398)) ([520f3a0](https://github.com/DataBiosphere/findable-ui/commit/520f3a016c3c926774c31940354561ce155861c1))
+
+
+### Bug Fixes
+
+* give file location rejections a message, so the error boundary is not empty ([#1020](https://github.com/DataBiosphere/findable-ui/issues/1020)) ([#1404](https://github.com/DataBiosphere/findable-ui/issues/1404)) ([71fc9c4](https://github.com/DataBiosphere/findable-ui/commit/71fc9c477087b3f118e0b3bc3ef5c5eac280fcef))
+* keep keyboard focus in place when a filter tag is removed ([#1378](https://github.com/DataBiosphere/findable-ui/issues/1378)) ([#1387](https://github.com/DataBiosphere/findable-ui/issues/1387)) ([ab3f948](https://github.com/DataBiosphere/findable-ui/commit/ab3f948491a0160f708b96eb5eab735375d99c9c))
+* let contained and outlined buttons fit their label, without MUI's 64px minimum width ([#1390](https://github.com/DataBiosphere/findable-ui/issues/1390)) ([57e9bf0](https://github.com/DataBiosphere/findable-ui/commit/57e9bf0689aa861fdf3ec31286f5d37705d0b494))
+* let every button fit its label, without MUI's 64px minimum width ([#1390](https://github.com/DataBiosphere/findable-ui/issues/1390)) ([#1394](https://github.com/DataBiosphere/findable-ui/issues/1394)) ([57e9bf0](https://github.com/DataBiosphere/findable-ui/commit/57e9bf0689aa861fdf3ec31286f5d37705d0b494))
+* show the copy confirmation only when copying succeeds ([#1350](https://github.com/DataBiosphere/findable-ui/issues/1350)) ([#1383](https://github.com/DataBiosphere/findable-ui/issues/1383)) ([37a185a](https://github.com/DataBiosphere/findable-ui/commit/37a185a98918a5b0abd319e2df14925ac61148e3))
+* tell screen readers that a column filter tag removes its filter ([#1359](https://github.com/DataBiosphere/findable-ui/issues/1359)) ([#1377](https://github.com/DataBiosphere/findable-ui/issues/1377)) ([30fcab1](https://github.com/DataBiosphere/findable-ui/commit/30fcab17f5ba602743fb91cf84abe9215f46aa8e))
+
+
+### Chores
+
+* **deps-dev:** override Storybook's docgen plugin to 0.9.1 to drop vulnerable `glob` 13 ([#1379](https://github.com/DataBiosphere/findable-ui/issues/1379)) ([#1384](https://github.com/DataBiosphere/findable-ui/issues/1384)) ([e8b4890](https://github.com/DataBiosphere/findable-ui/commit/e8b48906ed8300c27a2c9c8b03e835e9a0fbcd91))
+* **deps-dev:** remove the `@ts-morph/common` `minimatch` override with `@figma/code-connect` 2.2.0 ([#1421](https://github.com/DataBiosphere/findable-ui/issues/1421)) ([9f3e07b](https://github.com/DataBiosphere/findable-ui/commit/9f3e07bb7fbb7b08580444dab1aeedd70b5d9d98)), closes [#1344](https://github.com/DataBiosphere/findable-ui/issues/1344)
+* **deps-dev:** upgrade Storybook to 11 and remove the `@storybook/react-vite@^10` docgen override ([#1423](https://github.com/DataBiosphere/findable-ui/issues/1423)) ([c2504d6](https://github.com/DataBiosphere/findable-ui/commit/c2504d6107c4f63946035440d70523c12b5ae6f1)), closes [#1422](https://github.com/DataBiosphere/findable-ui/issues/1422)
+* **deps:** bump minimatch from 11.0.9 to 11.0.12 ([#1393](https://github.com/DataBiosphere/findable-ui/issues/1393)) ([0810463](https://github.com/DataBiosphere/findable-ui/commit/08104633a34f61bde773919ac217ed2679aa208f))
+
+
+### Documentation
+
+* remove the README's Next.js 15 to 16 migration checklist, and point to `docs/upgrade/` ([#1407](https://github.com/DataBiosphere/findable-ui/issues/1407)) ([3c0bfb5](https://github.com/DataBiosphere/findable-ui/commit/3c0bfb5eb393aaba9c75bf3590445ddb3d059a8c))
+
+
+### Code Refactoring
+
+* replace the 42 `mui/icons` Code Connect templates with one batch template ([#1409](https://github.com/DataBiosphere/findable-ui/issues/1409)) ([#1416](https://github.com/DataBiosphere/findable-ui/issues/1416)) ([a6059bc](https://github.com/DataBiosphere/findable-ui/commit/a6059bcdf7c4a5d27f054b4307848099b4931176))
+
+
+### Tests
+
+* fix the flaky `figureLightbox` test that opens a lightbox outside a provider ([#1386](https://github.com/DataBiosphere/findable-ui/issues/1386)) ([#1395](https://github.com/DataBiosphere/findable-ui/issues/1395)) ([b1dfcdb](https://github.com/DataBiosphere/findable-ui/commit/b1dfcdb56225360c0dfa79864639da152280a49b))
+
 ## [64.0.0](https://github.com/DataBiosphere/findable-ui/compare/v63.0.0...v64.0.0) (2026-12-03)
 
 
