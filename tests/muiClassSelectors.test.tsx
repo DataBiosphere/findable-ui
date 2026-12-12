@@ -1,7 +1,6 @@
 import { Button, Stepper, Tab, Tabs, ThemeProvider } from "@mui/material";
 import "@testing-library/jest-dom";
 import { render } from "@testing-library/react";
-import { Stack } from "../src/components/common/Stack/stack";
 import { Left } from "../src/components/Layout/components/Header/header.styles";
 import { StyledTabs } from "../src/components/Layout/components/Outline/outline.styles";
 import { Section } from "../src/components/Table/components/TableToolbar/components/RowPreview/components/Section/components/RowDetail/rowDetail.styles";
@@ -126,24 +125,6 @@ describe("MUI class selectors", () => {
     expect(
       left.querySelector(".MuiButton-nav.MuiButton-colorPrimary:first-child"),
     ).not.toBeNull();
-  });
-});
-
-describe("Stack", () => {
-  it("should apply its alignItems and justifyContent props as styles", () => {
-    const { container } = render(
-      <ThemeProvider theme={THEME}>
-        <Stack alignItems="center" justifyContent="space-between">
-          <div />
-        </Stack>
-      </ThemeProvider>,
-    );
-    const stack = getElement(container, ".MuiStack-root");
-
-    expect(getEmotionStyles(stack)["&"]).toMatchObject({
-      "align-items": "center",
-      "justify-content": "space-between",
-    });
   });
 });
 

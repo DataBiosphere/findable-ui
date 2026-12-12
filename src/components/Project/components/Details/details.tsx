@@ -8,7 +8,6 @@ import {
 } from "../../../common/KeyValuePairs/keyValuePairs";
 import { CollapsableSection } from "../../../common/Section/components/CollapsableSection/collapsableSection";
 import { SectionDetailsEmpty } from "../../../common/Section/components/SectionDetailsEmpty/sectionDetailsEmpty";
-import { Stack } from "../../../common/Stack/stack";
 
 /**
  * Props for the Details component.
@@ -50,7 +49,6 @@ export const Details = ({
           KeyElType={renderKey}
           keyValuePairs={keyValuePairs}
           KeyValuesElType={Fragment}
-          KeyValueElType={Stack}
         />
       ) : (
         <SectionDetailsEmpty />

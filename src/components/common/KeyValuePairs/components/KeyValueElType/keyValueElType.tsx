@@ -1,6 +1,6 @@
 import { Box, SxProps } from "@mui/material";
 import { JSX, ReactNode } from "react";
-import { KeyValue, KeyValueFn } from "../../keyValuePairs";
+import type { KeyValue, KeyValueFn } from "../../keyValuePairs";
 import { getButtonProps } from "./utils";
 
 /**
@@ -17,6 +17,7 @@ export interface KeyValueElTypeProps {
  * Basic KeyValuePairs "key value" component.
  * With a keyValueFn, the element is a focusable button that invokes it on
  * click, Enter or Space; without one, it is a plain element.
+ * It stacks the key above the value, doesn't grow past its container, and wraps long keys and values.
  * @param props - Component props.
  * @param props.boxSx - Styles applied to the box.
  * @param props.children - Key and value elements.
@@ -34,7 +35,14 @@ export const KeyValueElType = ({
   return (
     <Box
       {...getButtonProps(keyValue, keyValueFn)}
-      sx={{ cursor: keyValueFn ? "pointer" : "default", ...boxSx }}
+      sx={{
+        cursor: keyValueFn ? "pointer" : undefined,
+        display: "flex",
+        flexDirection: "column",
+        minWidth: 0,
+        overflowWrap: "anywhere",
+        ...boxSx,
+      }}
       {...props}
     >
       {children}
