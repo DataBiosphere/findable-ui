@@ -312,6 +312,40 @@ describe("QueryProvider", () => {
         { event: "chat_submitted", params: undefined },
       ]);
     });
+
+    it("should send no chat_submitted event for an empty query", async () => {
+      window.dataLayer = [];
+      const { result } = renderHook(() => useQuery(), {
+        wrapper: createWrapper(),
+      });
+
+      await act(async () => {
+        await result.current.onSubmit(
+          createMockFormEvent(),
+          { query: "" },
+          { status: { loading: false } },
+        );
+      });
+
+      expect(window.dataLayer).toStrictEqual([]);
+    });
+
+    it("should send no chat_submitted event while a query is loading", async () => {
+      window.dataLayer = [];
+      const { result } = renderHook(() => useQuery(), {
+        wrapper: createWrapper(),
+      });
+
+      await act(async () => {
+        await result.current.onSubmit(
+          createMockFormEvent(),
+          { query: "valid query" },
+          { status: { loading: true } },
+        );
+      });
+
+      expect(window.dataLayer).toStrictEqual([]);
+    });
   });
 
   describe("abort handling", () => {
