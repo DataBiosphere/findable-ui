@@ -1,5 +1,5 @@
 import { ElementType, Fragment, JSX, ReactNode } from "react";
-import { Stack } from "../Stack/stack";
+import { KeyValueElType } from "./components/KeyValueElType/keyValueElType";
 
 export type Key = ReactNode;
 export type KeyValue = [Key, Value];
@@ -23,17 +23,17 @@ export interface KeyValuePairsProps {
  * Optional wrapper components for the key values, key value tuple, key and value for complete ui flexibility.
  * @param props - Component props.
  * @param props.KeyElType - Wrapper element around each key; defaults to "span".
- * @param props.KeyValueElType - Wrapper element around each key value tuple; defaults to Stack.
+ * @param props.KeyValueElType - Wrapper element around each key value tuple; defaults to KeyValueElType.
  * @param props.keyValuePairs - Key value pairs to render.
- * @param props.KeyValuesElType - Wrapper element around the key value pairs; defaults to Stack.
+ * @param props.KeyValuesElType - Wrapper element around the key value pairs; defaults to Fragment.
  * @param props.ValueElType - Wrapper element around each value; defaults to "span".
  * @returns The key value pairs.
  */
 export const KeyValuePairs = ({
   KeyElType: Key = "span",
-  KeyValueElType: KeyValue = Stack,
+  KeyValueElType: KeyValue = KeyValueElType,
   keyValuePairs,
-  KeyValuesElType: KeyValues = Stack,
+  KeyValuesElType: KeyValues = Fragment,
   ValueElType: Value = "span",
 }: KeyValuePairsProps): JSX.Element => {
   return (

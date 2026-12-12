@@ -1,8 +1,7 @@
-import { Typography } from "@mui/material";
+import { Stack, Typography } from "@mui/material";
 import { Fragment, JSX } from "react";
 import { CollapsableSection } from "../../../common/Section/components/CollapsableSection/collapsableSection";
 import { SectionDetailsEmpty } from "../../../common/Section/components/SectionDetailsEmpty/sectionDetailsEmpty";
-import { Stack } from "../../../common/Stack/stack";
 import { ANCHOR_TARGET } from "../../../Links/common/entities";
 import { Link } from "../../../Links/components/Link/link";
 import { SupplementaryLink } from "../../common/entities";
@@ -31,7 +30,7 @@ export const SupplementaryLinks = ({
   return (
     <CollapsableSection collapsable title="Supplementary Links">
       {supplementaryLinks?.length ? (
-        <Stack gap={2}>
+        <Stack sx={{ gap: 2 }}>
           <Typography>
             Supplementary links are provided by contributors and represent items
             such as additional data which can’t be hosted here; code that was
