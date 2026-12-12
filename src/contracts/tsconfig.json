@@ -6,5 +6,5 @@
     "types": ["@figma/code-connect/figma-types"]
   },
   "exclude": [],
-  "include": ["./**/*.figma.ts"]
+  "include": ["./**/*.figma.ts", "./**/*.figma.batch.ts"]
 }

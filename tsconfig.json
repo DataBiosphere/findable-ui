@@ -23,5 +23,5 @@
     "strictNullChecks": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "types/*.d.ts"],
-  "exclude": ["node_modules", "src/**/*.figma.ts"]
+  "exclude": ["node_modules", "src/**/*.figma.ts", "src/**/*.figma.batch.ts"]
 }
