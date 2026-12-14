@@ -21,7 +21,7 @@ export const useAdapter = <T extends RowData>(
 ): EntityListTable<T> => {
   const { exploreDispatch, exploreState } = useExploreState();
   const { filterState, listItems, tabValue } = exploreState;
-  const { adapter } = useStateAdapter<T>();
+  const { adapter } = useStateAdapter<T>(entityListType);
   const tableOptions = useTableOptions<T>();
 
   const table = useTable<T>({ ...adapter, ...tableOptions });

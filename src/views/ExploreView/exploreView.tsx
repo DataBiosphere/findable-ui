@@ -196,7 +196,8 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
                 categoryFilters={categoryFilters}
                 entityListType={entityListType}
                 entityName={label}
-                loading={loading}
+                // Until the explore state's tab is the page's entity list, the table has no rows: show it as loading.
+                loading={loading || entityListType !== tabValue}
                 table={table}
               />
             </Fragment>

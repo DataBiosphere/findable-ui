@@ -16,6 +16,7 @@ const DATASETS_QUERY = { entityListType: ENTITY_LIST_TYPE };
 
 const dataSelector = jest.fn<(props: unknown) => void>();
 const filters = jest.fn<(props: unknown) => void>();
+const indexView = jest.fn<(props: { loading: boolean }) => void>();
 const searchAllFilters = jest.fn<(props: unknown) => void>();
 const tableSelectorMount = jest.fn();
 const exploreDispatch = jest.fn();
@@ -130,7 +131,8 @@ jest.unstable_mockModule(
   }),
 );
 jest.unstable_mockModule("../src/components/Index/indexView", () => ({
-  Index: function Index(): JSX.Element {
+  Index: function Index(props: { loading: boolean }): JSX.Element {
+    indexView(props);
     const { onChange, viewMode } = useEntityView();
     return (
       <button
@@ -177,6 +179,7 @@ describe("ExploreView", () => {
     exploreState.categoryViews = [];
     exploreState.tabValue = ENTITY_LIST_TYPE;
     filters.mockClear();
+    indexView.mockClear();
     searchAllFilters.mockClear();
     tableSelectorMount.mockClear();
     useRestoreCatalogParam.mockClear();
@@ -247,6 +250,18 @@ describe("ExploreView", () => {
     rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
 
     expect(tableSelectorMount).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows the entity list as not loading when the explore state is on the page's entity list", () => {
+    render(<ExploreView entityListType={ENTITY_LIST_TYPE} />);
+
+    expect(indexView.mock.lastCall?.[0].loading).toBe(false);
+  });
+
+  it("shows the entity list as loading until the explore state's tab is the page's entity list", () => {
+    render(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(indexView.mock.lastCall?.[0].loading).toBe(true);
   });
 
   it("renders no filters sidebar when there are no categories to filter by", () => {

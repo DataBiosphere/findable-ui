@@ -18,15 +18,19 @@ import { useConfig } from "../../../../../../hooks/useConfig";
 import { useExploreState } from "../../../../../../hooks/useExploreState";
 import { ExploreActionKind } from "../../../../../../providers/exploreState";
 import type { UseAdapter } from "./types";
-import { buildColumnDefs } from "./utils";
+import { buildColumnDefs, getData } from "./utils";
 
 /**
  * Explore state adapter for an entity list table: supplies the current entity's columns and row identifier, and the
  * explore state's rows, page count and table state for the current tab, and sends sorting, row preview and row
- * selection changes to the explore state.
+ * selection changes to the explore state. Until the explore state's tab is the page's entity list, it supplies no rows,
+ * so the table never builds rows from the previous entity's data.
+ * @param entityListType - Entity list type of the explore page.
  * @returns Explore state table options.
  */
-export const useAdapter = <T extends RowData>(): UseAdapter<T> => {
+export const useAdapter = <T extends RowData>(
+  entityListType: string,
+): UseAdapter<T> => {
   const { entityConfig } = useConfig();
   const { exploreDispatch, exploreState } = useExploreState();
   const { entityPageState, listItems, paginationState, rowPreview, tabValue } =
@@ -88,7 +92,7 @@ export const useAdapter = <T extends RowData>(): UseAdapter<T> => {
   return {
     adapter: {
       columns,
-      data: (listItems || []) as T[],
+      data: getData<T>(entityListType, listItems, tabValue),
       getRowId,
       onRowPreviewChange,
       onRowSelectionChange,

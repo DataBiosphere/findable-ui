@@ -115,7 +115,7 @@ beforeEach(() => {
 
 describe("explore state table adapter", () => {
   it("supplies the explore state's rows, page count and table state for the current tab", () => {
-    const { result } = renderHook(() => useStateAdapter<Row>());
+    const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
     const { adapter } = result.current;
 
     expect(adapter.data).toBe(LIST_ITEMS);
@@ -130,8 +130,16 @@ describe("explore state table adapter", () => {
     });
   });
 
+  it("supplies no rows while the explore state is on another tab", () => {
+    const { result } = renderHook(() =>
+      useStateAdapter<Row>(OTHER_ENTITY_LIST_TYPE),
+    );
+
+    expect(result.current.adapter.data).toEqual([]);
+  });
+
   it("sends a sorting change to the explore state and tracks it", () => {
-    const { result } = renderHook(() => useStateAdapter<Row>());
+    const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
     const sorting = [{ desc: true, id: "name" }];
 
     result.current.adapter.onSortingChange?.(sorting);
@@ -148,7 +156,7 @@ describe("explore state table adapter", () => {
   });
 
   it("applies an updater to the explore state's sorting", () => {
-    const { result } = renderHook(() => useStateAdapter<Row>());
+    const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
 
     result.current.adapter.onSortingChange?.(() => []);
 
@@ -159,7 +167,7 @@ describe("explore state table adapter", () => {
   });
 
   it("sends row selection and row preview changes to the explore state", () => {
-    const { result } = renderHook(() => useStateAdapter<Row>());
+    const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
 
     result.current.adapter.onRowSelectionChange?.({ "1": true });
     result.current.adapter.onRowPreviewChange?.(() => undefined);
@@ -237,9 +245,27 @@ describe("client-side filter table adapter", () => {
   });
 });
 
+describe("table adapters while the explore state is on another tab", () => {
+  it("builds no rows from the previous entity's rows in a client-side filter table", () => {
+    const { result } = renderHook(() =>
+      useClientAdapter<Row>(OTHER_ENTITY_LIST_TYPE),
+    );
+
+    expect(result.current.table.getRowModel().rows).toHaveLength(0);
+  });
+
+  it("builds no rows from the previous entity's rows in a server-side filter table", () => {
+    const { result } = renderHook(() =>
+      useServerAdapter<Row>(OTHER_ENTITY_LIST_TYPE),
+    );
+
+    expect(result.current.table.getRowModel().rows).toHaveLength(0);
+  });
+});
+
 describe("server-side filter table adapter", () => {
   it("never sends the explore state an explore response", () => {
-    renderHook(() => useServerAdapter<Row>());
+    renderHook(() => useServerAdapter<Row>(ENTITY_LIST_TYPE));
 
     expect(getExploreResponses()).toEqual([]);
   });

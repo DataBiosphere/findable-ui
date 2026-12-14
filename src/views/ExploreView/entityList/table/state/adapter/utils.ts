@@ -5,6 +5,7 @@ import { COLUMN_DEF } from "../../../../../../components/Table/common/columnDef"
 import { sortingFn } from "../../../../../../components/Table/common/utils";
 import { buildBaseColumnDef } from "../../../../../../components/TableCreator/common/utils";
 import type { ColumnConfig } from "../../../../../../config/entities";
+import type { ListItems } from "../../../../../../providers/exploreState";
 
 /**
  * Builds the entity list table's column definitions: the row position and row selection columns, then a column for
@@ -30,4 +31,21 @@ export function buildColumnDefs<T extends RowData>(
       }),
     ),
   ];
+}
+
+/**
+ * Returns the rows for the entity list table: the explore state's rows once its tab is the page's entity list, and no
+ * rows before then, while the explore state still holds the previous entity's rows.
+ * @param entityListType - Entity list type of the explore page.
+ * @param listItems - Rows in the explore state.
+ * @param tabValue - Entity list type of the explore state's tab.
+ * @returns The table's rows.
+ */
+export function getData<T extends RowData>(
+  entityListType: string,
+  listItems: ListItems,
+  tabValue: string,
+): T[] {
+  if (entityListType !== tabValue) return [];
+  return (listItems || []) as T[];
 }
