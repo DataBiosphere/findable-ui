@@ -25,6 +25,8 @@ const SITE_CONFIG: TestSiteConfig = {
 };
 
 const API_PATH = "https://service.azul.data/index/projects";
+const DATASETS_API_PATH = "https://service.azul.data/index/datasets";
+const DATASETS_NEXT_URL = `${DATASETS_API_PATH}?catalog=dcp1&filters=%7B%22accessible%22%3A%7B%22is%22%3A%5Btrue%5D%7D%7D&size=30&search_after=Brain&search_after_uid=doc%23a`;
 const NEXT_URL = `${API_PATH}?catalog=dcp1&filters=%7B%7D&size=30&sort=projectTitle&order=asc&search_after=Brain&search_after_uid=doc%23a`;
 const TOKEN = "test-token";
 
@@ -47,6 +49,13 @@ jest.unstable_mockModule("../src/hooks/useConfig", () => ({
       dataSource: SITE_CONFIG.dataSource,
       entities: [
         { apiPath: API_PATH, route: "projects" },
+        {
+          apiPath: DATASETS_API_PATH,
+          apiRequestParams: {
+            filters: [{ categoryKey: "accessible", value: [true] }],
+          },
+          route: "datasets",
+        },
         { route: "platforms" }, // Client-side fetched: no API path.
       ],
     },
@@ -295,6 +304,70 @@ describe("useQuery", () => {
     expect(url.searchParams.get("size")).toBe("30");
     expect(url.searchParams.has("sort")).toBe(false);
     expect(url.searchParams.has("order")).toBe(false);
+  });
+
+  it.each([
+    {
+      expected: { accessible: { is: [true] } },
+      filterState: [],
+      name: "alone",
+    },
+    {
+      expected: {
+        accessible: { is: [true] },
+        genusSpecies: { is: ["Homo sapiens"] },
+      },
+      filterState: [{ categoryKey: "genusSpecies", value: ["Homo sapiens"] }],
+      name: "with the user's filters on other category keys",
+    },
+    {
+      expected: {
+        accessible: { is: [true] },
+        genusSpecies: { is: ["Homo sapiens"] },
+      },
+      filterState: [
+        { categoryKey: "accessible", value: [false] },
+        { categoryKey: "genusSpecies", value: ["Homo sapiens"] },
+      ],
+      name: "replacing the user's values on the same category key",
+    },
+  ])(
+    "requests the first page with the entity's request filters, $name",
+    async ({ expected, filterState }) => {
+      fetchMock.mockResponseOnce(responseBody("page-1"));
+      exploreState = makeExploreState([], {
+        filterState,
+        tabValue: "datasets",
+      });
+
+      const { result } = renderHook(() => useQuery("datasets"), {
+        wrapper: makeWrapper(),
+      });
+
+      await waitFor(() => expect(result.current.isSuccess).toBe(true));
+      const url = new URL(getRequests()[0].url);
+      expect(url.origin + url.pathname).toBe(DATASETS_API_PATH);
+      expect(JSON.parse(url.searchParams.get("filters") ?? "")).toEqual(
+        expected,
+      );
+    },
+  );
+
+  it("requests the pagination link exactly as given for an entity with request filters", async () => {
+    fetchMock.mockResponseOnce(responseBody("page-2"));
+    exploreState = makeExploreState([], {
+      tabValue: "datasets",
+      url: DATASETS_NEXT_URL,
+    });
+
+    const { result } = renderHook(() => useQuery("datasets"), {
+      wrapper: makeWrapper(),
+    });
+
+    await waitFor(() =>
+      expect(result.current.data?.hits).toEqual([{ id: "page-2" }]),
+    );
+    expect(getRequests()[0].url).toBe(DATASETS_NEXT_URL);
   });
 
   it("requests the list again when the user signs in, with the token", async () => {
