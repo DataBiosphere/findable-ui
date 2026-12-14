@@ -8,7 +8,6 @@ import type { BaseComponentProps } from "../types";
  */
 export interface IndexProps extends BaseComponentProps {
   categoryFilters: CategoryFilter[];
-  entityListType: string;
   entityName: EntityConfig["label"];
   loading: boolean;
   table: Table<RowData>;

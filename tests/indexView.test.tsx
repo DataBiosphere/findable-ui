@@ -9,7 +9,6 @@ import { EntityViewContext } from "../src/components/Index/components/EntityView
 import { createAppTheme } from "../src/theme/theme";
 
 const CATEGORY_FILTERS: CategoryFilter[] = [{ categoryViews: [] }];
-const ENTITY_LIST_TYPE = "datasets";
 const ENTITY_NAME = "Datasets";
 const TABLE = {} as Table<RowData>;
 const THEME = createAppTheme();
@@ -85,7 +84,6 @@ function renderIndex(viewMode: VIEW_MODE): void {
       >
         <Index
           categoryFilters={CATEGORY_FILTERS}
-          entityListType={ENTITY_LIST_TYPE}
           entityName={ENTITY_NAME}
           loading={false}
           table={TABLE}
@@ -106,7 +104,6 @@ describe("Index", () => {
 
     expect(screen.getByText(VIEW_MODE.TABLE)).toBeTruthy();
     expect(tableView).toHaveBeenLastCalledWith({
-      entityListType: ENTITY_LIST_TYPE,
       loading: false,
       table: TABLE,
     });

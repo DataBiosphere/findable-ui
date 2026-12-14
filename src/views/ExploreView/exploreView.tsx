@@ -194,7 +194,6 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
               <IndexView
                 className={props.className}
                 categoryFilters={categoryFilters}
-                entityListType={entityListType}
                 entityName={label}
                 // Until the explore state's tab is the page's entity list, the table has no rows: show it as loading.
                 loading={loading || entityListType !== tabValue}

@@ -30,7 +30,6 @@ import { IndexProps } from "./types";
  * @param props - Component props.
  * @param props.categoryFilters - Category filters, charted in the graph view.
  * @param props.className - Class name applied to the view.
- * @param props.entityListType - Entity list type.
  * @param props.entityName - Entity name, used in the chart titles.
  * @param props.loading - Whether the entity list is loading.
  * @param props.table - The entity list's TanStack table, built for the current entity.
@@ -39,7 +38,6 @@ import { IndexProps } from "./types";
 export const Index = ({
   categoryFilters,
   className,
-  entityListType,
   entityName,
   loading,
   table,
@@ -74,11 +72,7 @@ export const Index = ({
         {/* Entity table or graph */}
         <StyledFluidPaper elevation={0}>
           {viewMode === VIEW_MODE.TABLE ? (
-            <TableView
-              entityListType={entityListType}
-              loading={loading}
-              table={table}
-            />
+            <TableView loading={loading} table={table} />
           ) : (
             <LazyChartView
               categoryFilters={categoryFilters}
