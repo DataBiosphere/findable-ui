@@ -9,9 +9,11 @@ import { useVisibilityOptions } from "./visibility/hook";
 /**
  * Returns the table options for the current entity: the default options,
  * overridden by the entity's configured table options, with the initial state.
- * The table instance is reused across entities and TanStack merges new options
- * into the old ones, so options an entity may leave unset are passed explicitly
- * (undefined when unset) to clear the previous entity's value.
+ * Each entity gets its own table, but when the entity changes, the previous
+ * entity's table renders once more with the new entity's options, before
+ * explore state's tab follows the route. TanStack merges new options into the
+ * old ones, so options an entity may leave unset are passed explicitly
+ * (undefined when unset) to clear the previous entity's value in that render.
  * @returns Table options.
  */
 export function useTableOptions<T extends RowData>(): Partial<TableOptions<T>> {

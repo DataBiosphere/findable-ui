@@ -1,6 +1,12 @@
 import { jest } from "@jest/globals";
-import { render } from "@testing-library/react";
+import { ThemeProvider } from "@mui/material";
+import type { Table } from "@tanstack/react-table";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { JSX, MouseEvent, ReactNode, useEffect } from "react";
+import { VIEW_MODE } from "../src/components/Index/components/EntityView/components/controls/ViewToggle/hooks/UseViewToggle/types";
+import { useEntityView } from "../src/components/Index/components/EntityView/context/hook";
 import type { ExploreState } from "../src/providers/exploreState";
+import { createAppTheme } from "../src/theme/theme";
 
 const CATALOG = "dcp2";
 const ENTITY_LIST_TYPE = "datasets";
@@ -9,6 +15,10 @@ const OTHER_ENTITY_LIST_TYPE = "files";
 const DATASETS_QUERY = { entityListType: ENTITY_LIST_TYPE };
 
 const dataSelector = jest.fn<(props: unknown) => void>();
+const filters = jest.fn<(props: unknown) => void>();
+const indexView = jest.fn<(props: { loading: boolean }) => void>();
+const searchAllFilters = jest.fn<(props: unknown) => void>();
+const tableSelectorMount = jest.fn();
 const exploreDispatch = jest.fn();
 const useRestoreCatalogParam = jest.fn();
 const useSetExploreList = jest.fn();
@@ -25,6 +35,7 @@ const exploreState = {
     },
   },
   loading: false,
+  tabValue: ENTITY_LIST_TYPE,
 } as unknown as ExploreState;
 
 jest.unstable_mockModule("../src/hooks/useBreakpoint", () => ({
@@ -73,9 +84,82 @@ jest.unstable_mockModule(
 jest.unstable_mockModule("../src/common/analytics/analytics", () => ({
   track: jest.fn(),
 }));
+jest.unstable_mockModule(
+  "../src/components/Layout/components/Sidebar/sidebar",
+  () => ({
+    Sidebar: ({
+      children,
+      label,
+    }: {
+      children: ReactNode;
+      label: string;
+    }): JSX.Element => <aside aria-label={label}>{children}</aside>,
+  }),
+);
+jest.unstable_mockModule(
+  "../src/components/Layout/components/Sidebar/components/SidebarLabel/sidebarLabel",
+  () => ({ SidebarLabel: (): null => null }),
+);
+jest.unstable_mockModule(
+  "../src/views/ExploreView/entityList/filters/components/ToggleButtonGroup/toggleButtonGroup",
+  () => ({ ToggleButtonGroup: (): null => null }),
+);
+jest.unstable_mockModule(
+  "../src/components/Filter/components/ClearAllFilters/clearAllFilters",
+  () => ({ ClearAllFilters: (): null => null }),
+);
+jest.unstable_mockModule(
+  "../src/components/Filter/components/controls/Controls/components/FilterSort/filterSort",
+  () => ({ FilterSort: (): null => null }),
+);
+jest.unstable_mockModule(
+  "../src/components/Filter/components/SearchAllFilters/searchAllFilters",
+  () => ({
+    SearchAllFilters: (props: unknown): null => {
+      searchAllFilters(props);
+      return null;
+    },
+  }),
+);
+jest.unstable_mockModule(
+  "../src/components/Filter/components/Filters/filters",
+  () => ({
+    Filters: (props: unknown): null => {
+      filters(props);
+      return null;
+    },
+  }),
+);
 jest.unstable_mockModule("../src/components/Index/indexView", () => ({
-  Index: (): null => null,
+  Index: function Index(props: { loading: boolean }): JSX.Element {
+    indexView(props);
+    const { onChange, viewMode } = useEntityView();
+    return (
+      <button
+        onClick={(event: MouseEvent<HTMLElement>): void =>
+          onChange?.(event, VIEW_MODE.CHART)
+        }
+      >
+        {viewMode}
+      </button>
+    );
+  },
 }));
+jest.unstable_mockModule(
+  "../src/views/ExploreView/entityList/table/selector/tableSelector",
+  () => ({
+    TableSelector: ({
+      children,
+    }: {
+      children: (props: { table: Table<unknown> }) => ReactNode;
+    }): ReactNode => {
+      useEffect(() => {
+        tableSelectorMount();
+      }, []);
+      return children({ table: {} as Table<unknown> });
+    },
+  }),
+);
 jest.unstable_mockModule(
   "../src/views/ExploreView/entityList/data/selector/dataSelector",
   () => ({
@@ -87,10 +171,17 @@ jest.unstable_mockModule(
 );
 
 const { ExploreView } = await import("../src/views/ExploreView/exploreView");
+const { ARIA_LABEL } = await import("../src/views/ExploreView/constants");
 
 describe("ExploreView", () => {
   beforeEach(() => {
     dataSelector.mockClear();
+    exploreState.categoryViews = [];
+    exploreState.tabValue = ENTITY_LIST_TYPE;
+    filters.mockClear();
+    indexView.mockClear();
+    searchAllFilters.mockClear();
+    tableSelectorMount.mockClear();
     useRestoreCatalogParam.mockClear();
     useSetExploreList.mockClear();
     useStateSyncManager.mockClear();
@@ -138,5 +229,78 @@ describe("ExploreView", () => {
     render(<ExploreView entityListType={ENTITY_LIST_TYPE} />);
 
     expect(useSetExploreList).toHaveBeenLastCalledWith(ENTITY_LIST_TYPE);
+  });
+
+  it("keeps the table selector mounted while the explore state stays on the same tab", () => {
+    const { rerender } = render(
+      <ExploreView entityListType={ENTITY_LIST_TYPE} />,
+    );
+
+    rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(tableSelectorMount).toHaveBeenCalledTimes(1);
+  });
+
+  it("remounts the table selector when the explore state's tab changes", () => {
+    const { rerender } = render(
+      <ExploreView entityListType={ENTITY_LIST_TYPE} />,
+    );
+
+    exploreState.tabValue = OTHER_ENTITY_LIST_TYPE;
+    rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(tableSelectorMount).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows the entity list as not loading when the explore state is on the page's entity list", () => {
+    render(<ExploreView entityListType={ENTITY_LIST_TYPE} />);
+
+    expect(indexView.mock.lastCall?.[0].loading).toBe(false);
+  });
+
+  it("shows the entity list as loading until the explore state's tab is the page's entity list", () => {
+    render(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(indexView.mock.lastCall?.[0].loading).toBe(true);
+  });
+
+  it("renders no filters sidebar when there are no categories to filter by", () => {
+    render(<ExploreView entityListType={ENTITY_LIST_TYPE} />);
+
+    expect(screen.queryByLabelText(ARIA_LABEL.SIDEBAR)).toBeNull();
+    expect(filters).not.toHaveBeenCalled();
+  });
+
+  it("renders the filters sidebar with the explore state's categories", () => {
+    const categoryViews = [
+      { key: "access", label: "Access", values: [] },
+    ] as unknown as ExploreState["categoryViews"];
+    exploreState.categoryViews = categoryViews;
+
+    render(
+      <ThemeProvider theme={createAppTheme()}>
+        <ExploreView entityListType={ENTITY_LIST_TYPE} />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByLabelText(ARIA_LABEL.SIDEBAR)).toBeTruthy();
+    expect(searchAllFilters.mock.lastCall?.[0]).toMatchObject({
+      categoryViews,
+    });
+    expect(filters.mock.lastCall?.[0]).toMatchObject({
+      categoryFilters: [{ categoryViews }],
+    });
+  });
+
+  it("keeps the view mode when the explore state's tab changes", () => {
+    const { rerender } = render(
+      <ExploreView entityListType={ENTITY_LIST_TYPE} />,
+    );
+    fireEvent.click(screen.getByRole("button"));
+
+    exploreState.tabValue = OTHER_ENTITY_LIST_TYPE;
+    rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(screen.getByRole("button").textContent).toBe(VIEW_MODE.CHART);
   });
 });

@@ -1,4 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table";
+import { FILTER_FN } from "../../../../../../Table/columnDef/columnFilters/constants";
 import type { Row } from "./types";
 
 const COLUMN_HELPER = createColumnHelper<Row>();
@@ -8,12 +9,12 @@ const COLUMN_HELPER = createColumnHelper<Row>();
  */
 export const COLUMNS = [
   COLUMN_HELPER.accessor("assay", {
-    filterFn: "arrIncludesSome",
+    filterFn: FILTER_FN.ARR_INCLUDES_SOME,
     header: "Assay",
     id: "assay",
   }),
   COLUMN_HELPER.accessor("organ", {
-    filterFn: "arrIncludesSome",
+    filterFn: FILTER_FN.ARR_INCLUDES_SOME,
     header: "Organ",
     id: "organ",
   }),
