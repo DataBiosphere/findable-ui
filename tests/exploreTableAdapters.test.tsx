@@ -27,6 +27,7 @@ const LIST_ITEMS: Row[] = [
   { id: "1", name: "a" },
   { id: "2", name: "b" },
 ];
+const OTHER_SORTING = [{ desc: true, id: "size" }];
 const SORTING = [{ desc: false, id: "name" }];
 
 const exploreDispatch = jest.fn();
@@ -48,6 +49,12 @@ function createExploreState(state: Partial<ExploreState> = {}): ExploreState {
         grouping: [],
         rowSelection: {},
         sorting: SORTING,
+      },
+      [OTHER_ENTITY_LIST_TYPE]: {
+        columnVisibility: { size: false },
+        grouping: [],
+        rowSelection: {},
+        sorting: OTHER_SORTING,
       },
     },
     filterState: [{ categoryKey: "name", value: ["a"] }],
@@ -136,6 +143,28 @@ describe("explore state table adapter", () => {
     );
 
     expect(result.current.adapter.data).toEqual([]);
+  });
+
+  it("supplies the page's entity list's table state while the explore state is on another tab", () => {
+    exploreState = createExploreState({
+      entityPageState: {
+        ...exploreState.entityPageState,
+        [ENTITY_LIST_TYPE]: {
+          ...exploreState.entityPageState[ENTITY_LIST_TYPE],
+          grouping: ["name"],
+        },
+      },
+    });
+
+    const { result } = renderHook(() =>
+      useStateAdapter<Row>(OTHER_ENTITY_LIST_TYPE),
+    );
+
+    expect(result.current.adapter.state).toMatchObject({
+      columnVisibility: { size: false },
+      grouping: [],
+      sorting: OTHER_SORTING,
+    });
   });
 
   it("sends a sorting change to the explore state and tracks it", () => {
