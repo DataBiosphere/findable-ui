@@ -15,6 +15,7 @@ import {
   getRangeMin,
 } from "../../../common/categories/views/range/utils";
 import { EXPLORE_MODE, ExploreMode } from "../../../hooks/useExploreMode/types";
+import { FILTER_FN } from "../columnDef/columnFilters/constants";
 
 /**
  * Internal model of a category term count keyed by category term.
@@ -51,7 +52,7 @@ export function buildCategoryViews<T extends RowData>(
       const key = id;
       const label = columnHeader as string;
       // Handle range categories.
-      if (columnDef.filterFn === "inNumberRange") {
+      if (columnDef.filterFn === FILTER_FN.IN_NUMBER_RANGE) {
         const minMax = getFacetedMinMaxValues();
         categoryViews.push({
           key,
@@ -63,7 +64,7 @@ export function buildCategoryViews<T extends RowData>(
         });
       }
       // Handle select categories.
-      if (columnDef.filterFn === "arrIncludesSome") {
+      if (columnDef.filterFn === FILTER_FN.ARR_INCLUDES_SOME) {
         updateFacetedUniqueValues(getFacetedUniqueValues(), columnFilters, id);
         const values = [...getFacetedUniqueValues()].map(([value, count]) => ({
           count,

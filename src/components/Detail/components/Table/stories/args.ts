@@ -1,4 +1,5 @@
 import { ComponentProps } from "react";
+import { FILTER_FN } from "../../../../Table/columnDef/columnFilters/constants";
 import { Table } from "../table";
 
 export const DEFAULT_DATA = {
@@ -30,25 +31,25 @@ export const DEFAULT_TABLE_ARGS: ComponentProps<typeof Table> = {
   columns: [
     {
       accessorKey: "studyName",
-      filterFn: "arrIncludesSome",
+      filterFn: FILTER_FN.ARR_INCLUDES_SOME,
       header: "Study Name",
       id: "studyName",
     },
     {
       accessorKey: "dataType",
-      filterFn: "arrIncludesSome",
+      filterFn: FILTER_FN.ARR_INCLUDES_SOME,
       header: "Data Type",
       id: "dataType",
     },
     {
       accessorKey: "disease",
-      filterFn: "arrIncludesSome",
+      filterFn: FILTER_FN.ARR_INCLUDES_SOME,
       header: "Disease",
       id: "disease",
     },
     {
       accessorKey: "participantCount",
-      filterFn: "inNumberRange",
+      filterFn: FILTER_FN.IN_NUMBER_RANGE,
       header: "Participation Count",
       id: "participantCount",
     },

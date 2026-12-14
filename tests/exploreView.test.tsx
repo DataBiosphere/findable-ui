@@ -1,5 +1,9 @@
 import { jest } from "@jest/globals";
-import { render } from "@testing-library/react";
+import type { Table } from "@tanstack/react-table";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { JSX, MouseEvent, ReactNode, useEffect } from "react";
+import { VIEW_MODE } from "../src/components/Index/components/EntityView/components/controls/ViewToggle/hooks/UseViewToggle/types";
+import { useEntityView } from "../src/components/Index/components/EntityView/context/hook";
 import type { ExploreState } from "../src/providers/exploreState";
 
 const CATALOG = "dcp2";
@@ -9,6 +13,7 @@ const OTHER_ENTITY_LIST_TYPE = "files";
 const DATASETS_QUERY = { entityListType: ENTITY_LIST_TYPE };
 
 const dataSelector = jest.fn<(props: unknown) => void>();
+const tableSelectorMount = jest.fn();
 const exploreDispatch = jest.fn();
 const useRestoreCatalogParam = jest.fn();
 const useSetExploreList = jest.fn();
@@ -25,6 +30,7 @@ const exploreState = {
     },
   },
   loading: false,
+  tabValue: ENTITY_LIST_TYPE,
 } as unknown as ExploreState;
 
 jest.unstable_mockModule("../src/hooks/useBreakpoint", () => ({
@@ -74,8 +80,34 @@ jest.unstable_mockModule("../src/common/analytics/analytics", () => ({
   track: jest.fn(),
 }));
 jest.unstable_mockModule("../src/components/Index/indexView", () => ({
-  Index: (): null => null,
+  Index: function Index(): JSX.Element {
+    const { onChange, viewMode } = useEntityView();
+    return (
+      <button
+        onClick={(event: MouseEvent<HTMLElement>): void =>
+          onChange?.(event, VIEW_MODE.CHART)
+        }
+      >
+        {viewMode}
+      </button>
+    );
+  },
 }));
+jest.unstable_mockModule(
+  "../src/views/ExploreView/entityList/table/selector/tableSelector",
+  () => ({
+    TableSelector: ({
+      children,
+    }: {
+      children: (props: { table: Table<unknown> }) => ReactNode;
+    }): ReactNode => {
+      useEffect(() => {
+        tableSelectorMount();
+      }, []);
+      return children({ table: {} as Table<unknown> });
+    },
+  }),
+);
 jest.unstable_mockModule(
   "../src/views/ExploreView/entityList/data/selector/dataSelector",
   () => ({
@@ -91,6 +123,8 @@ const { ExploreView } = await import("../src/views/ExploreView/exploreView");
 describe("ExploreView", () => {
   beforeEach(() => {
     dataSelector.mockClear();
+    exploreState.tabValue = ENTITY_LIST_TYPE;
+    tableSelectorMount.mockClear();
     useRestoreCatalogParam.mockClear();
     useSetExploreList.mockClear();
     useStateSyncManager.mockClear();
@@ -138,5 +172,38 @@ describe("ExploreView", () => {
     render(<ExploreView entityListType={ENTITY_LIST_TYPE} />);
 
     expect(useSetExploreList).toHaveBeenLastCalledWith(ENTITY_LIST_TYPE);
+  });
+
+  it("keeps the table selector mounted while the explore state stays on the same tab", () => {
+    const { rerender } = render(
+      <ExploreView entityListType={ENTITY_LIST_TYPE} />,
+    );
+
+    rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(tableSelectorMount).toHaveBeenCalledTimes(1);
+  });
+
+  it("remounts the table selector when the explore state's tab changes", () => {
+    const { rerender } = render(
+      <ExploreView entityListType={ENTITY_LIST_TYPE} />,
+    );
+
+    exploreState.tabValue = OTHER_ENTITY_LIST_TYPE;
+    rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(tableSelectorMount).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the view mode when the explore state's tab changes", () => {
+    const { rerender } = render(
+      <ExploreView entityListType={ENTITY_LIST_TYPE} />,
+    );
+    fireEvent.click(screen.getByRole("button"));
+
+    exploreState.tabValue = OTHER_ENTITY_LIST_TYPE;
+    rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(screen.getByRole("button").textContent).toBe(VIEW_MODE.CHART);
   });
 });

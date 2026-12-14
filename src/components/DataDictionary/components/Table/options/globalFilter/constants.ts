@@ -3,6 +3,7 @@ import {
   GlobalFilterOptions,
   RowData,
 } from "@tanstack/react-table";
+import { FILTER_FN } from "../../../../../Table/columnDef/columnFilters/constants";
 
 export const GLOBAL_FILTER_OPTIONS: Pick<
   GlobalFilterOptions<RowData>,
@@ -10,5 +11,5 @@ export const GLOBAL_FILTER_OPTIONS: Pick<
 > = {
   enableGlobalFilter: true,
   getColumnCanGlobalFilter: () => true,
-  globalFilterFn: "fuzzy" as FilterFnOption<RowData>,
+  globalFilterFn: FILTER_FN.FUZZY as FilterFnOption<RowData>,
 };

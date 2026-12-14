@@ -1,5 +1,5 @@
 import { Stack } from "@mui/material";
-import { JSX, useEffect, useMemo } from "react";
+import { Fragment, JSX, useEffect, useMemo } from "react";
 import { track } from "../../common/analytics/analytics";
 import { EVENT_NAME, EVENT_PARAM } from "../../common/analytics/entities";
 import { CategoryView, VIEW_KIND } from "../../common/categories/views/types";
@@ -13,6 +13,8 @@ import {
 } from "../../components/Filter/components/Filters/filters";
 import { SearchAllFilters } from "../../components/Filter/components/SearchAllFilters/searchAllFilters";
 import { SURFACE_TYPE } from "../../components/Filter/components/surfaces/types";
+import { useViewToggle } from "../../components/Index/components/EntityView/components/controls/ViewToggle/hooks/UseViewToggle/hook";
+import { EntityViewContext } from "../../components/Index/components/EntityView/context/context";
 import { Index as IndexView } from "../../components/Index/indexView";
 import { SidebarLabel } from "../../components/Layout/components/Sidebar/components/SidebarLabel/sidebarLabel";
 import { Sidebar } from "../../components/Layout/components/Sidebar/sidebar";
@@ -33,6 +35,7 @@ import { ARIA_LABEL } from "./constants";
 import { DataSelector } from "./entityList/data/selector/dataSelector";
 import { ToggleButtonGroup } from "./entityList/filters/components/ToggleButtonGroup/toggleButtonGroup";
 import { StyledGrid, StyledStack } from "./entityList/filters/filters.styles";
+import { TableSelector } from "./entityList/table/selector/tableSelector";
 import { useRestoreCatalogParam } from "./hooks/UseRestoreCatalogParam/hook";
 import { useUpdateFilterSort } from "./hooks/UseUpdateFilterSort/hook";
 import { useValidateFilterParam } from "./hooks/UseValidateFilterParam/hook";
@@ -47,12 +50,14 @@ import { buildStateSyncManagerContext } from "./utils";
  */
 export const ExploreView = (props: ExploreViewProps): JSX.Element => {
   const { mdDown } = useBreakpoint();
+  // The view mode is kept here, above the table's key, so it stays the same when the entity changes.
+  const { onChange, viewMode, viewStatus } = useViewToggle();
   const { config, entityConfig } = useConfig(); // Get app level config.
   const { exploreDispatch, exploreState } = useExploreState(); // Get the useReducer state and dispatch for "Explore".
   const catalog = useCatalogParam();
   const { trackingConfig } = config;
   const { label } = entityConfig;
-  const { categoryGroups, categoryViews, loading } = exploreState;
+  const { categoryGroups, categoryViews, loading, tabValue } = exploreState;
   useValidateFilterParam();
   const { data, entityListType } = props;
   useSetExploreList(entityListType);
@@ -147,44 +152,57 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
   return (
     <DrawerProvider>
       <DataSelector data={data} entityListType={entityListType} />
-      {categoryViews && !!categoryViews.length && (
-        <Sidebar label={ARIA_LABEL.SIDEBAR}>
-          <ToggleButtonGroup />
-          <StyledStack>
-            <StyledGrid data-testid={TEST_IDS.FILTER_CONTROLS}>
-              <SidebarLabel label={"Filters"} />
-              <Stack direction="row" sx={{ gap: 4 }}>
-                <ClearAllFilters />
-                <FilterSort
-                  enabled={filterSortEnabled}
-                  filterSort={filterSort}
-                  onFilterSortChange={onFilterSortChange}
-                />
-              </Stack>
-            </StyledGrid>
-            <SearchAllFilters
-              categoryViews={categoryViews}
-              onFilter={onFilterChange.bind(null, true)}
-              surfaceType={
-                mdDown ? SURFACE_TYPE.POPPER_DRAWER : SURFACE_TYPE.POPPER_MENU
-              }
-            />
-          </StyledStack>
-          <Filters
-            categoryFilters={categoryFilters}
-            onFilter={onFilterChange.bind(null, false)}
-            surfaceType={mdDown ? SURFACE_TYPE.DRAWER : SURFACE_TYPE.MENU}
-            trackFilterOpened={trackingConfig?.trackFilterOpened}
-          />
-        </Sidebar>
-      )}
-      <IndexView
-        className={props.className}
-        categoryFilters={categoryFilters}
-        entityListType={entityListType}
-        entityName={label}
-        loading={loading}
-      />
+      <EntityViewContext.Provider value={{ onChange, viewMode, viewStatus }}>
+        <TableSelector entityListType={entityListType} key={tabValue}>
+          {({ table }): JSX.Element => (
+            <Fragment>
+              {categoryViews && !!categoryViews.length && (
+                <Sidebar label={ARIA_LABEL.SIDEBAR}>
+                  <ToggleButtonGroup />
+                  <StyledStack>
+                    <StyledGrid data-testid={TEST_IDS.FILTER_CONTROLS}>
+                      <SidebarLabel label={"Filters"} />
+                      <Stack direction="row" sx={{ gap: 4 }}>
+                        <ClearAllFilters />
+                        <FilterSort
+                          enabled={filterSortEnabled}
+                          filterSort={filterSort}
+                          onFilterSortChange={onFilterSortChange}
+                        />
+                      </Stack>
+                    </StyledGrid>
+                    <SearchAllFilters
+                      categoryViews={categoryViews}
+                      onFilter={onFilterChange.bind(null, true)}
+                      surfaceType={
+                        mdDown
+                          ? SURFACE_TYPE.POPPER_DRAWER
+                          : SURFACE_TYPE.POPPER_MENU
+                      }
+                    />
+                  </StyledStack>
+                  <Filters
+                    categoryFilters={categoryFilters}
+                    onFilter={onFilterChange.bind(null, false)}
+                    surfaceType={
+                      mdDown ? SURFACE_TYPE.DRAWER : SURFACE_TYPE.MENU
+                    }
+                    trackFilterOpened={trackingConfig?.trackFilterOpened}
+                  />
+                </Sidebar>
+              )}
+              <IndexView
+                className={props.className}
+                categoryFilters={categoryFilters}
+                entityListType={entityListType}
+                entityName={label}
+                loading={loading}
+                table={table}
+              />
+            </Fragment>
+          )}
+        </TableSelector>
+      </EntityViewContext.Provider>
     </DrawerProvider>
   );
 };
