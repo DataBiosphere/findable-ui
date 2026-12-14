@@ -196,19 +196,33 @@ describe("explore state table adapter", () => {
   });
 
   it("sends row selection and row preview changes to the explore state", () => {
+    exploreState = createExploreState({ rowPreview: { "1": true } });
     const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
 
     result.current.adapter.onRowSelectionChange?.({ "1": true });
-    result.current.adapter.onRowPreviewChange?.(() => undefined);
+    result.current.adapter.onRowPreviewChange?.((rowPreview) => ({
+      ...rowPreview,
+      "2": true,
+    }));
 
     expect(exploreDispatch).toHaveBeenCalledWith({
       payload: { "1": true },
       type: ExploreActionKind.UpdateRowSelection,
     });
     expect(exploreDispatch).toHaveBeenCalledWith({
-      payload: undefined,
+      payload: { "1": true, "2": true },
       type: ExploreActionKind.UpdateRowPreview,
     });
+  });
+
+  it("keys the table's rows by the entity's id, not the row index", () => {
+    const { result } = renderHook(() =>
+      useServerAdapter<Row>(ENTITY_LIST_TYPE),
+    );
+
+    expect(
+      result.current.table.getCoreRowModel().rows.map(({ id }) => id),
+    ).toEqual(["1", "2"]);
   });
 });
 
