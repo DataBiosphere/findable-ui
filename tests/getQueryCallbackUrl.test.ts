@@ -44,4 +44,41 @@ describe("getQueryCallbackUrl", () => {
     expect(getQueryCallbackUrl("atlases")).toBeUndefined();
     expect(getQueryCallbackUrl("javascript:alert(1)")).toBeUndefined();
   });
+
+  it.each([
+    ["a tab after the first slash", "/\t/evil.example/phish"],
+    ["a newline after the first slash", "/\n/evil.example/phish"],
+    ["a carriage return after the first slash", "/\r/evil.example/phish"],
+    ["a backslash after the first slash", "/\\evil.example/phish"],
+  ])(
+    "rejects a value with %s, which resolves to another origin",
+    (_, value) => {
+      expect(getQueryCallbackUrl(value)).toBeUndefined();
+    },
+  );
+
+  it.each([
+    ["a '.' segment", "/.//evil.example/phish"],
+    ["an encoded '.' segment", "/%2e//evil.example/phish"],
+    ["a '..' segment", "/atlases/..//evil.example/phish"],
+  ])(
+    "rejects a value with %s whose resolved path starts with '//'",
+    (_, value) => {
+      expect(getQueryCallbackUrl(value)).toBeUndefined();
+    },
+  );
+
+  it.each([
+    ["an invalid host", "//["],
+    ["a backslash before an invalid host", "/\\["],
+    ["an invalid percent-encoded host", "//%"],
+  ])("rejects a value with %s, which does not parse as a URL", (_, value) => {
+    expect(getQueryCallbackUrl(value)).toBeUndefined();
+  });
+
+  it("returns the resolved path, not the raw value", () => {
+    expect(getQueryCallbackUrl("/atlases/../projects?tab=1#row")).toBe(
+      "/projects?tab=1#row",
+    );
+  });
 });
