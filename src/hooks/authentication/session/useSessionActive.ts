@@ -11,6 +11,11 @@ import { useRouteHistory } from "../../useRouteHistory";
 import { INACTIVITY_PARAM } from "./useSessionTimeout";
 
 /**
+ * Placeholder origin that `getQueryCallbackUrl` resolves a `callbackUrl` against.
+ */
+const CALLBACK_URL_BASE = "https://callback.invalid";
+
+/**
  * Once both the auth and authentication states settle, navigates to the
  * same-origin `callbackUrl` in the query, or else to the most recent route that
  * isn't the login page (of the last two), without its query string when the
@@ -45,10 +50,14 @@ export const useSessionActive = (
  * redirects an unauthenticated request to the sign-in page; honoring this
  * keeps the consumer aligned with the standard NextAuth + middleware contract.
  *
- * Only accepts same-origin paths (must start with `/` and not `//`). Rejects
- * absolute URLs (`https://...`) and protocol-relative URLs (`//evil.com/x`,
- * which browsers treat as absolute) so the value can be safely passed to
- * `Router.push`, which does not perform its own same-origin filtering.
+ * Only accepts same-origin paths, so the value can be safely passed to
+ * `Router.push`, which does not perform its own same-origin filtering. The
+ * value must start with `/`, and is then resolved the way the browser resolves
+ * it, against a placeholder origin (so this also runs during server rendering).
+ * It is rejected when it doesn't parse as a URL, when the resolved URL has
+ * another origin, or when its path
+ * starts with `//`, which a browser treats as another host. The resolved path,
+ * not the raw value, is returned.
  *
  * @param value - Raw `callbackUrl` query value (string, string[], or undefined).
  * @returns The same-origin path, or `undefined` when missing or unsafe.
@@ -57,9 +66,17 @@ export function getQueryCallbackUrl(
   value: string | string[] | undefined,
 ): string | undefined {
   const raw = Array.isArray(value) ? value[0] : value;
-  if (typeof raw !== "string" || raw.length === 0) return undefined;
-  if (!raw.startsWith("/") || raw.startsWith("//")) return undefined;
-  return raw;
+  if (typeof raw !== "string" || !raw.startsWith("/")) return undefined;
+  let url: URL;
+  try {
+    url = new URL(raw, CALLBACK_URL_BASE);
+  } catch {
+    // Not a valid URL: reject it.
+    return undefined;
+  }
+  if (url.origin !== CALLBACK_URL_BASE) return undefined;
+  if (url.pathname.startsWith("//")) return undefined;
+  return url.pathname + url.search + url.hash;
 }
 
 /**
