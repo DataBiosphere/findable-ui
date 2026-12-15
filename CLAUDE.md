@@ -194,7 +194,7 @@ describe("ComponentName", () => {
 - Material-UI v9 (@mui/material, @mui/icons-material)
 - Next.js 14.2+ and next-auth
 - Emotion (@emotion/react, @emotion/styled)
-- TanStack Table, Virtual and Query (findable-ui creates its own query client; apps need no `QueryClientProvider`)
+- TanStack Table, Virtual and Query (an app with an entity list in a server-side fetch mode provides a `QueryClientProvider`; findable-ui's queries use its client)
 - Various utilities (ky, uuid, yup, etc.)
 
 **Critical:** New dependencies should go in `peerDependencies` or `devDependencies`, NOT `dependencies`.

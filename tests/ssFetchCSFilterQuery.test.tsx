@@ -1,5 +1,6 @@
 import { jest } from "@jest/globals";
 import {
+  focusManager,
   onlineManager,
   QueryClient,
   QueryClientProvider,
@@ -10,10 +11,12 @@ import { Component, type JSX, type ReactNode } from "react";
 import type { SiteConfig } from "../src/config/entities";
 import { getRequests, mockGlobalFetch } from "./utils/fetchMock";
 
-type TestSiteConfig = Pick<SiteConfig, "dataSource">;
+type TestSiteConfig = Pick<SiteConfig, "dataSource" | "kyOptions">;
 
 const SITE_CONFIG: TestSiteConfig = {
   dataSource: { url: "https://service.data/" },
+  // jsdom has no `AbortSignal.any`, so ky would retry a cancelled request into a later test; browsers don't.
+  kyOptions: { retry: 0 },
 };
 
 const API_PATH = "https://service.data/atlases";
@@ -70,26 +73,53 @@ class ErrorBoundary extends Component<
 }
 
 /**
- * Creates a wrapper with an error boundary, and no query client unless an app's is given: the hook uses its own.
+ * Creates an app query client whose defaults all differ from the entity list query's settings.
+ * @returns Query client.
+ */
+function makeAppQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        gcTime: Infinity,
+        networkMode: "online",
+        refetchInterval: 20,
+        refetchOnMount: false,
+        refetchOnReconnect: true,
+        refetchOnWindowFocus: true,
+        retry: 3,
+        retryDelay: 0,
+        staleTime: Infinity,
+        throwOnError: false,
+      },
+    },
+  });
+}
+
+/**
+ * Creates a wrapper with an app's query client provider and an error boundary.
  * @param onError - Called with the error caught by the error boundary.
- * @param appQueryClient - An app's query client, provided above the hook, if any.
+ * @param queryClient - The app's query client; a new one with TanStack's defaults by default.
  * @returns Wrapper.
  */
 function makeWrapper(
   onError: (error: Error) => void = jest.fn(),
-  appQueryClient?: QueryClient,
+  queryClient: QueryClient = new QueryClient(),
 ): ({ children }: { children: ReactNode }) => JSX.Element {
   return function Wrapper({ children }: { children: ReactNode }): JSX.Element {
-    const boundary = (
-      <ErrorBoundary onError={onError}>{children}</ErrorBoundary>
-    );
-    if (!appQueryClient) return boundary;
     return (
-      <QueryClientProvider client={appQueryClient}>
-        {boundary}
+      <QueryClientProvider client={queryClient}>
+        <ErrorBoundary onError={onError}>{children}</ErrorBoundary>
       </QueryClientProvider>
     );
   };
+}
+
+/**
+ * Waits for the given time, so that requests the query might make have been made.
+ * @param ms - Milliseconds.
+ */
+async function wait(ms: number): Promise<void> {
+  await act(() => new Promise((resolve) => setTimeout(resolve, ms)));
 }
 
 /**
@@ -232,23 +262,123 @@ describe("useQuery", () => {
     }
   });
 
-  it("uses its own query client, so an app's client defaults don't apply", async () => {
+  // E.g. the error page's "To Homepage", then back to the same explore page.
+  it("requests a failed query again when it is next used", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => undefined);
+    fetchMock.mockResponseOnce("", { status: 404 });
+    fetchMock.mockResponseOnce(responseBody("recovered"));
+    const onError = jest.fn<(error: Error) => void>();
+    const queryClient = new QueryClient();
+
+    const { unmount } = renderHook(() => useQuery("atlases"), {
+      wrapper: makeWrapper(onError, queryClient),
+    });
+    await waitFor(() => expect(onError).toHaveBeenCalled());
+    unmount();
+    await waitFor(() =>
+      expect(queryClient.getQueryCache().getAll()).toHaveLength(0),
+    );
+
+    const { result } = renderHook(() => useQuery("atlases"), {
+      wrapper: makeWrapper(jest.fn(), queryClient),
+    });
+
+    await waitFor(() =>
+      expect(result.current.data).toEqual([{ id: "recovered" }]),
+    );
+    expect(getRequests()).toHaveLength(2);
+  });
+
+  it("throws without a QueryClientProvider", () => {
+    jest.spyOn(console, "error").mockImplementation(() => undefined);
+
+    expect(() => renderHook(() => useQuery("atlases"))).toThrow(
+      "No QueryClient set",
+    );
+  });
+});
+
+describe("useQuery under an app query client whose defaults differ", () => {
+  it("doesn't retry a failed request", async () => {
     jest.spyOn(console, "error").mockImplementation(() => undefined);
     fetchMock.mockResponse("", { status: 404 });
     const onError = jest.fn<(error: Error) => void>();
-    const appQueryClient = new QueryClient({
-      defaultOptions: {
-        queries: { retry: 3, retryDelay: 0, throwOnError: true },
-      },
-    });
 
     renderHook(() => useQuery("atlases"), {
-      wrapper: makeWrapper(onError, appQueryClient),
+      wrapper: makeWrapper(onError, makeAppQueryClient()),
     });
 
     await waitFor(() => expect(onError).toHaveBeenCalled());
-    expect(onError.mock.calls[0][0]).toBeInstanceOf(DataExplorerError);
-    expect(getRequests()).toHaveLength(1); // No retries, though the app's client retries 3 times.
-    expect(appQueryClient.getQueryCache().getAll()).toHaveLength(0);
+    expect(getRequests()).toHaveLength(1);
+  });
+
+  it("doesn't request the list again when the window regains focus", async () => {
+    fetchMock.mockResponse(responseBody("ok"));
+
+    try {
+      const { result } = renderHook(() => useQuery("atlases"), {
+        wrapper: makeWrapper(jest.fn(), makeAppQueryClient()),
+      });
+      await waitFor(() => expect(result.current.data).toEqual([{ id: "ok" }]));
+
+      act(() => {
+        focusManager.setFocused(false);
+        focusManager.setFocused(true);
+      });
+      await wait(50);
+
+      expect(getRequests()).toHaveLength(1);
+    } finally {
+      focusManager.setFocused(undefined);
+    }
+  });
+
+  it("doesn't request the list again when the browser reconnects", async () => {
+    fetchMock.mockResponse(responseBody("ok"));
+
+    try {
+      const { result } = renderHook(() => useQuery("atlases"), {
+        wrapper: makeWrapper(jest.fn(), makeAppQueryClient()),
+      });
+      await waitFor(() => expect(result.current.data).toEqual([{ id: "ok" }]));
+
+      act(() => {
+        onlineManager.setOnline(false);
+        onlineManager.setOnline(true);
+      });
+      await wait(50);
+
+      expect(getRequests()).toHaveLength(1);
+    } finally {
+      onlineManager.setOnline(true);
+    }
+  });
+
+  it("doesn't request the list again on the app's refetch interval", async () => {
+    fetchMock.mockResponse(responseBody("ok"));
+
+    const { result } = renderHook(() => useQuery("atlases"), {
+      wrapper: makeWrapper(jest.fn(), makeAppQueryClient()),
+    });
+    await waitFor(() => expect(result.current.data).toEqual([{ id: "ok" }]));
+    await wait(60);
+
+    expect(getRequests()).toHaveLength(1);
+  });
+
+  it("requests the list again when it is shown again while still in use", async () => {
+    fetchMock.mockResponse(responseBody("ok"));
+    const queryClient = makeAppQueryClient();
+
+    const { result } = renderHook(() => useQuery("atlases"), {
+      wrapper: makeWrapper(jest.fn(), queryClient),
+    });
+    await waitFor(() => expect(result.current.data).toEqual([{ id: "ok" }]));
+
+    renderHook(() => useQuery("atlases"), {
+      wrapper: makeWrapper(jest.fn(), queryClient),
+    });
+
+    await waitFor(() => expect(getRequests()).toHaveLength(2));
   });
 });

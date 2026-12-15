@@ -1,6 +1,8 @@
 import { jest } from "@jest/globals";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import fetchMock from "jest-fetch-mock";
+import { createElement, type JSX, type ReactNode } from "react";
 import type { SiteConfig } from "../src/config/entities";
 import type {
   ExploreAction,
@@ -96,6 +98,21 @@ function getProcessedResponses(): { listItems: unknown; loading: boolean }[] {
     });
 }
 
+/**
+ * Creates a wrapper with an app's query client provider.
+ * @returns Wrapper.
+ */
+function makeWrapper(): ({ children }: { children: ReactNode }) => JSX.Element {
+  const queryClient = new QueryClient();
+  return function Wrapper({ children }: { children: ReactNode }): JSX.Element {
+    return createElement(
+      QueryClientProvider,
+      { client: queryClient },
+      children,
+    );
+  };
+}
+
 beforeAll(mockGlobalFetch);
 
 beforeEach(() => {
@@ -113,7 +130,9 @@ describe("useAdapter", () => {
 
     // The first response arrives.
     exploreState = makeExploreState(false);
-    const { rerender } = renderHook(() => useAdapter("projects"));
+    const { rerender } = renderHook(() => useAdapter("projects"), {
+      wrapper: makeWrapper(),
+    });
     await waitFor(() => expect(pending).toHaveLength(1));
     pending[0].resolve(responseBody("ascending"));
     await waitFor(() =>
