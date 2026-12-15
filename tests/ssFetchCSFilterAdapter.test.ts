@@ -1,6 +1,8 @@
 import { jest } from "@jest/globals";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import fetchMock from "jest-fetch-mock";
+import { createElement, type JSX, type ReactNode } from "react";
 import type { SiteConfig } from "../src/config/entities";
 import type {
   ExploreAction,
@@ -75,6 +77,21 @@ function getDispatchedTypes(): ExploreAction["type"][] {
   return exploreDispatch.mock.calls.map(([{ type }]) => type);
 }
 
+/**
+ * Creates a wrapper with an app's query client provider.
+ * @returns Wrapper.
+ */
+function makeWrapper(): ({ children }: { children: ReactNode }) => JSX.Element {
+  const queryClient = new QueryClient();
+  return function Wrapper({ children }: { children: ReactNode }): JSX.Element {
+    return createElement(
+      QueryClientProvider,
+      { client: queryClient },
+      children,
+    );
+  };
+}
+
 beforeAll(mockGlobalFetch);
 
 beforeEach(() => {
@@ -88,7 +105,7 @@ describe("useAdapter", () => {
     fetchMock.mockResponseOnce(JSON.stringify([{ id: "a" }, { id: "b" }]));
     exploreState = makeExploreState("atlases");
 
-    renderHook(() => useAdapter("atlases"));
+    renderHook(() => useAdapter("atlases"), { wrapper: makeWrapper() });
 
     await waitFor(() =>
       expect(getDispatchedTypes()).toContain(
@@ -113,7 +130,7 @@ describe("useAdapter", () => {
     fetchMock.mockResponseOnce(JSON.stringify([{ id: "a" }]));
     exploreState = makeExploreState("projects");
 
-    renderHook(() => useAdapter("atlases"));
+    renderHook(() => useAdapter("atlases"), { wrapper: makeWrapper() });
 
     await waitFor(() => expect(fetchMock.mock.calls).toHaveLength(1));
     await new Promise((resolve) => setTimeout(resolve, 50));
@@ -125,7 +142,7 @@ describe("useAdapter", () => {
   it("requests nothing while a client-side fetched entity list type is selected", async () => {
     exploreState = makeExploreState("platforms");
 
-    renderHook(() => useAdapter("atlases"));
+    renderHook(() => useAdapter("atlases"), { wrapper: makeWrapper() });
 
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(fetchMock.mock.calls).toHaveLength(0);
@@ -137,7 +154,9 @@ describe("useAdapter", () => {
   it("resets the explore response when the user signs in, not when the token is refreshed", async () => {
     fetchMock.mockResponse(JSON.stringify([{ id: "a" }]));
     exploreState = makeExploreState("atlases");
-    const { rerender } = renderHook(() => useAdapter("atlases"));
+    const { rerender } = renderHook(() => useAdapter("atlases"), {
+      wrapper: makeWrapper(),
+    });
     await waitFor(() =>
       expect(getDispatchedTypes()).toContain(
         ExploreActionKind.ProcessExploreResponse,
