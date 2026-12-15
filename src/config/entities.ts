@@ -20,6 +20,7 @@ import { CategoryConfig } from "../common/categories/config/types";
 import {
   DataDictionaryAnnotation,
   DataDictionaryConfig,
+  Filters,
   SelectedFilter,
 } from "../common/entities";
 import { FilterSortConfig } from "../common/filters/sort/config/types";
@@ -37,6 +38,16 @@ export interface AnalyticsConfig {
   gtmAuth: string; // Required for GTM env configurations (e.g. staging vs Live)
   gtmId: string;
   gtmPreview: string; // Required for GTM env configurations (e.g. staging vs Live)
+}
+
+/**
+ * Params findable-ui adds to an entity's list request when its explore mode filters on the server.
+ * `filters` are merged into the request's filters: on a category key the user has also filtered on, they replace the
+ * user's values. They never enter the filter state, so the URL, the filter panel, the filter count and "Clear all"
+ * don't include them, and no other request (the summary, export or file manifest) sends them.
+ */
+export interface ApiRequestParams {
+  filters?: Filters;
 }
 
 /**
@@ -171,6 +182,7 @@ export type EntityPath = string;
 export interface EntityConfig<T = any, I = any> extends TabConfig {
   annotation?: DataDictionaryAnnotation;
   apiPath?: EntityPath;
+  apiRequestParams?: ApiRequestParams;
   categoryGroupConfig?: CategoryGroupConfig;
   detail: BackPageConfig;
   entityMapper?: EntityMapper<T, I>;
