@@ -23,3 +23,12 @@ export function getEntityListTabs(entities: EntityConfig[]): Tab[] {
     }),
   );
 }
+
+/**
+ * Returns true if the entity is listed in the entity list tabs, meaning it doesn't set `excludeFromTabs`.
+ * @param entity - Entity config.
+ * @returns True if the entity is a tab.
+ */
+export function isEntityListTab(entity: EntityConfig): boolean {
+  return !entity.excludeFromTabs;
+}
