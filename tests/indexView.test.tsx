@@ -36,9 +36,6 @@ jest.unstable_mockModule(`${CONTROLS}/controls/ExportButton/exportButton`, () =>
 jest.unstable_mockModule(`${CONTROLS}/controls/FilterButton/filterButton`, () =>
   nullModule("FilterButton"),
 );
-jest.unstable_mockModule(`${CONTROLS}/layout/Summary/summary`, () =>
-  nullModule("Summary"),
-);
 jest.unstable_mockModule(`${CONTROLS}/layout/Title/title`, () =>
   nullModule("Title"),
 );
@@ -52,6 +49,9 @@ jest.unstable_mockModule(
 jest.unstable_mockModule(
   `${CONTROLS}/slots/EntityViewSlot/entityViewSlot`,
   () => nullModule("EntityViewSlot"),
+);
+jest.unstable_mockModule(`${CONTROLS}/slots/SummarySlot/summarySlot`, () =>
+  nullModule("SummarySlot"),
 );
 jest.unstable_mockModule(`${CONTROLS}/views/ChartView/lazyChartView`, () => ({
   LazyChartView: (props: unknown): JSX.Element => {

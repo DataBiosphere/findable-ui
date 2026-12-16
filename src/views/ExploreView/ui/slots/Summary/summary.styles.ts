@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { Grid } from "@mui/material";
-import { bpDown1024 } from "../../../../../../../styles/common/mixins/breakpoints";
-import { Dot } from "../../../../../../common/Dot/dot";
+import { Dot } from "../../../../../components/common/Dot/dot";
+import { bpDown1024 } from "../../../../../styles/common/mixins/breakpoints";
 
 export const StyledGrid = styled(Grid)`
   display: grid;

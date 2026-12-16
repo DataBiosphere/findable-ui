@@ -5,7 +5,6 @@ import { ENTITY_SERVICE_TYPE, EntityService } from "../entity/service/model";
 import { useCatalog } from "./useCatalog";
 import { useConfig } from "./useConfig";
 import { EXPLORE_MODE } from "./useExploreMode/types";
-import { useExploreState } from "./useExploreState";
 
 interface FetcherResponse<T, I> extends EntityService {
   catalog: string | undefined;
@@ -67,18 +66,14 @@ export const getEntityService = <T, I>(
 /**
  * Hook to determine how the data should be loaded.
  * From API or from a TSV file.
- * @param entityListType - Entity list type (optional).
+ * @param entityListType - Entity list type.
  * @returns @see FetcherResponse
  */
 export const useEntityService = <T, I>(
-  entityListType?: string,
+  entityListType: string,
 ): FetcherResponse<T, I> => {
   const { config } = useConfig();
   const catalog = useCatalog();
-  const { exploreState } = useExploreState();
-  const entityConfig = getEntityConfig(
-    config.entities,
-    entityListType || exploreState.tabValue, // if entity list type is undefined, use the current state's tab value.
-  );
+  const entityConfig = getEntityConfig(config.entities, entityListType);
   return getEntityService(entityConfig, catalog);
 };

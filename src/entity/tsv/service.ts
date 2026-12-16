@@ -2,10 +2,7 @@
  * Handles requests to TSV file
  */
 
-import {
-  AzulEntitiesResponse,
-  AzulSummaryResponse,
-} from "../../apis/azul/common/entities";
+import { AzulEntitiesResponse } from "../../apis/azul/common/entities";
 import { PAGINATION_PAGE_SIZE } from "../../shared/constants";
 import { database } from "../../utils/database";
 
@@ -63,12 +60,4 @@ export const fetchEntityDetail = async (
   entityListType: string,
 ): Promise<unknown> => {
   return database.get().find(entityListType, entityId);
-};
-
-/**
- * Not implemented for the TSV service.
- * @returns A promise that always rejects with a "Not implemented" error.
- */
-export const fetchSummary = async (): Promise<AzulSummaryResponse> => {
-  throw new Error("Not implemented function"); //This function isn't necessary yet
 };

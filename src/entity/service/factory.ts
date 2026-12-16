@@ -9,7 +9,6 @@ const API_ENTITY_SERVICE: EntityService = {
   fetchEntitiesFromQuery: apiEntityService.fetchEntitiesFromQuery,
   fetchEntitiesFromURL: entityService.fetchEntitiesFromURL,
   fetchEntityDetail: apiEntityService.fetchEntityDetail,
-  fetchSummary: apiEntityService.fetchSummary,
 };
 
 const API_CF_ENTITY_SERVICE: EntityService = {
@@ -18,7 +17,6 @@ const API_CF_ENTITY_SERVICE: EntityService = {
   fetchEntitiesFromURL: entityService.fetchEntitiesFromURL,
   fetchEntity: apicfEntityService.fetchEntity,
   fetchEntityDetail: apicfEntityService.fetchEntityDetail,
-  fetchSummary: apicfEntityService.fetchSummary,
 };
 
 const TSV_ENTITY_SERVICE: EntityService = {
@@ -26,7 +24,6 @@ const TSV_ENTITY_SERVICE: EntityService = {
   fetchEntitiesFromQuery: tsvEntityService.fetchEntitiesFromQuery,
   fetchEntitiesFromURL: tsvEntityService.fetchEntitiesFromURL,
   fetchEntityDetail: tsvEntityService.fetchEntityDetail,
-  fetchSummary: tsvEntityService.fetchSummary,
 };
 
 const ENTITY_SERVICES: { [key in EntityServiceType]: EntityService } = {

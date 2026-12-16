@@ -1,7 +1,4 @@
-import {
-  AzulEntitiesResponse,
-  AzulSummaryResponse,
-} from "../../apis/azul/common/entities";
+import { AzulEntitiesResponse } from "../../apis/azul/common/entities";
 import { EntityMapper } from "../../config/entities";
 import { PAGINATION_PAGE_SIZE } from "../../shared/constants";
 import { fetchEntitiesFromURL, fetchEntityFromURL } from "../common/service";
@@ -62,12 +59,5 @@ export const fetchEntity = async <T, I>(
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- this response type can't be determined beforehand
 export const fetchEntityDetail = async (): Promise<any> => {
-  throw new Error(THROW_ERROR); // Not implemented.
-};
-
-/**
- * Fetch summary data.
- */
-export const fetchSummary = async (): Promise<AzulSummaryResponse> => {
   throw new Error(THROW_ERROR); // Not implemented.
 };

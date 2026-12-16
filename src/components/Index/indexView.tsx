@@ -7,11 +7,11 @@ import { ActionButton } from "./components/EntityView/components/controls/Action
 import { ExportButton } from "./components/EntityView/components/controls/ExportButton/exportButton";
 import { FilterButton } from "./components/EntityView/components/controls/FilterButton/filterButton";
 import { VIEW_MODE } from "./components/EntityView/components/controls/ViewToggle/hooks/UseViewToggle/types";
-import { Summary } from "./components/EntityView/components/layout/Summary/summary";
 import { Title } from "./components/EntityView/components/layout/Title/title";
 import { Tabs } from "./components/EntityView/components/navigation/Tabs/tabs";
 import { EntityListSlot } from "./components/EntityView/components/slots/EntityListSlot/entityListSlot";
 import { EntityViewSlot } from "./components/EntityView/components/slots/EntityViewSlot/entityViewSlot";
+import { SummarySlot } from "./components/EntityView/components/slots/SummarySlot/summarySlot";
 import { LazyChartView } from "./components/EntityView/components/views/ChartView/lazyChartView";
 import { TableView } from "./components/EntityView/components/views/TableView/tableView";
 import { useEntityView } from "./components/EntityView/context/hook";
@@ -57,7 +57,7 @@ export const Index = ({
         <Title />
         <Tabs />
         <Grid container offset="auto">
-          <Summary />
+          <SummarySlot />
           <Grid container sx={{ gap: 2 }}>
             <ActionButton />
             <ExportButton />

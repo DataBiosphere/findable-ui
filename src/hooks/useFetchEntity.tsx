@@ -17,13 +17,13 @@ interface UseEntityDetailResponse<T> {
 /**
  * Hook handling the load and transformation of the values used by detail pages. If the current entity loaded statically,
  * this hook will return the already loaded data. Otherwise, it will make a request for the entity's pathUrl
- * @param detailViewProps - Statically loaded data, if any.
+ * @param detailViewProps - Detail view props: the entity list type, and the statically loaded data, if any.
  * @returns Object with the loaded data and a flag indicating is the data is loading.
  */
 export const useFetchEntity = <T,>(
-  detailViewProps?: EntityDetailViewProps,
+  detailViewProps: EntityDetailViewProps,
 ): UseEntityDetailResponse<T> => {
-  const { data: staticData, entityListType } = detailViewProps || {};
+  const { data: staticData, entityListType } = detailViewProps;
   const { token } = useToken();
   const exploreMode = useExploreMode();
   const catalogParam = useCatalogParam();
