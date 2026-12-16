@@ -186,6 +186,7 @@ export interface EntityConfig<T = any, I = any> extends TabConfig {
   categoryGroupConfig?: CategoryGroupConfig;
   detail: BackPageConfig;
   entityMapper?: EntityMapper<T, I>;
+  excludeFromTabs?: boolean; // Leaves the entity out of the entity list tabs.
   exploreMode: ExploreMode;
   export?: ExportConfig;
   getId?: GetIdFunction<T>;

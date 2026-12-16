@@ -3,11 +3,11 @@ import { JSX, useCallback, useMemo } from "react";
 import { useConfig } from "../../../../../../../hooks/useConfig";
 import { useExploreState } from "../../../../../../../hooks/useExploreState";
 import { TabValue } from "../../../../../../common/Tabs/tabs";
-import { getEntityListTabs } from "./common/utils";
+import { getEntityListTabs, isEntityListTab } from "./common/utils";
 import { StyledTabs } from "./tabs.styles";
 
 /**
- * Entity list tabs, one per configured entity, with the explore state's tab value selected. Changing tab navigates to the entity's route.
+ * Entity list tabs, one per configured entity that doesn't set `excludeFromTabs`, with the explore state's tab value selected. Changing tab navigates to the entity's route.
  * @returns The tabs, or null when tabs are not enabled on the entity's UI config.
  */
 export const Tabs = (): JSX.Element | null => {
@@ -18,8 +18,11 @@ export const Tabs = (): JSX.Element | null => {
   const { ui } = entityConfig;
   const { enableTabs } = ui || {};
 
-  // Builds the tabs.
-  const tabs = useMemo(() => getEntityListTabs(entities), [entities]);
+  // Builds the tabs from the entities not excluded from them.
+  const tabs = useMemo(
+    () => getEntityListTabs(entities.filter(isEntityListTab)),
+    [entities],
+  );
 
   const onTabChange = useCallback(async (tabValue: TabValue): Promise<void> => {
     await Router.push(`/${tabValue}`);
