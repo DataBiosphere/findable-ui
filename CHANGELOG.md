@@ -1,5 +1,25 @@
 # Changelog
 
+## [66.0.0](https://github.com/DataBiosphere/findable-ui/compare/v65.0.0...v66.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* an app with an entity list in `SS_FETCH_SS_FILTERING` or `SS_FETCH_CS_FILTERING` must render a `QueryClientProvider`. See `docs/upgrade/66.md`.
+* `useTable` (`components/Index/table/hook`) and its types are removed. `Index` requires a `table` prop and no longer provides `EntityViewContext`. See `docs/upgrade/66.md`.
+
+### Features
+
+* add `apiRequestParams` to the entity config, to add fixed filters to its list request ([#1432](https://github.com/DataBiosphere/findable-ui/issues/1432)) ([7bb81aa](https://github.com/DataBiosphere/findable-ui/commit/7bb81aa0574942e34892bddfae844e0fba8c160e)), closes [#1430](https://github.com/DataBiosphere/findable-ui/issues/1430)
+* add an `excludeFromTabs` flag that leaves an entity out of the entity list tabs ([#1444](https://github.com/DataBiosphere/findable-ui/issues/1444)) ([dbf49af](https://github.com/DataBiosphere/findable-ui/commit/dbf49af365a433c4753623142edba29e98b60b7a)), closes [#1431](https://github.com/DataBiosphere/findable-ui/issues/1431)
+* give each entity its own index table, chosen by explore mode ([#1426](https://github.com/DataBiosphere/findable-ui/issues/1426)) ([1522ad9](https://github.com/DataBiosphere/findable-ui/commit/1522ad9ee1abb7abc5119b578a601e544a466dbb))
+* use the app's TanStack Query client for the entity list queries ([#1435](https://github.com/DataBiosphere/findable-ui/issues/1435)) ([9dd6c02](https://github.com/DataBiosphere/findable-ui/commit/9dd6c02156318bcf112aed282211df9eb9c45c5a))
+
+
+### Bug Fixes
+
+* check `getQueryCallbackUrl`'s same-origin rule with URL resolution, not a string prefix ([#1434](https://github.com/DataBiosphere/findable-ui/issues/1434)) ([dd7d99d](https://github.com/DataBiosphere/findable-ui/commit/dd7d99d91a517d01ea6e7f8fa7a4318eede3a25f)), closes [#1433](https://github.com/DataBiosphere/findable-ui/issues/1433)
+
 ## [65.0.0](https://github.com/DataBiosphere/findable-ui/compare/v64.0.0...v65.0.0) (2026-12-12)
 
 
