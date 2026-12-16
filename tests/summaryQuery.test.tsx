@@ -168,18 +168,12 @@ beforeEach(() => {
 });
 
 describe("useQueryKey", () => {
-  it("holds the path, the catalog, whether the user is signed in, and the filters", () => {
+  it("holds the catalog, whether the user is signed in, and the filters", () => {
     filterState = [{ categoryKey: "organ", value: ["brain"] }];
 
-    const { result } = renderHook(() => useQueryKey(API_PATH, entityListType));
+    const { result } = renderHook(() => useQueryKey(entityListType));
 
-    expect(result.current).toEqual([
-      "summary",
-      API_PATH,
-      "dcp1",
-      true,
-      filterState,
-    ]);
+    expect(result.current).toEqual(["summary", "dcp1", true, filterState]);
   });
 });
 
@@ -189,17 +183,15 @@ describe("useQueryKey on a tab switch", () => {
     filesFilterState = [{ categoryKey: "fileFormat", value: ["bam"] }];
     entityListType = "files";
 
-    const { result } = renderHook(() => useQueryKey(API_PATH, entityListType));
+    const { result } = renderHook(() => useQueryKey(entityListType));
 
-    expect(result.current[4]).toEqual(filesFilterState);
+    expect(result.current[3]).toEqual(filesFilterState);
   });
 
   it("is unchanged between entities that share a filter group", () => {
     filterState = [{ categoryKey: "organ", value: ["brain"] }];
 
-    const { rerender, result } = renderHook(() =>
-      useQueryKey(API_PATH, entityListType),
-    );
+    const { rerender, result } = renderHook(() => useQueryKey(entityListType));
     const projectsKey = result.current;
     entityListType = "samples";
     rerender();
@@ -261,25 +253,6 @@ describe("useQuery", () => {
         filters: JSON.stringify({ organ: { is: ["brain"] } }),
       }),
     );
-  });
-
-  it("requests the summary from the new path when the path changes", async () => {
-    fetchMock.mockResponse(responseBody(1));
-    let apiPath = API_PATH;
-
-    const { rerender, result } = renderHook(
-      () => useQuery(apiPath, entityListType),
-      {
-        wrapper: makeWrapper(),
-      },
-    );
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-
-    apiPath = "index/other";
-    rerender();
-
-    await waitFor(() => expect(getRequests()).toHaveLength(2));
-    expect(new URL(getRequests()[1].url).pathname).toBe("/index/other");
   });
 
   it("requests the summary once, with the new entity's filters, on a switch to an entity in another filter group", async () => {
@@ -428,7 +401,7 @@ describe("useQuery", () => {
     const { result } = renderHook(
       () => {
         useQuery(API_PATH, entityListType);
-        return useGetSummaryQueryData(API_PATH, entityListType);
+        return useGetSummaryQueryData(entityListType);
       },
       {
         wrapper: makeWrapper(),

@@ -15,7 +15,6 @@ interface TestSummaryResponse {
   donorCount: number;
 }
 
-const API_PATH = "index/summary";
 const SUMMARY: TestSummaryResponse = { donorCount: 1 };
 
 let filterState: ExploreState["filterState"];
@@ -61,8 +60,8 @@ function makeWrapper(
  */
 function summaryKey(
   filters: ExploreState["filterState"],
-): ["summary", string, string, boolean, ExploreState["filterState"]] {
-  return ["summary", API_PATH, "dcp1", false, filters];
+): ["summary", string, boolean, ExploreState["filterState"]] {
+  return ["summary", "dcp1", false, filters];
 }
 
 beforeAll(mockGlobalFetch);
@@ -77,7 +76,7 @@ describe("useGetSummaryQueryData", () => {
     const queryClient = new QueryClient();
 
     const { result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
+      () => useGetSummaryQueryData<TestSummaryResponse>("projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -92,7 +91,7 @@ describe("useGetSummaryQueryData", () => {
     const queryClient = new QueryClient();
 
     const { result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
+      () => useGetSummaryQueryData<TestSummaryResponse>("projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -117,7 +116,7 @@ describe("useGetSummaryQueryData", () => {
     filterState = [{ categoryKey: "organ", value: ["brain"] }];
 
     const { result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
+      () => useGetSummaryQueryData<TestSummaryResponse>("projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -131,7 +130,7 @@ describe("useGetSummaryQueryData", () => {
     queryClient.setQueryData(summaryKey([]), SUMMARY);
 
     const { rerender, result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
+      () => useGetSummaryQueryData<TestSummaryResponse>("projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -150,24 +149,6 @@ describe("useGetSummaryQueryData", () => {
     expect(getRequests()).toHaveLength(0);
   });
 
-  it("returns nothing for another summary path", () => {
-    const queryClient = new QueryClient();
-    queryClient.setQueryData(summaryKey(filterState), SUMMARY);
-
-    const { result } = renderHook(
-      () =>
-        useGetSummaryQueryData<TestSummaryResponse>(
-          "other/summary",
-          "projects",
-        ),
-      {
-        wrapper: makeWrapper(queryClient),
-      },
-    );
-
-    expect(result.current).toBeUndefined();
-  });
-
   it("renders on the server", () => {
     const queryClient = new QueryClient();
     queryClient.setQueryData(summaryKey(filterState), SUMMARY);
@@ -177,10 +158,7 @@ describe("useGetSummaryQueryData", () => {
      * @returns The donor count.
      */
     function DonorCount(): JSX.Element {
-      const summary = useGetSummaryQueryData<TestSummaryResponse>(
-        API_PATH,
-        "projects",
-      );
+      const summary = useGetSummaryQueryData<TestSummaryResponse>("projects");
       return <span>{summary?.donorCount}</span>;
     }
 

@@ -12,7 +12,7 @@ import type { QueryObserverOptions } from "@tanstack/react-query";
  * again on a timer, on reconnecting or on refocusing. The app's client is mounted, so it subscribes to focus and online
  * events.
  * - `staleTime: Infinity`: the indexed data doesn't change while a page is open, so a summary changes only with its
- * key, and a cached summary is never requested again; a change of path, catalog, signed-in state or
+ * key, and a cached summary is never requested again; a change of catalog, signed-in state or
  * filters is a new query. `refetchOnMount: true` requests a summary with no data, e.g. a removed
  * failed one, when it is shown again.
  * - `retry: false`: ky already retries.

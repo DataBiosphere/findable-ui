@@ -19,11 +19,12 @@ import { removeFailedSummary } from "./utils";
  *
  * Why the query works this way:
  * - The response depends only on what the request sends: the path, the catalog, the token and the filters. The entity
- * doesn't change it, so the key (see `useQueryKey`) holds only those, and entities with the same filters share one
- * summary. Between tabs, only the filters matter.
+ * doesn't change it, so the key (see `useQueryKey`) holds the catalog, the signed-in state and the filters, and
+ * entities with the same filters share one summary. Between tabs, only the filters matter. The path is not in the key:
+ * the summary and its readers are on the same page, and use one path.
  * - A tab switch mounts the entity list, and `Summary` with it, again. The summary stays cached after `Summary` unmounts,
  * and a cached summary is never requested again, so a tab switch to an entity with the same filters makes no request.
- * The counts change only when the path, the catalog, the signed-in state or the filters do.
+ * The counts change only when the catalog, the signed-in state or the filters do.
  * - The filters are the entity's own, read by `entityListType`, because explore state's copy for the selected tab still
  * holds the previous entity's filters for a render after a tab switch.
  * - While the next summary loads, e.g. after a filter change, the previous one is returned, so the summary bar keeps
@@ -42,7 +43,7 @@ export const useQuery = <R>(
 ): UseQueryResult<R, DefaultError> => {
   const queryClient = useQueryClient();
   const { token } = useToken();
-  const queryKey = useQueryKey(apiPath, entityListType);
+  const queryKey = useQueryKey(entityListType);
 
   useEffect(
     () => removeFailedSummary(queryClient, queryKey),
@@ -52,7 +53,7 @@ export const useQuery = <R>(
   return useReactQuery<R, DefaultError, R, QueryKey>({
     ...QUERY_OPTIONS,
     placeholderData: keepPreviousData,
-    queryFn: queryFn<R>(token),
+    queryFn: queryFn<R>(apiPath, token),
     queryKey,
   });
 };
