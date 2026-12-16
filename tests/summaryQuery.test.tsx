@@ -11,6 +11,7 @@ import { Component, type JSX, type ReactNode } from "react";
 import type { SiteConfig } from "../src/config/entities";
 import type { ExploreState } from "../src/providers/exploreState";
 import { getRequests, mockGlobalFetch } from "./utils/fetchMock";
+import { buildSummaryExploreState } from "./utils/summaryExploreState";
 
 type TestSiteConfig = Pick<SiteConfig, "dataSource" | "kyOptions">;
 
@@ -25,7 +26,9 @@ const SUMMARY_URL = `https://service.azul.data/${API_PATH}`;
 const TOKEN = "test-token";
 
 let catalog: string | undefined;
+let entityListType: string;
 let filterState: ExploreState["filterState"];
+let filesFilterState: ExploreState["filterState"];
 let token: string | undefined;
 
 jest.unstable_mockModule("../src/config/config", () => ({
@@ -38,10 +41,16 @@ jest.unstable_mockModule("../src/hooks/useCatalog", () => ({
 jest.unstable_mockModule("../src/hooks/authentication/token/useToken", () => ({
   useToken: jest.fn(() => ({ token })),
 }));
+// Projects and samples share a filter group; files has its own. The top-level copy holds the projects filters, as
+// it does in the render where the page has switched to files but explore state hasn't selected files yet.
 jest.unstable_mockModule("../src/hooks/useExploreState", () => ({
   useExploreState: jest.fn(() => ({
     exploreDispatch: jest.fn(),
-    exploreState: { filterState },
+    exploreState: buildSummaryExploreState(
+      { files: "files", projects: "biology", samples: "biology" },
+      { biology: filterState, files: filesFilterState },
+      filterState,
+    ),
   })),
 }));
 
@@ -49,6 +58,8 @@ const { useQuery } =
   await import("../src/views/ExploreView/ui/slots/Summary/query/useQuery");
 const { useQueryKey } =
   await import("../src/views/ExploreView/ui/slots/Summary/query/useQueryKey");
+const { useGetSummaryQueryData } =
+  await import("../src/views/ExploreView/ui/slots/Summary/hooks/UseGetSummaryQueryData/hook");
 const { DataExplorerError } = await import("../src/types/error");
 
 interface Deferred {
@@ -103,7 +114,7 @@ function makeAppQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        gcTime: Infinity,
+        gcTime: 0,
         networkMode: "online",
         refetchInterval: 20,
         refetchOnMount: false,
@@ -111,7 +122,7 @@ function makeAppQueryClient(): QueryClient {
         refetchOnWindowFocus: true,
         retry: 3,
         retryDelay: 0,
-        staleTime: Infinity,
+        staleTime: 0,
         throwOnError: false,
       },
     },
@@ -150,7 +161,9 @@ beforeAll(mockGlobalFetch);
 beforeEach(() => {
   fetchMock.resetMocks();
   catalog = "dcp1";
+  entityListType = "projects";
   filterState = [];
+  filesFilterState = [];
   token = TOKEN;
 });
 
@@ -158,7 +171,7 @@ describe("useQueryKey", () => {
   it("holds the path, the catalog, whether the user is signed in, and the filters", () => {
     filterState = [{ categoryKey: "organ", value: ["brain"] }];
 
-    const { result } = renderHook(() => useQueryKey(API_PATH));
+    const { result } = renderHook(() => useQueryKey(API_PATH, entityListType));
 
     expect(result.current).toEqual([
       "summary",
@@ -170,12 +183,37 @@ describe("useQueryKey", () => {
   });
 });
 
+describe("useQueryKey on a tab switch", () => {
+  it("holds the page entity's filters, not the selected tab's copy", () => {
+    filterState = [{ categoryKey: "organ", value: ["brain"] }];
+    filesFilterState = [{ categoryKey: "fileFormat", value: ["bam"] }];
+    entityListType = "files";
+
+    const { result } = renderHook(() => useQueryKey(API_PATH, entityListType));
+
+    expect(result.current[4]).toEqual(filesFilterState);
+  });
+
+  it("is unchanged between entities that share a filter group", () => {
+    filterState = [{ categoryKey: "organ", value: ["brain"] }];
+
+    const { rerender, result } = renderHook(() =>
+      useQueryKey(API_PATH, entityListType),
+    );
+    const projectsKey = result.current;
+    entityListType = "samples";
+    rerender();
+
+    expect(result.current).toEqual(projectsKey);
+  });
+});
+
 describe("useQuery", () => {
   it("requests the summary with the catalog, the filters and the token", async () => {
     fetchMock.mockResponseOnce(responseBody(1));
     filterState = [{ categoryKey: "organ", value: ["brain"] }];
 
-    const { result } = renderHook(() => useQuery(API_PATH), {
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(),
     });
 
@@ -194,7 +232,7 @@ describe("useQuery", () => {
     fetchMock.mockResponseOnce(responseBody(1));
     catalog = undefined;
 
-    const { result } = renderHook(() => useQuery(API_PATH), {
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(),
     });
 
@@ -205,9 +243,12 @@ describe("useQuery", () => {
   it("requests the summary again when the filters change", async () => {
     fetchMock.mockResponse(responseBody(1));
 
-    const { rerender, result } = renderHook(() => useQuery(API_PATH), {
-      wrapper: makeWrapper(),
-    });
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      {
+        wrapper: makeWrapper(),
+      },
+    );
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     filterState = [{ categoryKey: "organ", value: ["brain"] }];
@@ -226,9 +267,12 @@ describe("useQuery", () => {
     fetchMock.mockResponse(responseBody(1));
     let apiPath = API_PATH;
 
-    const { rerender, result } = renderHook(() => useQuery(apiPath), {
-      wrapper: makeWrapper(),
-    });
+    const { rerender, result } = renderHook(
+      () => useQuery(apiPath, entityListType),
+      {
+        wrapper: makeWrapper(),
+      },
+    );
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     apiPath = "index/other";
@@ -238,12 +282,41 @@ describe("useQuery", () => {
     expect(new URL(getRequests()[1].url).pathname).toBe("/index/other");
   });
 
+  it("requests the summary once, with the new entity's filters, on a switch to an entity in another filter group", async () => {
+    fetchMock.mockResponse(responseBody(1));
+    filterState = [{ categoryKey: "organ", value: ["brain"] }];
+    filesFilterState = [{ categoryKey: "fileFormat", value: ["bam"] }];
+
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      {
+        wrapper: makeWrapper(),
+      },
+    );
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    entityListType = "files";
+    rerender();
+
+    await waitFor(() => expect(getRequests()).toHaveLength(2));
+    await wait(50);
+    expect(getRequests()).toHaveLength(2);
+    expect(getRequests()[1].url).toBe(
+      summaryUrl({
+        catalog: "dcp1",
+        filters: JSON.stringify({ fileFormat: { is: ["bam"] } }),
+      }),
+    );
+  });
+
   it("requests the summary again when the catalog changes", async () => {
     fetchMock.mockResponse(responseBody(1));
 
-    const { rerender, result } = renderHook(() => useQuery(API_PATH), {
-      wrapper: makeWrapper(),
-    });
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      {
+        wrapper: makeWrapper(),
+      },
+    );
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     catalog = "dcp2";
@@ -259,9 +332,12 @@ describe("useQuery", () => {
     fetchMock.mockResponse(responseBody(1));
     token = undefined;
 
-    const { rerender, result } = renderHook(() => useQuery(API_PATH), {
-      wrapper: makeWrapper(),
-    });
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      {
+        wrapper: makeWrapper(),
+      },
+    );
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     token = TOKEN;
@@ -276,9 +352,12 @@ describe("useQuery", () => {
   it("doesn't request the summary again when the token is refreshed for the same user", async () => {
     fetchMock.mockResponse(responseBody(1));
 
-    const { rerender, result } = renderHook(() => useQuery(API_PATH), {
-      wrapper: makeWrapper(),
-    });
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      {
+        wrapper: makeWrapper(),
+      },
+    );
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     token = "refreshed-token";
@@ -294,9 +373,12 @@ describe("useQuery", () => {
       () => new Promise<string>((resolve) => pending.push({ resolve })),
     );
 
-    const { rerender, result } = renderHook(() => useQuery(API_PATH), {
-      wrapper: makeWrapper(),
-    });
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      {
+        wrapper: makeWrapper(),
+      },
+    );
     await waitFor(() => expect(pending).toHaveLength(1));
     pending[0].resolve(responseBody(1));
     await waitFor(() => expect(result.current.data).toEqual({ donorCount: 1 }));
@@ -312,12 +394,59 @@ describe("useQuery", () => {
     await waitFor(() => expect(result.current.data).toEqual({ donorCount: 2 }));
   });
 
+  it("doesn't request the summary again on a switch to an entity with the same filters", async () => {
+    fetchMock.mockResponse(responseBody(1));
+    const queryClient = new QueryClient();
+
+    const { unmount } = renderHook(() => useQuery(API_PATH, entityListType), {
+      wrapper: makeWrapper(jest.fn(), queryClient),
+    });
+    await waitFor(() => expect(getRequests()).toHaveLength(1));
+    await waitFor(() =>
+      expect(queryClient.getQueryCache().getAll()[0].state.status).toBe(
+        "success",
+      ),
+    );
+    // A tab switch mounts the entity list, and the summary with it, again.
+    unmount();
+    // Longer than a query with no cache time stays after its last observer goes.
+    await wait(50);
+    entityListType = "samples";
+
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
+      wrapper: makeWrapper(jest.fn(), queryClient),
+    });
+
+    expect(result.current.data).toEqual({ donorCount: 1 });
+    await wait(50);
+    expect(getRequests()).toHaveLength(1);
+  });
+
+  it("shares its summary with useGetSummaryQueryData, with one request", async () => {
+    fetchMock.mockResponse(responseBody(1));
+
+    const { result } = renderHook(
+      () => {
+        useQuery(API_PATH, entityListType);
+        return useGetSummaryQueryData(API_PATH, entityListType);
+      },
+      {
+        wrapper: makeWrapper(),
+      },
+    );
+
+    await waitFor(() => expect(result.current).toEqual({ donorCount: 1 }));
+    expect(getRequests()).toHaveLength(1);
+  });
+
   it("throws a failed request to the error boundary as a DataExplorerError", async () => {
     jest.spyOn(console, "error").mockImplementation(() => undefined);
     fetchMock.mockResponseOnce("", { status: 500 });
     const onError = jest.fn<(error: Error) => void>();
 
-    renderHook(() => useQuery(API_PATH), { wrapper: makeWrapper(onError) });
+    renderHook(() => useQuery(API_PATH, entityListType), {
+      wrapper: makeWrapper(onError),
+    });
 
     await waitFor(() => expect(onError).toHaveBeenCalled());
     const [error] = onError.mock.calls[0];
@@ -333,7 +462,7 @@ describe("useQuery", () => {
     onlineManager.setOnline(false);
 
     try {
-      const { result } = renderHook(() => useQuery(API_PATH), {
+      const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
         wrapper: makeWrapper(),
       });
 
@@ -354,7 +483,7 @@ describe("useQuery", () => {
     const onError = jest.fn<(error: Error) => void>();
     const queryClient = new QueryClient();
 
-    const { unmount } = renderHook(() => useQuery(API_PATH), {
+    const { unmount } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(onError, queryClient),
     });
     await waitFor(() => expect(onError).toHaveBeenCalled());
@@ -363,7 +492,7 @@ describe("useQuery", () => {
       expect(queryClient.getQueryCache().getAll()).toHaveLength(0),
     );
 
-    const { result } = renderHook(() => useQuery(API_PATH), {
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(jest.fn(), queryClient),
     });
 
@@ -378,7 +507,7 @@ describe("useQuery under an app query client whose defaults differ", () => {
     fetchMock.mockResponse("", { status: 500 });
     const onError = jest.fn<(error: Error) => void>();
 
-    renderHook(() => useQuery(API_PATH), {
+    renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(onError, makeAppQueryClient()),
     });
 
@@ -390,7 +519,7 @@ describe("useQuery under an app query client whose defaults differ", () => {
     fetchMock.mockResponse(responseBody(1));
 
     try {
-      const { result } = renderHook(() => useQuery(API_PATH), {
+      const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
         wrapper: makeWrapper(jest.fn(), makeAppQueryClient()),
       });
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -411,7 +540,7 @@ describe("useQuery under an app query client whose defaults differ", () => {
     fetchMock.mockResponse(responseBody(1));
 
     try {
-      const { result } = renderHook(() => useQuery(API_PATH), {
+      const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
         wrapper: makeWrapper(jest.fn(), makeAppQueryClient()),
       });
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -431,7 +560,7 @@ describe("useQuery under an app query client whose defaults differ", () => {
   it("doesn't request the summary again on the app's refetch interval", async () => {
     fetchMock.mockResponse(responseBody(1));
 
-    const { result } = renderHook(() => useQuery(API_PATH), {
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(jest.fn(), makeAppQueryClient()),
     });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -445,7 +574,7 @@ describe("useQuery under an app query client whose defaults differ", () => {
     onlineManager.setOnline(false);
 
     try {
-      const { result } = renderHook(() => useQuery(API_PATH), {
+      const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
         wrapper: makeWrapper(jest.fn(), makeAppQueryClient()),
       });
 
@@ -456,20 +585,21 @@ describe("useQuery under an app query client whose defaults differ", () => {
     }
   });
 
-  it("requests the summary again when it is shown again while still in use", async () => {
+  it("doesn't request a cached summary again when it is shown again", async () => {
     fetchMock.mockResponse(responseBody(1));
     const queryClient = makeAppQueryClient();
 
-    const { result } = renderHook(() => useQuery(API_PATH), {
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(jest.fn(), queryClient),
     });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    renderHook(() => useQuery(API_PATH), {
+    renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(jest.fn(), queryClient),
     });
 
-    await waitFor(() => expect(getRequests()).toHaveLength(2));
+    await wait(50);
+    expect(getRequests()).toHaveLength(1);
   });
 
   it("requests a failed summary again when it is next used", async () => {
@@ -479,7 +609,7 @@ describe("useQuery under an app query client whose defaults differ", () => {
     const onError = jest.fn<(error: Error) => void>();
     const queryClient = makeAppQueryClient();
 
-    const { unmount } = renderHook(() => useQuery(API_PATH), {
+    const { unmount } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(onError, queryClient),
     });
     await waitFor(() => expect(onError).toHaveBeenCalled());
@@ -488,7 +618,7 @@ describe("useQuery under an app query client whose defaults differ", () => {
       expect(queryClient.getQueryCache().getAll()).toHaveLength(0),
     );
 
-    const { result } = renderHook(() => useQuery(API_PATH), {
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
       wrapper: makeWrapper(jest.fn(), queryClient),
     });
 

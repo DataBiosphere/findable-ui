@@ -12,6 +12,7 @@ import type { SummaryProps } from "./types";
  * @typeParam R - The app's summary response type, which `mapResponse` maps.
  * @param props - Component props.
  * @param props.apiPath - Path of the summary endpoint, e.g. `index/summary`.
+ * @param props.entityListType - Entity list type of the entity whose slot holds the summary; the summary is for its filters.
  * @param props.className - Class name applied to the summary grid.
  * @param props.mapResponse - Maps the summary response to the [count, label] pairs to render.
  * @returns The summary, or null until the first summary response arrives.
@@ -19,9 +20,10 @@ import type { SummaryProps } from "./types";
 export const Summary = <R,>({
   apiPath,
   className,
+  entityListType,
   mapResponse,
 }: SummaryProps<R>): JSX.Element | null => {
-  const { data } = useQuery<R>(apiPath);
+  const { data } = useQuery<R>(apiPath, entityListType);
 
   if (!data) return null;
 

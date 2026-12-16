@@ -8,6 +8,7 @@ import type { EntityUIConfig, SiteConfig } from "../src/config/entities";
 import { TEST_IDS } from "../src/tests/testIds";
 import { createAppTheme } from "../src/theme/theme";
 import { mockGlobalFetch } from "./utils/fetchMock";
+import { buildSummaryExploreState } from "./utils/summaryExploreState";
 
 /**
  * The test's summary response type.
@@ -44,7 +45,7 @@ jest.unstable_mockModule("../src/hooks/useConfig", () => ({
 jest.unstable_mockModule("../src/hooks/useExploreState", () => ({
   useExploreState: jest.fn(() => ({
     exploreDispatch: jest.fn(),
-    exploreState: { filterState: [] },
+    exploreState: buildSummaryExploreState({ projects: "biology" }, {}),
   })),
 }));
 
@@ -118,7 +119,11 @@ describe("Summary", () => {
     ui = {
       slots: {
         summarySlot: (
-          <Summary apiPath="index/summary" mapResponse={mapResponse} />
+          <Summary
+            apiPath="index/summary"
+            entityListType="projects"
+            mapResponse={mapResponse}
+          />
         ),
       },
     };

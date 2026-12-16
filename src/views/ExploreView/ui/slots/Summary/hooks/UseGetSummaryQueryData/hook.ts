@@ -1,33 +1,35 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useState, useSyncExternalStore } from "react";
+import {
+  type DefaultError,
+  keepPreviousData,
+  skipToken,
+  useQuery,
+} from "@tanstack/react-query";
+import { QUERY_OPTIONS } from "../../query/constants";
+import type { QueryKey } from "../../query/types";
 import { useQueryKey } from "../../query/useQueryKey";
 
 /**
- * Returns the summary that the summary slot's `Summary` fetched from the given path for the current catalog, filters
- * and signed-in state,
- * read from the app's query client, and re-renders when it arrives or changes. Makes no request and doesn't observe the
- * summary query, so only `Summary` sets the query's settings. While the next summary loads, for example after a filter
- * change, returns the previous summary, as the summary bar keeps showing the previous counts. Returns undefined until
- * the first summary arrives, and on a page that doesn't place `Summary`. Needs the app's QueryClientProvider. For components
- * other than the summary bar, such as an app's table cell.
+ * Returns the cached summary that `Summary` fetched from the given path for the given entity's filters, the catalog and
+ * the signed-in state, and re-renders when it arrives or changes. Reads the cache only: its `queryFn` is `skipToken`,
+ * so it never requests the summary. While the next summary loads, e.g. after a filter change, returns the previous
+ * summary, as the summary bar keeps showing the previous counts. Returns undefined until a summary for the key is
+ * cached, e.g. on a page that doesn't place `Summary`. Needs the app's QueryClientProvider. For components other than
+ * the summary bar, such as an app's table cell.
  * @typeParam R - The app's summary response type; the cached response is not checked against it.
  * @param apiPath - Path of the summary endpoint, as passed to `Summary`, e.g. `index/summary`.
+ * @param entityListType - Entity list type, as passed to `Summary`.
  * @returns The cached summary response, or undefined.
  */
-export const useGetSummaryQueryData = <R>(apiPath: string): R | undefined => {
-  const queryClient = useQueryClient();
-  const queryKey = useQueryKey(apiPath);
-  const subscribe = useCallback(
-    (onStoreChange: () => void): (() => void) =>
-      queryClient.getQueryCache().subscribe(onStoreChange),
-    [queryClient],
-  );
-  const getSnapshot = (): R | undefined =>
-    queryClient.getQueryData<R>(queryKey);
-  // The same snapshot on the server: React throws while rendering on the server without one.
-  const data = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
-  // The last summary that arrived, returned while the next one loads.
-  const [previous, setPrevious] = useState<R | undefined>(data);
-  if (data !== undefined && data !== previous) setPrevious(data);
-  return data ?? previous;
+export const useGetSummaryQueryData = <R>(
+  apiPath: string,
+  entityListType: string,
+): R | undefined => {
+  const queryKey = useQueryKey(apiPath, entityListType);
+  const { data } = useQuery<R, DefaultError, R, QueryKey>({
+    ...QUERY_OPTIONS,
+    placeholderData: keepPreviousData,
+    queryFn: skipToken,
+    queryKey,
+  });
+  return data;
 };

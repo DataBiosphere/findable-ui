@@ -1,11 +1,12 @@
 import { jest } from "@jest/globals";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, renderHook } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import fetchMock from "jest-fetch-mock";
 import { type JSX, type ReactNode } from "react";
 import { renderToString } from "react-dom/server.node";
 import type { ExploreState } from "../src/providers/exploreState";
 import { getRequests, mockGlobalFetch } from "./utils/fetchMock";
+import { buildSummaryExploreState } from "./utils/summaryExploreState";
 
 /**
  * The test's summary response type.
@@ -28,7 +29,10 @@ jest.unstable_mockModule("../src/hooks/authentication/token/useToken", () => ({
 jest.unstable_mockModule("../src/hooks/useExploreState", () => ({
   useExploreState: jest.fn(() => ({
     exploreDispatch: jest.fn(),
-    exploreState: { filterState },
+    exploreState: buildSummaryExploreState(
+      { files: "files", projects: "biology" },
+      { biology: filterState, files: [] },
+    ),
   })),
 }));
 
@@ -69,11 +73,11 @@ beforeEach(() => {
 });
 
 describe("useGetSummaryQueryData", () => {
-  it("makes no request and doesn't observe the summary query", async () => {
+  it("makes no request when no summary is cached", async () => {
     const queryClient = new QueryClient();
 
     const { result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH),
+      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -82,16 +86,13 @@ describe("useGetSummaryQueryData", () => {
 
     expect(result.current).toBeUndefined();
     expect(getRequests()).toHaveLength(0);
-    expect(
-      queryClient.getQueryCache().find({ queryKey: summaryKey(filterState) }),
-    ).toBeUndefined();
   });
 
-  it("returns the cached summary, and re-renders when it changes", () => {
+  it("returns the cached summary, and re-renders when it changes", async () => {
     const queryClient = new QueryClient();
 
     const { result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH),
+      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -101,12 +102,12 @@ describe("useGetSummaryQueryData", () => {
     act(() => {
       queryClient.setQueryData(summaryKey(filterState), SUMMARY);
     });
-    expect(result.current).toEqual(SUMMARY);
+    await waitFor(() => expect(result.current).toEqual(SUMMARY));
 
     act(() => {
       queryClient.setQueryData(summaryKey(filterState), { donorCount: 2 });
     });
-    expect(result.current).toEqual({ donorCount: 2 });
+    await waitFor(() => expect(result.current).toEqual({ donorCount: 2 }));
     expect(getRequests()).toHaveLength(0);
   });
 
@@ -116,7 +117,7 @@ describe("useGetSummaryQueryData", () => {
     filterState = [{ categoryKey: "organ", value: ["brain"] }];
 
     const { result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH),
+      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -125,12 +126,12 @@ describe("useGetSummaryQueryData", () => {
     expect(result.current).toBeUndefined();
   });
 
-  it("returns the previous summary while the summary for new filters loads", () => {
+  it("returns the previous summary while the summary for new filters loads", async () => {
     const queryClient = new QueryClient();
     queryClient.setQueryData(summaryKey([]), SUMMARY);
 
     const { rerender, result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH),
+      () => useGetSummaryQueryData<TestSummaryResponse>(API_PATH, "projects"),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -145,7 +146,7 @@ describe("useGetSummaryQueryData", () => {
     act(() => {
       queryClient.setQueryData(summaryKey(brainFilters), { donorCount: 2 });
     });
-    expect(result.current).toEqual({ donorCount: 2 });
+    await waitFor(() => expect(result.current).toEqual({ donorCount: 2 }));
     expect(getRequests()).toHaveLength(0);
   });
 
@@ -154,7 +155,11 @@ describe("useGetSummaryQueryData", () => {
     queryClient.setQueryData(summaryKey(filterState), SUMMARY);
 
     const { result } = renderHook(
-      () => useGetSummaryQueryData<TestSummaryResponse>("other/summary"),
+      () =>
+        useGetSummaryQueryData<TestSummaryResponse>(
+          "other/summary",
+          "projects",
+        ),
       {
         wrapper: makeWrapper(queryClient),
       },
@@ -172,7 +177,10 @@ describe("useGetSummaryQueryData", () => {
      * @returns The donor count.
      */
     function DonorCount(): JSX.Element {
-      const summary = useGetSummaryQueryData<TestSummaryResponse>(API_PATH);
+      const summary = useGetSummaryQueryData<TestSummaryResponse>(
+        API_PATH,
+        "projects",
+      );
       return <span>{summary?.donorCount}</span>;
     }
 

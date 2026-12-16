@@ -6,5 +6,6 @@ import type { BaseComponentProps } from "../../../../../components/types";
  */
 export interface SummaryProps<R> extends BaseComponentProps {
   apiPath: string;
+  entityListType: string;
   mapResponse: (response: R) => [string, string][];
 }
