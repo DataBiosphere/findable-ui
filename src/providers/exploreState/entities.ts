@@ -1,5 +1,6 @@
 import {
   ColumnSort,
+  ExpandedState,
   GroupingState,
   RowSelectionState,
   VisibilityState,
@@ -28,6 +29,7 @@ export interface EntityPageState {
   categoryGroupConfigKey: CategoryGroupConfigKey;
   columnVisibility: VisibilityState;
   enableRowSelection: boolean;
+  expanded: ExpandedState;
   grouping: GroupingState;
   rowDisclosure: RowDisclosureState;
   rowPreview: RowPreviewState;

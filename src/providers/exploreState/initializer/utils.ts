@@ -1,6 +1,7 @@
 import {
   ColumnFilter,
   ColumnSort,
+  ExpandedState,
   GroupingState,
   VisibilityState,
 } from "@tanstack/react-table";
@@ -228,6 +229,7 @@ function initEntityPageState(config: SiteConfig): EntityPageStateMapper {
         categoryGroupConfigKey: initCategoryGroupConfigKey(config, entity),
         columnVisibility: initColumnVisibility(entity),
         enableRowSelection: initEnableRowSelection(entity),
+        expanded: initExpanded(entity),
         grouping: initGrouping(entity),
         rowDisclosure: initRowDisclosure(entity),
         rowPreview: undefined,
@@ -303,6 +305,18 @@ function initEntityStateByCategoryGroupConfigKey(
     });
   }
   return entityStateByCategoryGroupConfigKey;
+}
+
+/**
+ * Returns the initial expanded rows for the specified entity list configuration: its configured initial state, or none.
+ * @param entityConfig - Entity list configuration.
+ * @returns initial expanded state.
+ */
+export function initExpanded(entityConfig: EntityConfig): ExpandedState {
+  const {
+    list: { tableOptions: { initialState: { expanded = {} } = {} } = {} },
+  } = entityConfig;
+  return expanded;
 }
 
 /**

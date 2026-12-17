@@ -22,10 +22,14 @@ import { useConfig } from "../hooks/useConfig";
 import { useURLFilterParams } from "../hooks/useURLFilterParams/hook";
 import { clearMetaAction } from "./exploreState/actions/clearMeta/action";
 import { ClearMetaAction } from "./exploreState/actions/clearMeta/types";
+import { resetExpandedAction } from "./exploreState/actions/resetExpanded/action";
+import { ResetExpandedAction } from "./exploreState/actions/resetExpanded/types";
 import { resetColumnVisibilityAction } from "./exploreState/actions/resetVisibility/action";
 import { ResetColumnVisibilityAction } from "./exploreState/actions/resetVisibility/types";
 import { stateToUrlAction } from "./exploreState/actions/stateToUrl/action";
 import { StateToUrlAction } from "./exploreState/actions/stateToUrl/types";
+import { updateExpandedAction } from "./exploreState/actions/updateExpanded/action";
+import { UpdateExpandedAction } from "./exploreState/actions/updateExpanded/types";
 import { updateFilterSortAction } from "./exploreState/actions/updateFilterSort/action";
 import { UpdateFilterSortAction } from "./exploreState/actions/updateFilterSort/types";
 import { updateGroupingAction } from "./exploreState/actions/updateGrouping/action";
@@ -220,6 +224,7 @@ export enum ExploreActionKind {
   PatchExploreResponse = "PATCH_EXPLORE_RESPONSE",
   ProcessExploreResponse = "PROCESS_EXPLORE_RESPONSE",
   ResetColumnVisibility = "RESET_COLUMN_VISIBILITY",
+  ResetExpanded = "RESET_EXPANDED",
   ResetExploreResponse = "RESET_EXPLORE_RESPONSE",
   ResetState = "RESET_STATE",
   SelectEntityType = "SELECT_ENTITY_TYPE",
@@ -227,6 +232,7 @@ export enum ExploreActionKind {
   UpdateColumnVisibility = "UPDATE_COLUMN_VISIBILITY",
   UpdateEntityFilters = "UPDATE_ENTITY_FILTERS",
   UpdateEntityViewAccess = "UPDATE_ENTITY_VIEW_ACCESS",
+  UpdateExpanded = "UPDATE_EXPANDED",
   UpdateFilter = "UPDATE_FILTER",
   UpdateFilterSort = "UPDATE_FILTER_SORT",
   UpdateGrouping = "UPDATE_GROUPING",
@@ -252,9 +258,11 @@ export type ExploreAction =
   | SelectEntityTypeAction
   | StateToUrlAction
   | ResetColumnVisibilityAction
+  | ResetExpandedAction
   | UpdateColumnVisibilityAction
   | UpdateEntityFiltersAction
   | UpdateEntityViewAccessAction
+  | UpdateExpandedAction
   | UpdateFilterAction
   | UpdateFilterSortAction
   | UpdateGroupingAction
@@ -607,6 +615,12 @@ function exploreReducer(
       return resetColumnVisibilityAction(state, config);
     }
     /**
+     * Reset expanded
+     **/
+    case ExploreActionKind.ResetExpanded: {
+      return resetExpandedAction(state, payload, config);
+    }
+    /**
      * Update entity filters.
      * Updates state for the given entity and entities with the same category group config key, prior to navigation to the entity.
      * Actions for the given entity and entities with the same category group config key:
@@ -705,6 +719,12 @@ function exploreReducer(
      */
     case ExploreActionKind.UpdateFilterSort: {
       return updateFilterSortAction(state, payload, config.filterSort?.compare);
+    }
+    /**
+     * Update expanded
+     **/
+    case ExploreActionKind.UpdateExpanded: {
+      return updateExpandedAction(state, payload);
     }
     /**
      * Update grouping

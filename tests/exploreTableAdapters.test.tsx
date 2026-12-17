@@ -30,6 +30,7 @@ const LIST_ITEMS: Row[] = [
   { id: "1", name: "a" },
   { id: "2", name: "b" },
 ];
+const EXPANDED = { "name:a": true };
 const OTHER_SORTING = [{ desc: true, id: "size" }];
 const SORTING = [{ desc: false, id: "name" }];
 
@@ -55,6 +56,7 @@ function createExploreState(state: Partial<ExploreState> = {}): ExploreState {
     entityPageState: {
       [ENTITY_LIST_TYPE]: {
         columnVisibility: {},
+        expanded: EXPANDED,
         grouping: [],
         rowDisclosure: { "1": true },
         rowSelection: {},
@@ -62,6 +64,7 @@ function createExploreState(state: Partial<ExploreState> = {}): ExploreState {
       },
       [OTHER_ENTITY_LIST_TYPE]: {
         columnVisibility: { size: false },
+        expanded: true,
         grouping: [],
         rowDisclosure: {},
         rowSelection: {},
@@ -159,6 +162,7 @@ describe("explore state table adapter", () => {
 
     expect(adapter.state).toEqual({
       columnVisibility: {},
+      expanded: EXPANDED,
       grouping: [],
       pagination: { pageIndex: 0, pageSize: 25 },
       rowDisclosure: { "1": true },
@@ -185,6 +189,7 @@ describe("explore state table adapter", () => {
 
     expect(result.current.adapter.state).toMatchObject({
       columnVisibility: { size: false },
+      expanded: true,
       grouping: [],
       rowDisclosure: {},
       sorting: OTHER_SORTING,
@@ -275,6 +280,23 @@ describe("explore state table adapter", () => {
     expect(exploreDispatch).toHaveBeenCalledWith({
       payload: undefined,
       type: ExploreActionKind.ResetColumnVisibility,
+    });
+  });
+
+  it("sends expanded row changes and resets to the explore state", () => {
+    const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
+    const expanded = { "name:b": true };
+
+    result.current.adapter.onExpandedChange?.(expanded);
+    result.current.adapter.onExpandedReset?.(true);
+
+    expect(exploreDispatch).toHaveBeenCalledWith({
+      payload: { updaterOrValue: expanded },
+      type: ExploreActionKind.UpdateExpanded,
+    });
+    expect(exploreDispatch).toHaveBeenCalledWith({
+      payload: { defaultState: true },
+      type: ExploreActionKind.ResetExpanded,
     });
   });
 
@@ -379,6 +401,7 @@ describe("entity list table in a client-side filtering mode", () => {
       entityPageState: {
         [ENTITY_LIST_TYPE]: {
           columnVisibility: {},
+          expanded: true,
           grouping: ["name"],
           rowSelection: {},
           sorting: SORTING,
@@ -386,7 +409,6 @@ describe("entity list table in a client-side filtering mode", () => {
       },
       filterState: [],
     } as unknown as Partial<ExploreState>);
-    initialState = { expanded: true };
     tableOptions = {
       getExpandedRowModel: getExpandedRowModel(),
       getGroupedRowModel: getGroupedRowModel(),
@@ -632,6 +654,38 @@ describe("entity list table on a switch to another entity", () => {
     expect(options.enableRowSelection).toBe(true);
     expect(options.getRowCanDisclose).toBeUndefined();
     expect(options.meta).toBeUndefined();
+  });
+
+  it("takes the explore state's expanded rows for the new entity", () => {
+    // Both entities are grouped by name: the first opens group "a", the other opens every group.
+    const grouped = {
+      getExpandedRowModel: getExpandedRowModel(),
+      getGroupedRowModel: getGroupedRowModel(),
+    };
+    exploreState = createExploreState({ filterState: [] });
+    for (const entity of Object.values(exploreState.entityPageState)) {
+      entity.grouping = ["name"];
+    }
+    tableOptions = grouped;
+    otherTableOptions = grouped;
+    const { rerender, result } = renderTable();
+    const { entityPageState } = exploreState;
+
+    exploreState = createExploreState({
+      entityPageState,
+      filterState: [],
+      tabValue: OTHER_ENTITY_LIST_TYPE,
+    });
+    rerender({ entityListType: OTHER_ENTITY_LIST_TYPE });
+
+    const { table } = result.current;
+    expect(table.getState().expanded).toBe(true);
+    expect(
+      table
+        .getRowModel()
+        .rows.filter((row) => row.getIsGrouped())
+        .map((row) => row.getIsExpanded()),
+    ).toEqual([true, true]);
   });
 
   it("takes the explore state's sorting for the new entity, and sends the explore state no change", () => {
