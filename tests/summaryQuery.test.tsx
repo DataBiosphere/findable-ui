@@ -369,30 +369,69 @@ describe("useQuery", () => {
 
   it("doesn't request the summary again on a switch to an entity with the same filters", async () => {
     fetchMock.mockResponse(responseBody(1));
-    const queryClient = new QueryClient();
 
-    const { unmount } = renderHook(() => useQuery(API_PATH, entityListType), {
-      wrapper: makeWrapper(jest.fn(), queryClient),
-    });
-    await waitFor(() => expect(getRequests()).toHaveLength(1));
-    await waitFor(() =>
-      expect(queryClient.getQueryCache().getAll()[0].state.status).toBe(
-        "success",
-      ),
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      { wrapper: makeWrapper() },
     );
-    // A tab switch mounts the entity list, and the summary with it, again.
-    unmount();
-    // Longer than a query with no cache time stays after its last observer goes.
-    await wait(50);
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    // A tab switch keeps the summary mounted, with the new entity.
     entityListType = "samples";
-
-    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
-      wrapper: makeWrapper(jest.fn(), queryClient),
-    });
+    rerender();
 
     expect(result.current.data).toEqual({ donorCount: 1 });
     await wait(50);
     expect(getRequests()).toHaveLength(1);
+  });
+
+  it("keeps the previous entity's counts while the next entity's summary loads", async () => {
+    const pending: Deferred[] = [];
+    fetchMock.mockResponse(
+      () => new Promise<string>((resolve) => pending.push({ resolve })),
+    );
+    filesFilterState = [{ categoryKey: "fileFormat", value: ["bam"] }];
+
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      { wrapper: makeWrapper() },
+    );
+    await waitFor(() => expect(pending).toHaveLength(1));
+    pending[0].resolve(responseBody(1));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 1 }));
+
+    entityListType = "files";
+    rerender();
+    await waitFor(() => expect(pending).toHaveLength(2));
+
+    expect(result.current.isPlaceholderData).toBe(true);
+    expect(result.current.data).toEqual({ donorCount: 1 });
+
+    pending[1].resolve(responseBody(2));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 2 }));
+  });
+
+  it("doesn't request an entity's summary again on a switch away and back", async () => {
+    fetchMock.mockResponses(responseBody(1), responseBody(2));
+    filesFilterState = [{ categoryKey: "fileFormat", value: ["bam"] }];
+
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      // The app's client keeps a query with nothing using it for no time; the summary keeps its own cache time.
+      { wrapper: makeWrapper(jest.fn(), makeAppQueryClient()) },
+    );
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 1 }));
+    entityListType = "files";
+    rerender();
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 2 }));
+    // Longer than a query with no cache time stays after nothing uses it.
+    await wait(50);
+
+    entityListType = "projects";
+    rerender();
+
+    expect(result.current.data).toEqual({ donorCount: 1 });
+    await wait(50);
+    expect(getRequests()).toHaveLength(2);
   });
 
   it("shares its summary with useGetSummaryQueryData, with one request", async () => {

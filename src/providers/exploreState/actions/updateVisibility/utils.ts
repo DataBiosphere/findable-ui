@@ -1,5 +1,8 @@
-import { Updater, VisibilityState } from "@tanstack/react-table";
-import { resolveUpdater } from "../../../../components/Table/options/updater";
+import {
+  functionalUpdate,
+  Updater,
+  VisibilityState,
+} from "@tanstack/react-table";
 import { ExploreState } from "../../../exploreState";
 
 /**
@@ -13,7 +16,7 @@ export function buildNextColumnVisibility(
   state: ExploreState,
   updaterOrValue: Updater<VisibilityState>,
 ): VisibilityState {
-  return resolveUpdater(updaterOrValue, getOldColumnVisibility(state));
+  return functionalUpdate(updaterOrValue, getOldColumnVisibility(state));
 }
 
 /**

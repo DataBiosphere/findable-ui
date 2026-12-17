@@ -22,13 +22,14 @@ import { removeFailedSummary } from "./utils";
  * doesn't change it, so the key (see `useQueryKey`) holds the catalog, the signed-in state and the filters, and
  * entities with the same filters share one summary. Between tabs, only the filters matter. The path is not in the key:
  * the summary and its readers are on the same page, and use one path.
- * - A tab switch mounts the entity list, and `Summary` with it, again. The summary stays cached after `Summary` unmounts,
- * and a cached summary is never requested again, so a tab switch to an entity with the same filters makes no request.
- * The counts change only when the catalog, the signed-in state or the filters do.
+ * - `Summary` stays mounted on a tab switch, and its key changes only when the filters do, so a tab switch to an entity
+ * with the same filters makes no request. A summary stays cached after the key moves on, and a cached summary is never
+ * requested again, so a switch back to an entity makes no request either. The counts change only when the catalog, the
+ * signed-in state or the filters do.
  * - The filters are the entity's own, read by `entityListType`, because explore state's copy for the selected tab still
  * holds the previous entity's filters for a render after a tab switch.
- * - While the next summary loads, e.g. after a filter change, the previous one is returned, so the summary bar keeps
- * showing the previous counts rather than going blank.
+ * - While the next summary loads, e.g. after a filter change or a tab switch, the previous one is returned, so the
+ * summary bar keeps showing the previous counts rather than going blank.
  * - An error is thrown to the error boundary once its request has settled (`throwOnError`). The failed summary is
  * removed when `Summary` unmounts: TanStack doesn't request a cached failure again under an error boundary, so the
  * error would otherwise show again with no request.

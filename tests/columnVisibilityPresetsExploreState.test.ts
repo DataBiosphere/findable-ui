@@ -1,5 +1,3 @@
-import { jest } from "@jest/globals";
-import { renderHook } from "@testing-library/react";
 import type { ColumnVisibilityPreset } from "../src/components/Table/features/ColumnVisibilityPresets/types";
 import type { SiteConfig } from "../src/config/entities";
 import type { ExploreState } from "../src/providers/exploreState";
@@ -13,11 +11,12 @@ const PRESETS: ColumnVisibilityPreset[] = [
 const CONFIG = {
   entities: [
     {
-      list: { tableOptions: { columnVisibilityPresets: PRESETS } },
+      list: { columns: [], tableOptions: { columnVisibilityPresets: PRESETS } },
       route: "files",
     },
     {
       list: {
+        columns: [],
         tableOptions: {
           initialState: { columnVisibility: { modality: false } },
         },
@@ -27,25 +26,6 @@ const CONFIG = {
   ],
 } as unknown as SiteConfig;
 
-let entityConfig: SiteConfig["entities"][number];
-
-jest.unstable_mockModule("../src/hooks/useConfig", () => ({
-  useConfig: jest.fn(() => ({ config: CONFIG, entityConfig })),
-}));
-for (const option of ["expanded", "grouping", "sorting", "visibility"]) {
-  jest.unstable_mockModule(
-    `../src/components/TableCreator/options/${option}/hook`,
-    () => ({
-      useExpandedOptions: jest.fn(() => ({})),
-      useGroupingOptions: jest.fn(() => ({})),
-      useSortingOptions: jest.fn(() => ({})),
-      useVisibilityOptions: jest.fn(() => ({})),
-    }),
-  );
-}
-
-const { useTableOptions } =
-  await import("../src/components/TableCreator/options/hook");
 const { resetColumnVisibilityAction } =
   await import("../src/providers/exploreState/actions/resetVisibility/action");
 const { COLUMN_IDENTIFIER } =
@@ -111,25 +91,5 @@ describe("resetColumnVisibilityAction", () => {
       ...SYSTEM_COLUMNS,
       modality: true,
     });
-  });
-});
-
-describe("useTableOptions", () => {
-  it("passes the entity's presets", () => {
-    entityConfig = CONFIG.entities[0];
-
-    const { result } = renderHook(() => useTableOptions());
-
-    expect(result.current.columnVisibilityPresets).toBe(PRESETS);
-  });
-
-  // The index table is reused across entities and TanStack merges options, so a missing key would keep the previous
-  // entity's presets.
-  it("passes an explicit undefined for an entity without presets", () => {
-    entityConfig = CONFIG.entities[1];
-
-    const { result } = renderHook(() => useTableOptions());
-
-    expect(result.current).toHaveProperty("columnVisibilityPresets", undefined);
   });
 });

@@ -506,7 +506,7 @@ describe("table options merged across entities", () => {
   };
 
   // The index table is one TanStack table reused across entities, and TanStack merges each render's options into the
-  // previous ones; useTableOptions passes columnVisibilityPresets explicitly so an entity without presets clears them.
+  // previous ones; the strategy options set columnVisibilityPresets to undefined so an entity without presets clears them.
   it("keeps the previous presets when the next options leave the key out, and clears them when it is undefined", () => {
     const { rerender, result } = renderHook(
       (options: { columnVisibilityPresets?: ColumnVisibilityPreset[] }) =>

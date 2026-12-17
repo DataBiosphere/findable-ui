@@ -1,57 +1,45 @@
 import type { RowData } from "@tanstack/react-table";
-import { useEffect } from "react";
-import { useTableOptions } from "../../../../../../../components/TableCreator/options/hook";
+import { useMemo } from "react";
 import { useExploreState } from "../../../../../../../hooks/useExploreState";
-import { ExploreActionKind } from "../../../../../../../providers/exploreState";
+import { useEntities } from "../../../../../hooks/UseEntities/hook";
 import { useAdapter as useStateAdapter } from "../../../state/adapter/useAdapter";
-import type { EntityListTable } from "../../../types";
-import { useTable } from "../table/useTable";
-import { buildExploreResponse, getColumnFilters } from "./utils";
+import type { StrategyAdapter } from "../../../types";
+import { buildColumnDefs, getData, getInitialState } from "../../utils";
+import { getTableOptions } from "../tableOptions/utils";
 
 /**
- * Builds the entity list table of the client-side filter strategies, from the explore state and the current entity's
- * table options; the entity's table options take precedence. The table filters its own rows: it takes its column
- * filters from the explore state, and sends the explore state its rows, row count and filter categories.
+ * Returns the table options of the client-side filter strategies for the current entity: its columns and row identifier,
+ * the explore state's rows and handlers, the entity's configured table options and initial state, then the explore
+ * state's page count and table state.
  * @typeParam T - Entity type.
  * @param entityListType - Entity list type of the explore page.
- * @returns The entity list table.
+ * @returns The strategy's table options.
  */
 export const useAdapter = <T extends RowData>(
   entityListType: string,
-): EntityListTable<T> => {
-  const { exploreDispatch, exploreState } = useExploreState();
-  const { filterState, listItems, tabValue } = exploreState;
+): StrategyAdapter<T> => {
+  const { exploreState } = useExploreState();
+  const { listItems, paginationState, tabValue } = exploreState;
+  const { getId: getRowId, list } = useEntities<T>(entityListType);
+  const { columns: columnsConfig, tableOptions } = list;
   const { adapter } = useStateAdapter<T>(entityListType);
-  const tableOptions = useTableOptions<T>();
+  const { state, ...handlers } = adapter;
 
-  const table = useTable<T>({ ...adapter, ...tableOptions });
+  const columns = useMemo(
+    () => buildColumnDefs<T>(columnsConfig),
+    [columnsConfig],
+  );
 
-  const allColumns = table.getAllColumns();
-  const { columnFilters } = table.getState();
-  const { rows } = table.getRowModel();
-
-  // Sets the table's column filters from the explore state's filters.
-  useEffect(() => {
-    table.setColumnFilters(getColumnFilters(filterState));
-  }, [filterState, table]);
-
-  // Sends the table's rows, row count and filter categories to the explore state, for the current tab only.
-  useEffect(() => {
-    if (entityListType !== tabValue) return;
-    if (!listItems || listItems.length === 0) return;
-    exploreDispatch({
-      payload: buildExploreResponse(allColumns, columnFilters, listItems, rows),
-      type: ExploreActionKind.ProcessExploreResponse,
-    });
-  }, [
-    allColumns,
-    columnFilters,
-    entityListType,
-    exploreDispatch,
-    listItems,
-    rows,
-    tabValue,
-  ]);
-
-  return { table };
+  return {
+    tableOptions: getTableOptions<T>({
+      columns,
+      data: getData<T>(entityListType, listItems, tabValue),
+      getRowId,
+      ...handlers,
+      ...tableOptions,
+      initialState: getInitialState<T>(tableOptions),
+      pageCount: paginationState.rows,
+      state,
+    }),
+  };
 };

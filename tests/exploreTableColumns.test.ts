@@ -1,7 +1,7 @@
 import { COLUMN_IDENTIFIER } from "../src/components/Table/common/columnIdentifier";
 import { sortingFn } from "../src/components/Table/common/utils";
 import type { ColumnConfig } from "../src/config/entities";
-import { buildColumnDefs } from "../src/views/ExploreView/entityList/table/state/adapter/utils";
+import { buildColumnDefs } from "../src/views/ExploreView/entityList/table/strategies/utils";
 
 interface Row {
   count: number;
