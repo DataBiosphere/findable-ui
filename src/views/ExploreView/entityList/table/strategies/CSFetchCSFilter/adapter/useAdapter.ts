@@ -4,12 +4,12 @@ import { useExploreState } from "../../../../../../../hooks/useExploreState";
 import { useEntities } from "../../../../../hooks/UseEntities/hook";
 import { useAdapter as useStateAdapter } from "../../../state/adapter/useAdapter";
 import type { StrategyAdapter } from "../../../types";
-import { buildColumnDefs, getData, getInitialState } from "../../utils";
+import { buildColumnDefs, getData } from "../../utils";
 import { getTableOptions } from "../tableOptions/utils";
 
 /**
  * Returns the table options of the client-side filter strategies for the current entity: its columns and row identifier,
- * the explore state's rows and handlers, the entity's configured table options and initial state, then the explore
+ * the explore state's rows and handlers, the entity's configured table options, then the explore
  * state's page count and table state.
  * @typeParam T - Entity type.
  * @param entityListType - Entity list type of the explore page.
@@ -37,7 +37,6 @@ export const useAdapter = <T extends RowData>(
       getRowId,
       ...handlers,
       ...tableOptions,
-      initialState: getInitialState<T>(tableOptions),
       pageCount: paginationState.rows,
       state,
     }),

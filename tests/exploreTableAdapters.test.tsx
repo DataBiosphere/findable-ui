@@ -12,6 +12,7 @@ import {
   EVENT_PARAM,
   SORT_DIRECTION,
 } from "../src/common/analytics/entities";
+import { handleResetVisibilityState } from "../src/components/Table/components/TableFeatures/ColumnVisibility/utils";
 import type { EntityConfig } from "../src/config/entities";
 import type { ExploreMode } from "../src/hooks/useExploreMode/types";
 import { EXPLORE_MODE } from "../src/hooks/useExploreMode/types";
@@ -617,5 +618,38 @@ describe("entity list table on a switch to another entity", () => {
       payload: OTHER_SORTING,
       type: ExploreActionKind.UpdateSorting,
     });
+  });
+});
+
+describe("entity list table's initial state", () => {
+  it("passes the entity's configured initial state to the table unchanged", () => {
+    initialState = { columnVisibility: { name: false }, sorting: SORTING };
+
+    const { result } = renderTable();
+
+    expect(result.current.table.options.initialState).toBe(initialState);
+  });
+
+  it("resets column visibility through the explore state, before and after a switch to another entity", () => {
+    initialState = { columnVisibility: { name: false } };
+    const { rerender, result } = renderTable();
+    const reset = {
+      payload: undefined,
+      type: ExploreActionKind.ResetColumnVisibility,
+    };
+
+    exploreDispatch.mockClear();
+    act(() => handleResetVisibilityState(result.current.table));
+    expect(exploreDispatch).toHaveBeenCalledWith(reset);
+
+    exploreState = createExploreState({ tabValue: OTHER_ENTITY_LIST_TYPE });
+    initialState = { columnVisibility: { name: true } };
+    rerender({ entityListType: OTHER_ENTITY_LIST_TYPE });
+    exploreDispatch.mockClear();
+    act(() => handleResetVisibilityState(result.current.table));
+
+    // The explore state resets the current entity's column visibility; the table never sets it itself.
+    expect(exploreDispatch).toHaveBeenCalledTimes(1);
+    expect(exploreDispatch).toHaveBeenCalledWith(reset);
   });
 });
