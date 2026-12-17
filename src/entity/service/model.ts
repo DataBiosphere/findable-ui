@@ -1,10 +1,8 @@
 import {
   AzulEntitiesResponse,
   AzulListParams,
-  AzulSummaryResponse,
 } from "../../apis/azul/common/entities";
 import { DataSourceConfig, EntityMapper } from "../../config/entities";
-import { FilterState } from "../../hooks/useCategoryFilter";
 
 /**
  * Object that has all necessary functions to fetch data to fill listing and detail pages
@@ -48,12 +46,6 @@ export interface EntityService {
     swallow404?: boolean,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- This type can't be known before hand
   ) => Promise<any>;
-
-  fetchSummary: (
-    filterState: FilterState,
-    catalog: string | undefined,
-    accessToken: string | undefined,
-  ) => Promise<AzulSummaryResponse>;
 }
 
 /**

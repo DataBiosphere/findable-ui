@@ -10,9 +10,6 @@ import {
   AzulListParams,
   AzulSummaryResponse,
 } from "../../apis/azul/common/entities";
-import { transformFilters } from "../../apis/azul/common/filterTransformer";
-import { getConfig } from "../../config/config";
-import { FilterState } from "../../hooks/useCategoryFilter";
 import {
   getDefaultDetailParams,
   getDefaultListParams,
@@ -152,45 +149,6 @@ export const fetchEntityDetail = async (
         throw error;
       }
     });
-};
-
-/**
- * Request to a single summary object that doesn't need id
- * @param filterState - Selected filters.
- * @param catalog - Catalog.
- * @param accessToken - Auth token.
- * @returns @see SummaryResponse
- */
-export const fetchSummary = async (
-  filterState: FilterState,
-  catalog: string | undefined,
-  accessToken: string | undefined,
-): Promise<AzulSummaryResponse> => {
-  const { summaryConfig } = getConfig();
-
-  if (!summaryConfig) {
-    throw new Error("Summary not configured!");
-  }
-
-  const apiPath = summaryConfig.apiPath;
-
-  // Build filter query params, if any
-  let summaryParams;
-  const filtersParam = transformFilters(filterState);
-  const catalogParam = catalog ? { [AZUL_PARAM.CATALOG]: catalog } : undefined;
-  if (filtersParam) {
-    summaryParams = {
-      ...catalogParam,
-      [AZUL_PARAM.FILTERS]: filtersParam,
-    };
-  }
-
-  const options = getKyRequestOptions(accessToken);
-  const res = await fetchApi<AzulSummaryResponse>(
-    `${apiPath}?${convertUrlParams({ ...summaryParams })}`,
-    options,
-  );
-  return await res.json();
 };
 
 /**

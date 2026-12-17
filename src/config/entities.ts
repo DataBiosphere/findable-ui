@@ -11,7 +11,6 @@ import {
 } from "@tanstack/react-table";
 import { KyInstance } from "ky";
 import { JSX, JSXElementConstructor, ReactNode } from "react";
-import { AzulSummaryResponse } from "../apis/azul/common/entities";
 import { AuthState } from "../auth/types/auth";
 import { UserProfile } from "../auth/types/authentication";
 import { ProviderId } from "../auth/types/common";
@@ -212,11 +211,11 @@ export type EntityMapper<T, I> = (input: I) => T;
 export interface EntityUIConfig {
   actionButton?: ReactNode; // Action button.
   enableExportButton?: boolean; // Flag to show/hide the export button.
-  enableSummary?: boolean; // Flag to show/hide the summary.
   enableTabs?: boolean; // Flag to show/hide the tabs.
   slots?: {
     entityListSlot?: ComponentsConfig; // Slot above the entity list.
     entityViewSlot?: ComponentsConfig; // Slot above the entity view (e.g. top of the page).
+    summarySlot?: ReactNode; // Slot beside the entity list's buttons, e.g. the summary.
   };
   title?: ReactNode; // Title component (optional).
 }
@@ -442,7 +441,6 @@ export interface SiteConfig {
     header: HeaderProps;
   };
   redirectRootToPath: string;
-  summaryConfig?: SummaryConfig;
   systemStatus?: SystemStatusConfig;
   themeOptions?: ThemeOptions;
   trackingConfig?: TrackingConfig;
@@ -455,14 +453,6 @@ export const SORT_DIRECTION = {
   ASCENDING: false,
   DESCENDING: true,
 };
-
-/**
- * Interface to determine the summary components and endpoint placed above the entities list.
- */
-export interface SummaryConfig {
-  apiPath: string;
-  mapResponse: (response: AzulSummaryResponse) => [string, string][];
-}
 
 /**
  * System status bind response function.
