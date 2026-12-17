@@ -41,6 +41,7 @@ export function getTableOptions<T extends RowData>({
     data,
     getCoreRowModel: getCoreRowModel(),
     getRowId,
+    initialState: undefined,
     meta: undefined,
     ...COLUMN_FILTERS_OPTIONS,
     ...COLUMN_VISIBILITY_PRESETS_OPTIONS,

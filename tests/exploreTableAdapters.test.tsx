@@ -37,8 +37,13 @@ const exploreDispatch = jest.fn();
 const track = jest.fn();
 let exploreMode: ExploreMode;
 let exploreState: ExploreState;
+// The first entity's initial state and table options.
 let initialState: InitialTableState;
 let tableOptions: Partial<TableOptions<Row>>;
+// The other entity's own initial state and table options, so a test catches a table that keeps reading the first
+// entity's config after a switch.
+let otherInitialState: InitialTableState | undefined;
+let otherTableOptions: Partial<TableOptions<Row>>;
 
 /**
  * Creates explore state on the datasets tab, filtered to the name "a".
@@ -74,11 +79,19 @@ jest.unstable_mockModule("../src/common/analytics/analytics", () => ({
   track,
 }));
 /**
- * Creates an entity's config, with the current initial state and table options.
+ * Creates an entity's config, with that entity's initial state and table options.
  * @param route - Entity list type.
  * @returns Entity config.
  */
 function createEntityConfig(route: string): EntityConfig<Row> {
+  const options = {
+    [ENTITY_LIST_TYPE]: { initialState, ...tableOptions },
+    // An entity without an initial state leaves the key out, as an app's config does.
+    [OTHER_ENTITY_LIST_TYPE]:
+      otherInitialState === undefined
+        ? otherTableOptions
+        : { initialState: otherInitialState, ...otherTableOptions },
+  }[route];
   return {
     exploreMode,
     getId: (row: Row): string => row.id,
@@ -86,7 +99,7 @@ function createEntityConfig(route: string): EntityConfig<Row> {
       columns: [
         { componentConfig: {}, header: "Name", id: "name", width: "auto" },
       ],
-      tableOptions: { initialState, ...tableOptions },
+      tableOptions: options,
     },
     route,
   } as unknown as EntityConfig<Row>;
@@ -132,6 +145,8 @@ beforeEach(() => {
   exploreMode = EXPLORE_MODE.CS_FETCH_CS_FILTERING;
   exploreState = createExploreState();
   initialState = {};
+  otherInitialState = {};
+  otherTableOptions = {};
   tableOptions = {};
 });
 
@@ -537,7 +552,7 @@ describe("entity list table on a switch to another entity", () => {
     nextInitialState: InitialTableState,
   ): void {
     exploreState = createExploreState({ tabValue: OTHER_ENTITY_LIST_TYPE });
-    initialState = nextInitialState;
+    otherInitialState = nextInitialState;
     rerender({ entityListType: OTHER_ENTITY_LIST_TYPE });
   }
 
@@ -559,7 +574,7 @@ describe("entity list table on a switch to another entity", () => {
       filterState,
       tabValue: OTHER_ENTITY_LIST_TYPE,
     });
-    initialState = { columnFilters: [] };
+    otherInitialState = { columnFilters: [] };
     rerender({ entityListType: OTHER_ENTITY_LIST_TYPE });
 
     // The table keeps the column filters it took from the explore state's filters, which haven't changed.
@@ -582,7 +597,6 @@ describe("entity list table on a switch to another entity", () => {
     const { rerender, result } = renderTable();
     expect(result.current.table.options.downloadFilename).toBe("datasets");
 
-    tableOptions = {};
     switchEntity(rerender, {});
 
     const { options } = result.current.table;
@@ -604,6 +618,22 @@ describe("entity list table on a switch to another entity", () => {
     expect(exploreDispatch).not.toHaveBeenCalledWith(
       expect.objectContaining({ type: ExploreActionKind.UpdateSorting }),
     );
+  });
+
+  it("gives a reset TanStack's default after a switch to an entity without an initial state", () => {
+    initialState = { sorting: SORTING };
+    const { rerender, result } = renderTable();
+
+    exploreState = createExploreState({ tabValue: OTHER_ENTITY_LIST_TYPE });
+    otherInitialState = undefined;
+    rerender({ entityListType: OTHER_ENTITY_LIST_TYPE });
+    exploreDispatch.mockClear();
+    act(() => result.current.table.resetSorting());
+
+    expect(exploreDispatch).toHaveBeenCalledWith({
+      payload: [],
+      type: ExploreActionKind.UpdateSorting,
+    });
   });
 
   it("gives the new entity's initial state to a reset after the switch", () => {
@@ -643,7 +673,7 @@ describe("entity list table's initial state", () => {
     expect(exploreDispatch).toHaveBeenCalledWith(reset);
 
     exploreState = createExploreState({ tabValue: OTHER_ENTITY_LIST_TYPE });
-    initialState = { columnVisibility: { name: true } };
+    otherInitialState = { columnVisibility: { name: true } };
     rerender({ entityListType: OTHER_ENTITY_LIST_TYPE });
     exploreDispatch.mockClear();
     act(() => handleResetVisibilityState(result.current.table));
