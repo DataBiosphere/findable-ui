@@ -1,23 +1,4 @@
-import { Row, RowData, Table } from "@tanstack/react-table";
-
-/**
- * Resets the expanded rows of the table.
- * - When the table has an `onExpandedReset` option, it is called instead, e.g. to reset explore state's expanded rows for
- * every entity.
- * - Otherwise, the table's expanded rows are reset, as TanStack's `resetExpanded` does.
- * @param table - Table.
- * @param defaultState - When true, resets to no expanded rows; otherwise to the initial expanded rows.
- */
-export function handleResetExpanded<T extends RowData>(
-  table: Table<T>,
-  defaultState?: boolean,
-): void {
-  if (table.options.onExpandedReset) {
-    table.options.onExpandedReset(defaultState);
-    return;
-  }
-  table.resetExpanded(defaultState);
-}
+import { Row, RowData } from "@tanstack/react-table";
 
 /**
  * Handles toggling the expanded state of a row.

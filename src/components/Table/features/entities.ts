@@ -1,6 +1,5 @@
 import { RowData } from "@tanstack/react-table";
 import type { ColumnVisibilityResetOptions } from "../components/TableFeatures/ColumnVisibility/types";
-import type { ExpandedResetOptions } from "../components/TableFeatures/RowExpanding/types";
 import type {
   ColumnVisibilityPresetsInstance,
   ColumnVisibilityPresetsOptions,
@@ -51,7 +50,6 @@ export interface CustomFeatureOptions<T extends RowData>
   extends
     ColumnVisibilityPresetsOptions,
     ColumnVisibilityResetOptions,
-    ExpandedResetOptions,
     TableDownloadOptions<T>,
     RowDisclosureOptions<T>,
     RowPositionOptions,

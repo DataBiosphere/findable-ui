@@ -8,7 +8,7 @@ import {
   Updater,
   VisibilityState,
 } from "@tanstack/react-table";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { track } from "../../../../../../common/analytics/analytics";
 import {
   EVENT_NAME,
@@ -18,6 +18,10 @@ import {
 import { getTableStatePagination } from "../../../../../../components/Table/common/utils";
 import type { RowDisclosureState } from "../../../../../../components/Table/features/RowDisclosure/types";
 import type { RowPreviewState } from "../../../../../../components/Table/features/RowPreview/entities";
+import {
+  BREAKPOINT_FN_NAME,
+  useBreakpointHelper,
+} from "../../../../../../hooks/useBreakpointHelper";
 import { useExploreState } from "../../../../../../hooks/useExploreState";
 import { ExploreActionKind } from "../../../../../../providers/exploreState";
 import { resetExpanded } from "../../../../../../providers/exploreState/actions/resetExpanded/dispatch";
@@ -30,8 +34,9 @@ import type { UseAdapter } from "./types";
 
 /**
  * Explore state adapter for an entity list table: supplies the page's entity list's table state, and sends column visibility, expanded rows, grouping, row disclosure, row preview, row selection and sorting changes, and column
- * visibility and expanded row resets, to the explore state. A column visibility reset restores the current entity's
- * initial column visibility in the explore state; an expanded row reset resets every entity's expanded rows.
+ * visibility resets, to the explore state. A column visibility reset restores the current entity's initial column
+ * visibility in the explore state. When the layout changes between mobile cards and desktop rows, every entity's
+ * expanded rows reset: all collapsed on mobile, each entity's initial expanded rows on desktop.
  * @param entityListType - Entity list type of the explore page.
  * @returns Explore state table options.
  */
@@ -52,6 +57,13 @@ export const useAdapter = <T extends RowData>(
   } = entityPageState[entityListType];
   const { currentPage, pageSize } = paginationState;
 
+  const bpDownSm = useBreakpointHelper(BREAKPOINT_FN_NAME.DOWN, "sm");
+
+  // Resets every entity's expanded rows when the layout changes, and on load: the mobile cards start collapsed.
+  useEffect(() => {
+    exploreDispatch(resetExpanded({ defaultState: bpDownSm }));
+  }, [bpDownSm, exploreDispatch]);
+
   const pagination = useMemo(
     () => getTableStatePagination(currentPage - 1, pageSize),
     [currentPage, pageSize],
@@ -71,12 +83,6 @@ export const useAdapter = <T extends RowData>(
   const onExpandedChange = useCallback(
     (updaterOrValue: Updater<ExpandedState>): void =>
       exploreDispatch(updateExpanded({ updaterOrValue })),
-    [exploreDispatch],
-  );
-
-  const onExpandedReset = useCallback(
-    (defaultState?: boolean): void =>
-      exploreDispatch(resetExpanded({ defaultState })),
     [exploreDispatch],
   );
 
@@ -136,7 +142,6 @@ export const useAdapter = <T extends RowData>(
       onColumnVisibilityChange,
       onColumnVisibilityReset,
       onExpandedChange,
-      onExpandedReset,
       onGroupingChange,
       onRowDisclosureChange,
       onRowPreviewChange,

@@ -9,7 +9,6 @@ export type StateAdapterOptions<T extends RowData> = Pick<
   | "onColumnVisibilityChange"
   | "onColumnVisibilityReset"
   | "onExpandedChange"
-  | "onExpandedReset"
   | "onGroupingChange"
   | "onRowDisclosureChange"
   | "onRowPreviewChange"

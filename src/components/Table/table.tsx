@@ -31,7 +31,6 @@ import {
 import { TableHead } from "./components/TableHead/tableHead";
 import { TablePagination } from "./components/TablePagination/tablePagination";
 import { TableToolbar } from "./components/TableToolbar/tableToolbar";
-import { useLayoutExpanded } from "./hooks/UseLayoutExpanded/hook";
 import { useStickyHeadColumns } from "./hooks/UseStickyHeadColumns/hook";
 import { useVirtualization } from "./hooks/UseVirtualization/hook";
 import { GridTable, StyledStickyHead, StyledTableScroll } from "./table.styles";
@@ -74,7 +73,6 @@ export const Table = <T extends RowData>({
   const rowDirection = bpDownSm
     ? ROW_DIRECTION.VERTICAL
     : ROW_DIRECTION.DEFAULT;
-  useLayoutExpanded(table, rowDirection);
   const { rows, scrollElementRef, virtualizer } = useVirtualization({
     pageScroll,
     rowDirection,
