@@ -1,5 +1,25 @@
 # Changelog
 
+## [67.0.0](https://github.com/DataBiosphere/findable-ui/compare/v66.0.0...v67.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* the cards open and close through `rowDisclosure` in place of `expanded`. A table that renders the cards without `ROW_DISCLOSURE` fails with an error. With `enableRowDisclosure` set to `false`, every card stays closed and its toggle is disabled. `useCollapsableRows` and `isCollapsableRowDisabled` are removed. An app that renders `TableBody` with its own table adds `ROW_DISCLOSURE` to that table's `_features`, and a cell that shows more when its row is expanded also checks `row.getIsDisclosed()`. See `docs/upgrade/67.md`.
+* `useTableOptions` and its option hooks, `CORE_OPTIONS`, `resolveUpdater` and the `TableCreator` `ROW_SELECTION_OPTIONS` are removed, and the expanded, grouping, sorting and visibility option constants move from `components/TableCreator/options` to `components/Table/featureOptions`. See `docs/upgrade/67.md`.
+* `ui.enableSummary`, `SiteConfig.summaryConfig`, `SummaryConfig`, `useSummary` and `EntityService.fetchSummary` are removed. An entity shows the summary by placing `<Summary apiPath="index/summary" mapResponse={...} />` in `ui.slots.summarySlot`, and the app renders a `QueryClientProvider`. `useEntityService` requires an entity list type, and `useFetchEntity` requires its detail view props. See `docs/upgrade/67.md`.
+
+### Features
+
+* keep whether each card is open in a `rowDisclosure` table state, not `expanded` ([#1454](https://github.com/DataBiosphere/findable-ui/issues/1454)) ([#1455](https://github.com/DataBiosphere/findable-ui/issues/1455)) ([eb6d457](https://github.com/DataBiosphere/findable-ui/commit/eb6d4578103e58e5935d3419e4507fea03467004))
+* move the summary to a `summarySlot` that fetches it with TanStack Query ([#1446](https://github.com/DataBiosphere/findable-ui/issues/1446)) ([8a5fdcc](https://github.com/DataBiosphere/findable-ui/commit/8a5fdcca94b20a6a43ce15eb6e12e84b2ac14f6d))
+
+
+### Bug Fixes
+
+* hold each entity's expanded rows in explore state, so they don't carry over on a switch [#1151](https://github.com/DataBiosphere/findable-ui/issues/1151) ([#1453](https://github.com/DataBiosphere/findable-ui/issues/1453)) ([8709848](https://github.com/DataBiosphere/findable-ui/commit/87098486fcef1d38bcbf35c4b0ae489a4a6ab04b))
+* keep the explore view mounted on an entity switch, with one table that resets to the entity ([#1451](https://github.com/DataBiosphere/findable-ui/issues/1451)) ([999e56a](https://github.com/DataBiosphere/findable-ui/commit/999e56affd13c35ccbdf2df640bd8a5d22d80645))
+
 ## [66.0.0](https://github.com/DataBiosphere/findable-ui/compare/v65.0.0...v66.0.0) (2026-12-16)
 
 
