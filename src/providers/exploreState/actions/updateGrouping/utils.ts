@@ -1,5 +1,8 @@
-import { GroupingState, Updater } from "@tanstack/react-table";
-import { resolveUpdater } from "../../../../components/Table/options/updater";
+import {
+  functionalUpdate,
+  GroupingState,
+  Updater,
+} from "@tanstack/react-table";
 import { ExploreState } from "../../../exploreState";
 
 /**
@@ -13,7 +16,7 @@ export function buildNextGrouping(
   state: ExploreState,
   updaterOrValue: Updater<GroupingState>,
 ): GroupingState {
-  const grouping = resolveUpdater(updaterOrValue, getOldGrouping(state));
+  const grouping = functionalUpdate(updaterOrValue, getOldGrouping(state));
   if (grouping.length > 1) {
     // Explore state only supports single-column grouping.
     return grouping.slice(-1);

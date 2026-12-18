@@ -37,8 +37,8 @@ jest.unstable_mockModule("../src/hooks/useURLFilterParams/hook", () => ({
 
 const { ExploreStateProvider } = await import("../src/providers/exploreState");
 const { useExploreState } = await import("../src/hooks/useExploreState");
-const { useVisibilityOptions } =
-  await import("../src/components/TableCreator/options/visibility/hook");
+const { useAdapter: useStateAdapter } =
+  await import("../src/views/ExploreView/entityList/table/state/adapter/useAdapter");
 const { COLUMN_IDENTIFIER } =
   await import("../src/components/Table/common/columnIdentifier");
 
@@ -57,15 +57,15 @@ function Wrapper({ children }: { children: ReactNode }): JSX.Element {
 }
 
 /**
- * Explore state and visibility options, read inside the explore state provider.
+ * Explore state and the entity list table's explore state adapter, read inside the explore state provider.
  */
 interface ExploreStateResult {
+  adapter: ReturnType<typeof useStateAdapter>["adapter"];
   exploreState: ExploreState;
-  visibilityOptions: ReturnType<typeof useVisibilityOptions>;
 }
 
 /**
- * Renders the explore state and visibility options inside the explore state provider.
+ * Renders the explore state and the explore state adapter inside the explore state provider.
  * @returns The rendered hook, read through `result.current`.
  */
 function renderExploreState(): ReturnType<
@@ -73,8 +73,8 @@ function renderExploreState(): ReturnType<
 > {
   return renderHook(
     () => ({
+      adapter: useStateAdapter("files").adapter,
       exploreState: useExploreState().exploreState,
-      visibilityOptions: useVisibilityOptions(),
     }),
     { wrapper: Wrapper },
   );
@@ -99,7 +99,7 @@ describe("ExploreStateProvider column visibility", () => {
     const { result } = renderExploreState();
 
     act(() =>
-      result.current.visibilityOptions.onColumnVisibilityChange?.({
+      result.current.adapter.onColumnVisibilityChange?.({
         sex: true,
         uri: false,
       }),
@@ -108,7 +108,7 @@ describe("ExploreStateProvider column visibility", () => {
       result.current.exploreState.entityPageState.files.columnVisibility,
     ).toEqual({ sex: true, uri: false });
 
-    act(() => result.current.visibilityOptions.onColumnVisibilityReset?.());
+    act(() => result.current.adapter.onColumnVisibilityReset?.());
 
     expect(
       result.current.exploreState.entityPageState.files.columnVisibility,

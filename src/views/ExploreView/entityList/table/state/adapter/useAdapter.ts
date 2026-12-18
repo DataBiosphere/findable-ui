@@ -1,9 +1,11 @@
 import {
   ColumnSort,
   functionalUpdate,
+  GroupingState,
   RowData,
   RowSelectionState,
   Updater,
+  VisibilityState,
 } from "@tanstack/react-table";
 import { useCallback, useMemo } from "react";
 import { track } from "../../../../../../common/analytics/analytics";
@@ -14,41 +16,51 @@ import {
 } from "../../../../../../common/analytics/entities";
 import { getTableStatePagination } from "../../../../../../components/Table/common/utils";
 import type { RowPreviewState } from "../../../../../../components/Table/features/RowPreview/entities";
-import { useConfig } from "../../../../../../hooks/useConfig";
 import { useExploreState } from "../../../../../../hooks/useExploreState";
 import { ExploreActionKind } from "../../../../../../providers/exploreState";
+import { resetVisibility } from "../../../../../../providers/exploreState/actions/resetVisibility/dispatch";
+import { updateGrouping } from "../../../../../../providers/exploreState/actions/updateGrouping/dispatch";
+import { updateVisibility } from "../../../../../../providers/exploreState/actions/updateVisibility/dispatch";
 import type { UseAdapter } from "./types";
-import { buildColumnDefs, getData } from "./utils";
 
 /**
- * Explore state adapter for an entity list table: supplies the current entity's columns and row identifier, and the
- * explore state's rows and page count, and the page's entity list's table state, and sends sorting, row preview and row
- * selection changes to the explore state. Until the explore state's tab is the page's entity list, it supplies no rows,
- * so the table never builds rows, or looks up columns, from the previous entity's data.
+ * Explore state adapter for an entity list table: supplies the page's entity list's table state, and sends column visibility, grouping, row preview, row selection and sorting changes, and column
+ * visibility resets, to the explore state. A reset restores the current entity's initial column visibility in the
+ * explore state.
  * @param entityListType - Entity list type of the explore page.
  * @returns Explore state table options.
  */
 export const useAdapter = <T extends RowData>(
   entityListType: string,
 ): UseAdapter<T> => {
-  const { entityConfig } = useConfig();
   const { exploreDispatch, exploreState } = useExploreState();
-  const { entityPageState, listItems, paginationState, rowPreview, tabValue } =
+  const { entityPageState, paginationState, rowPreview, tabValue } =
     exploreState;
-  const { getId: getRowId, list } = entityConfig;
   // The page's entity list's state, which matches its columns, even before the explore state's tab catches up.
   const { columnVisibility, grouping, rowSelection, sorting } =
     entityPageState[entityListType];
-  const { currentPage, pageSize, rows: pageCount } = paginationState;
-
-  const columns = useMemo(
-    () => buildColumnDefs<T>(list.columns),
-    [list.columns],
-  );
+  const { currentPage, pageSize } = paginationState;
 
   const pagination = useMemo(
     () => getTableStatePagination(currentPage - 1, pageSize),
     [currentPage, pageSize],
+  );
+
+  const onColumnVisibilityChange = useCallback(
+    (updaterOrValue: Updater<VisibilityState>): void => {
+      exploreDispatch(updateVisibility({ updaterOrValue }));
+    },
+    [exploreDispatch],
+  );
+
+  const onColumnVisibilityReset = useCallback((): void => {
+    exploreDispatch(resetVisibility());
+  }, [exploreDispatch]);
+
+  const onGroupingChange = useCallback(
+    (updaterOrValue: Updater<GroupingState>): void =>
+      exploreDispatch(updateGrouping({ updaterOrValue })),
+    [exploreDispatch],
   );
 
   const onRowPreviewChange = useCallback(
@@ -92,13 +104,12 @@ export const useAdapter = <T extends RowData>(
 
   return {
     adapter: {
-      columns,
-      data: getData<T>(entityListType, listItems, tabValue),
-      getRowId,
+      onColumnVisibilityChange,
+      onColumnVisibilityReset,
+      onGroupingChange,
       onRowPreviewChange,
       onRowSelectionChange,
       onSortingChange,
-      pageCount,
       state: {
         columnVisibility,
         grouping,

@@ -50,7 +50,7 @@ import { buildStateSyncManagerContext } from "./utils";
  */
 export const ExploreView = (props: ExploreViewProps): JSX.Element => {
   const { mdDown } = useBreakpoint();
-  // The view mode is kept here, above the table's key, so it stays the same when the entity changes.
+  // The view mode is kept here, above the entity list table, so it stays the same when the entity changes.
   const { onChange, viewMode, viewStatus } = useViewToggle();
   const { config, entityConfig } = useConfig(); // Get app level config.
   const { exploreDispatch, exploreState } = useExploreState(); // Get the useReducer state and dispatch for "Explore".
@@ -153,7 +153,7 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
     <DrawerProvider>
       <DataSelector data={data} entityListType={entityListType} />
       <EntityViewContext.Provider value={{ onChange, viewMode, viewStatus }}>
-        <TableSelector entityListType={entityListType} key={tabValue}>
+        <TableSelector entityListType={entityListType}>
           {({ table }): JSX.Element => (
             <Fragment>
               {categoryViews && !!categoryViews.length && (

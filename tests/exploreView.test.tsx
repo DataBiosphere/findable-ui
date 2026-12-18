@@ -16,6 +16,7 @@ const DATASETS_QUERY = { entityListType: ENTITY_LIST_TYPE };
 
 const dataSelector = jest.fn<(props: unknown) => void>();
 const filters = jest.fn<(props: unknown) => void>();
+const indexMount = jest.fn();
 const indexView = jest.fn<(props: { loading: boolean }) => void>();
 const searchAllFilters = jest.fn<(props: unknown) => void>();
 const tableSelectorMount = jest.fn();
@@ -133,6 +134,9 @@ jest.unstable_mockModule(
 jest.unstable_mockModule("../src/components/Index/indexView", () => ({
   Index: function Index(props: { loading: boolean }): JSX.Element {
     indexView(props);
+    useEffect(() => {
+      indexMount();
+    }, []);
     const { onChange, viewMode } = useEntityView();
     return (
       <button
@@ -179,6 +183,7 @@ describe("ExploreView", () => {
     exploreState.categoryViews = [];
     exploreState.tabValue = ENTITY_LIST_TYPE;
     filters.mockClear();
+    indexMount.mockClear();
     indexView.mockClear();
     searchAllFilters.mockClear();
     tableSelectorMount.mockClear();
@@ -241,7 +246,7 @@ describe("ExploreView", () => {
     expect(tableSelectorMount).toHaveBeenCalledTimes(1);
   });
 
-  it("remounts the table selector when the explore state's tab changes", () => {
+  it("keeps the table selector mounted when the explore state's tab changes", () => {
     const { rerender } = render(
       <ExploreView entityListType={ENTITY_LIST_TYPE} />,
     );
@@ -249,7 +254,18 @@ describe("ExploreView", () => {
     exploreState.tabValue = OTHER_ENTITY_LIST_TYPE;
     rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
 
-    expect(tableSelectorMount).toHaveBeenCalledTimes(2);
+    expect(tableSelectorMount).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the index, with its tabs, mounted when the explore state's tab changes", () => {
+    const { rerender } = render(
+      <ExploreView entityListType={ENTITY_LIST_TYPE} />,
+    );
+
+    exploreState.tabValue = OTHER_ENTITY_LIST_TYPE;
+    rerender(<ExploreView entityListType={OTHER_ENTITY_LIST_TYPE} />);
+
+    expect(indexMount).toHaveBeenCalledTimes(1);
   });
 
   it("shows the entity list as not loading when the explore state is on the page's entity list", () => {

@@ -4,8 +4,8 @@ import type { QueryObserverOptions } from "@tanstack/react-query";
  * The summary query's settings, set on the query so the app's query client defaults never apply to it. The query uses
  * the app's query client, from a QueryClientProvider in the app. The summary has its own settings, apart from the
  * entity list strategies', so changing one doesn't change the other.
- * - `gcTime`: five minutes, TanStack's default. A summary stays cached after `Summary` unmounts, e.g. when a tab switch
- * mounts the entity list again, so a summary for the same filters isn't requested again. `useQuery` removes a failed
+ * - `gcTime`: five minutes, TanStack's default. A summary stays cached after nothing uses it, e.g. after a tab switch to
+ * an entity with other filters, so a summary for the same filters isn't requested again. `useQuery` removes a failed
  * summary when `Summary` unmounts, so it is requested again when next shown.
  * - `networkMode: "always"`: requests go to ky even when the browser reports being offline.
  * - `refetchInterval: false`, `refetchOnReconnect: false` and `refetchOnWindowFocus: false`: the summary isn't requested

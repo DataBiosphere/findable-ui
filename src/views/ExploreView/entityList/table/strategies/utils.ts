@@ -1,11 +1,11 @@
 import type { ColumnDef, RowData } from "@tanstack/react-table";
-import { createCell } from "../../../../../../components/Index/table/coreOptions/columns/cellFactory";
-import { FILTER_FN } from "../../../../../../components/Table/columnDef/columnFilters/constants";
-import { COLUMN_DEF } from "../../../../../../components/Table/common/columnDef";
-import { sortingFn } from "../../../../../../components/Table/common/utils";
-import { buildBaseColumnDef } from "../../../../../../components/TableCreator/common/utils";
-import type { ColumnConfig } from "../../../../../../config/entities";
-import type { ListItems } from "../../../../../../providers/exploreState";
+import { createCell } from "../../../../../components/Index/table/coreOptions/columns/cellFactory";
+import { FILTER_FN } from "../../../../../components/Table/columnDef/columnFilters/constants";
+import { COLUMN_DEF } from "../../../../../components/Table/common/columnDef";
+import { sortingFn } from "../../../../../components/Table/common/utils";
+import { buildBaseColumnDef } from "../../../../../components/TableCreator/common/utils";
+import type { ColumnConfig } from "../../../../../config/entities";
+import type { ListItems } from "../../../../../providers/exploreState";
 
 /**
  * Builds the entity list table's column definitions: the row position and row selection columns, then a column for

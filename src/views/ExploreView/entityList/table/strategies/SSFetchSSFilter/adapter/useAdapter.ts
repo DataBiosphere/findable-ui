@@ -1,23 +1,44 @@
 import type { RowData } from "@tanstack/react-table";
-import { useTableOptions } from "../../../../../../../components/TableCreator/options/hook";
+import { useMemo } from "react";
+import { useExploreState } from "../../../../../../../hooks/useExploreState";
+import { useEntities } from "../../../../../hooks/UseEntities/hook";
 import { useAdapter as useStateAdapter } from "../../../state/adapter/useAdapter";
-import type { EntityListTable } from "../../../types";
-import { useTable } from "../table/useTable";
+import type { StrategyAdapter } from "../../../types";
+import { buildColumnDefs, getData } from "../../utils";
+import { getTableOptions } from "../tableOptions/utils";
 
 /**
- * Builds the entity list table of the server-side filter strategy, from the explore state and the current entity's
- * table options. The entity's table options take precedence.
+ * Returns the table options of the server-side filter strategy for the current entity: its columns and row identifier, the
+ * explore state's rows and handlers, the entity's configured table options, then the explore state's
+ * page count and table state.
  * @typeParam T - Entity type.
  * @param entityListType - Entity list type of the explore page.
- * @returns The entity list table.
+ * @returns The strategy's table options.
  */
 export const useAdapter = <T extends RowData>(
   entityListType: string,
-): EntityListTable<T> => {
+): StrategyAdapter<T> => {
+  const { exploreState } = useExploreState();
+  const { listItems, paginationState, tabValue } = exploreState;
+  const { getId: getRowId, list } = useEntities<T>(entityListType);
+  const { columns: columnsConfig, tableOptions } = list;
   const { adapter } = useStateAdapter<T>(entityListType);
-  const tableOptions = useTableOptions<T>();
+  const { state, ...handlers } = adapter;
 
-  const table = useTable<T>({ ...adapter, ...tableOptions });
+  const columns = useMemo(
+    () => buildColumnDefs<T>(columnsConfig),
+    [columnsConfig],
+  );
 
-  return { table };
+  return {
+    tableOptions: getTableOptions<T>({
+      columns,
+      data: getData<T>(entityListType, listItems, tabValue),
+      getRowId,
+      ...handlers,
+      ...tableOptions,
+      pageCount: paginationState.rows,
+      state,
+    }),
+  };
 };
