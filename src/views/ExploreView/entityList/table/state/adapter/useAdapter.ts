@@ -1,5 +1,6 @@
 import {
   ColumnSort,
+  ExpandedState,
   functionalUpdate,
   GroupingState,
   RowData,
@@ -20,13 +21,14 @@ import type { RowPreviewState } from "../../../../../../components/Table/feature
 import { useExploreState } from "../../../../../../hooks/useExploreState";
 import { ExploreActionKind } from "../../../../../../providers/exploreState";
 import { resetVisibility } from "../../../../../../providers/exploreState/actions/resetVisibility/dispatch";
+import { updateExpanded } from "../../../../../../providers/exploreState/actions/updateExpanded/dispatch";
 import { updateGrouping } from "../../../../../../providers/exploreState/actions/updateGrouping/dispatch";
 import { updateRowDisclosure } from "../../../../../../providers/exploreState/actions/updateRowDisclosure/dispatch";
 import { updateVisibility } from "../../../../../../providers/exploreState/actions/updateVisibility/dispatch";
 import type { UseAdapter } from "./types";
 
 /**
- * Explore state adapter for an entity list table: supplies the page's entity list's table state, and sends column visibility, grouping, row disclosure, row preview, row selection and sorting changes, and column
+ * Explore state adapter for an entity list table: supplies the page's entity list's table state, and sends column visibility, expanded rows, grouping, row disclosure, row preview, row selection and sorting changes, and column
  * visibility resets, to the explore state. A reset restores the current entity's initial column visibility in the
  * explore state.
  * @param entityListType - Entity list type of the explore page.
@@ -39,8 +41,14 @@ export const useAdapter = <T extends RowData>(
   const { entityPageState, paginationState, rowPreview, tabValue } =
     exploreState;
   // The page's entity list's state, which matches its columns, even before the explore state's tab catches up.
-  const { columnVisibility, grouping, rowDisclosure, rowSelection, sorting } =
-    entityPageState[entityListType];
+  const {
+    columnVisibility,
+    expanded,
+    grouping,
+    rowDisclosure,
+    rowSelection,
+    sorting,
+  } = entityPageState[entityListType];
   const { currentPage, pageSize } = paginationState;
 
   const pagination = useMemo(
@@ -58,6 +66,12 @@ export const useAdapter = <T extends RowData>(
   const onColumnVisibilityReset = useCallback((): void => {
     exploreDispatch(resetVisibility());
   }, [exploreDispatch]);
+
+  const onExpandedChange = useCallback(
+    (updaterOrValue: Updater<ExpandedState>): void =>
+      exploreDispatch(updateExpanded({ entityListType, updaterOrValue })),
+    [entityListType, exploreDispatch],
+  );
 
   const onGroupingChange = useCallback(
     (updaterOrValue: Updater<GroupingState>): void =>
@@ -114,6 +128,7 @@ export const useAdapter = <T extends RowData>(
     adapter: {
       onColumnVisibilityChange,
       onColumnVisibilityReset,
+      onExpandedChange,
       onGroupingChange,
       onRowDisclosureChange,
       onRowPreviewChange,
@@ -121,6 +136,7 @@ export const useAdapter = <T extends RowData>(
       onSortingChange,
       state: {
         columnVisibility,
+        expanded,
         grouping,
         pagination,
         rowDisclosure,

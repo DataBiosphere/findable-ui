@@ -26,6 +26,8 @@ import { resetColumnVisibilityAction } from "./exploreState/actions/resetVisibil
 import { ResetColumnVisibilityAction } from "./exploreState/actions/resetVisibility/types";
 import { stateToUrlAction } from "./exploreState/actions/stateToUrl/action";
 import { StateToUrlAction } from "./exploreState/actions/stateToUrl/types";
+import { updateExpandedAction } from "./exploreState/actions/updateExpanded/action";
+import { UpdateExpandedAction } from "./exploreState/actions/updateExpanded/types";
 import { updateFilterSortAction } from "./exploreState/actions/updateFilterSort/action";
 import { UpdateFilterSortAction } from "./exploreState/actions/updateFilterSort/types";
 import { updateGroupingAction } from "./exploreState/actions/updateGrouping/action";
@@ -227,6 +229,7 @@ export enum ExploreActionKind {
   UpdateColumnVisibility = "UPDATE_COLUMN_VISIBILITY",
   UpdateEntityFilters = "UPDATE_ENTITY_FILTERS",
   UpdateEntityViewAccess = "UPDATE_ENTITY_VIEW_ACCESS",
+  UpdateExpanded = "UPDATE_EXPANDED",
   UpdateFilter = "UPDATE_FILTER",
   UpdateFilterSort = "UPDATE_FILTER_SORT",
   UpdateGrouping = "UPDATE_GROUPING",
@@ -255,6 +258,7 @@ export type ExploreAction =
   | UpdateColumnVisibilityAction
   | UpdateEntityFiltersAction
   | UpdateEntityViewAccessAction
+  | UpdateExpandedAction
   | UpdateFilterAction
   | UpdateFilterSortAction
   | UpdateGroupingAction
@@ -705,6 +709,12 @@ function exploreReducer(
      */
     case ExploreActionKind.UpdateFilterSort: {
       return updateFilterSortAction(state, payload, config.filterSort?.compare);
+    }
+    /**
+     * Update expanded
+     **/
+    case ExploreActionKind.UpdateExpanded: {
+      return updateExpandedAction(state, payload);
     }
     /**
      * Update grouping
