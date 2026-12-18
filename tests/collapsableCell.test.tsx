@@ -1,3 +1,4 @@
+import { jest } from "@jest/globals";
 import {
   createColumnHelper,
   getCoreRowModel,
@@ -133,7 +134,7 @@ function TestCell({
           ).map((row, position) => (
             <tr key={row.id}>
               <CollapsableCell
-                isDisabled={isDisabled || !(row.getCanDisclose?.() ?? false)}
+                isDisabled={isDisabled || !row.getCanDisclose()}
                 position={position}
                 row={row}
               />
@@ -169,6 +170,9 @@ describe("CollapsableCell", () => {
     fireEvent.click(toggle);
 
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(getCollapse(ROWS[0].organism).classList).not.toContain(
+      "MuiCollapse-hidden",
+    );
     expect(screen.getByTestId("row-disclosure").textContent).toBe(
       JSON.stringify({ "0": true }),
     );
@@ -182,19 +186,15 @@ describe("CollapsableCell", () => {
     );
   });
 
-  // Without the feature there is no state to open or close a card with, so
-  // every card stays closed and offers no toggle.
-  it("should keep every card closed and disable its toggle on a table without row disclosure", () => {
-    render(<TestCell withoutRowDisclosure />);
-    for (const { organism } of ROWS) {
-      expect(getCollapse(organism).classList).not.toContain(
-        "MuiCollapse-entered",
-      );
-    }
-    for (const toggle of screen.getAllByRole("button")) {
-      expect(toggle.hasAttribute("disabled")).toBe(true);
-      expect(toggle.hasAttribute("aria-expanded")).toBe(false);
-    }
+  // The cards need the feature: a table without it fails to render them, rather than showing cards that can't open.
+  it("should fail to render on a table without row disclosure", () => {
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    expect(() => render(<TestCell withoutRowDisclosure />)).toThrow(
+      /Disclos.* is not a function/,
+    );
+    consoleError.mockRestore();
   });
 
   it("should name the row toggle after the row's number", () => {

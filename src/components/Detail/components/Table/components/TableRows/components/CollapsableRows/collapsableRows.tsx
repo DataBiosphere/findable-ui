@@ -42,7 +42,7 @@ export const CollapsableRows = <T extends RowData>({
           isSelected={row.getIsSelected()}
         >
           <CollapsableCell
-            isDisabled={!(row.getCanDisclose?.() ?? false)}
+            isDisabled={!row.getCanDisclose()}
             position={position}
             row={row}
           />

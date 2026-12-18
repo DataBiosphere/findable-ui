@@ -38,8 +38,8 @@ export const CollapsableRows = <T extends RowData>({
           <CollapsableTableRow
             key={row.id}
             cells={row.getVisibleCells()}
-            isDisabled={!(row.getCanDisclose?.() ?? false)}
-            isDisclosed={row.getIsDisclosed?.() ?? false}
+            isDisabled={!row.getCanDisclose()}
+            isDisclosed={row.getIsDisclosed()}
             isPreview={row.getIsPreview()}
             isSelected={row.getIsSelected()}
             measureElement={virtualizer.measureElement}

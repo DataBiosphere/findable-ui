@@ -71,37 +71,37 @@ describe("ROW_DISCLOSURE", () => {
   it("starts with no row disclosed", () => {
     const table = renderTable();
     expect(table.current.getState().rowDisclosure).toEqual({});
-    expect(table.current.getRow("1").getIsDisclosed?.()).toBe(false);
+    expect(table.current.getRow("1").getIsDisclosed()).toBe(false);
   });
 
   it("starts with the rows the table's initial state discloses", () => {
     const table = renderTable({ initialState: { rowDisclosure: { 1: true } } });
-    expect(table.current.getRow("0").getIsDisclosed?.()).toBe(false);
-    expect(table.current.getRow("1").getIsDisclosed?.()).toBe(true);
+    expect(table.current.getRow("0").getIsDisclosed()).toBe(false);
+    expect(table.current.getRow("1").getIsDisclosed()).toBe(true);
   });
 
   it("discloses and hides one row, leaving the others and expanded unchanged", () => {
     const table = renderTable();
-    act(() => table.current.getRow("2").toggleDisclosed?.());
-    expect(table.current.getRow("2").getIsDisclosed?.()).toBe(true);
-    expect(table.current.getRow("0").getIsDisclosed?.()).toBe(false);
+    act(() => table.current.getRow("2").toggleDisclosed());
+    expect(table.current.getRow("2").getIsDisclosed()).toBe(true);
+    expect(table.current.getRow("0").getIsDisclosed()).toBe(false);
     expect(table.current.getState().expanded).toEqual({});
 
-    act(() => table.current.getRow("2").toggleDisclosed?.());
-    expect(table.current.getRow("2").getIsDisclosed?.()).toBe(false);
+    act(() => table.current.getRow("2").toggleDisclosed());
+    expect(table.current.getRow("2").getIsDisclosed()).toBe(false);
   });
 
   it("sets a row to the given value", () => {
     const table = renderTable();
-    act(() => table.current.getRow("1").toggleDisclosed?.(true));
-    act(() => table.current.getRow("1").toggleDisclosed?.(true));
-    expect(table.current.getRow("1").getIsDisclosed?.()).toBe(true);
+    act(() => table.current.getRow("1").toggleDisclosed(true));
+    act(() => table.current.getRow("1").toggleDisclosed(true));
+    expect(table.current.getRow("1").getIsDisclosed()).toBe(true);
   });
 
   it("resets to the table's initial state", () => {
     const table = renderTable({ initialState: { rowDisclosure: { 0: true } } });
-    act(() => table.current.getRow("0").toggleDisclosed?.());
-    act(() => table.current.getRow("2").toggleDisclosed?.());
+    act(() => table.current.getRow("0").toggleDisclosed());
+    act(() => table.current.getRow("2").toggleDisclosed());
     act(() => table.current.resetRowDisclosure());
     expect(table.current.getState().rowDisclosure).toEqual({ 0: true });
   });
@@ -113,7 +113,7 @@ describe("ROW_DISCLOSURE", () => {
       onRowDisclosureChange,
       state: { rowDisclosure },
     });
-    act(() => table.current.getRow("1").toggleDisclosed?.());
+    act(() => table.current.getRow("1").toggleDisclosed());
     expect(onRowDisclosureChange).toHaveBeenCalledTimes(1);
     const [updater] = onRowDisclosureChange.mock.calls[0];
     expect(functionalUpdate(updater, rowDisclosure)).toEqual({
@@ -127,7 +127,7 @@ describe("ROW_DISCLOSURE", () => {
       enableRowDisclosure: false,
       initialState: { rowDisclosure: { "0": true } },
     });
-    expect(table.current.getRow("0").getIsDisclosed?.()).toBe(false);
+    expect(table.current.getRow("0").getIsDisclosed()).toBe(false);
     expect(table.current.getState().rowDisclosure).toEqual({ "0": true });
   });
 
@@ -137,7 +137,7 @@ describe("ROW_DISCLOSURE", () => {
         enableMultiRowDisclosure: false,
         initialState: { rowDisclosure: { "0": true, "1": true } },
       });
-      act(() => table.current.getRow("2").toggleDisclosed?.());
+      act(() => table.current.getRow("2").toggleDisclosed());
       expect(table.current.getState().rowDisclosure).toEqual({ "2": true });
     });
 
@@ -146,7 +146,7 @@ describe("ROW_DISCLOSURE", () => {
         enableMultiRowDisclosure: false,
         initialState: { rowDisclosure: { "0": true, "1": true } },
       });
-      act(() => table.current.getRow("1").toggleDisclosed?.(false));
+      act(() => table.current.getRow("1").toggleDisclosed(false));
       expect(table.current.getState().rowDisclosure).toEqual({
         "0": true,
         "1": false,
@@ -157,7 +157,7 @@ describe("ROW_DISCLOSURE", () => {
       const table = renderTable({
         initialState: { rowDisclosure: { "0": true } },
       });
-      act(() => table.current.getRow("2").toggleDisclosed?.());
+      act(() => table.current.getRow("2").toggleDisclosed());
       expect(table.current.getState().rowDisclosure).toEqual({
         "0": true,
         "2": true,
@@ -168,7 +168,7 @@ describe("ROW_DISCLOSURE", () => {
   describe("getCanDisclose", () => {
     it("lets a row with another visible column disclose", () => {
       const table = renderTable();
-      expect(table.current.getRow("0").getCanDisclose?.()).toBe(true);
+      expect(table.current.getRow("0").getCanDisclose()).toBe(true);
     });
 
     // The pinned cell shows in the card's summary, so a row showing one column has nothing else to disclose.
@@ -176,33 +176,33 @@ describe("ROW_DISCLOSURE", () => {
       const table = renderTable({
         initialState: { columnVisibility: { group: false } },
       });
-      expect(table.current.getRow("0").getCanDisclose?.()).toBe(false);
+      expect(table.current.getRow("0").getCanDisclose()).toBe(false);
     });
 
     // A grouped row's details are its sub-rows' cells outside the grouped column.
     it("lets a grouped row disclose when a column other than the grouped one is visible", () => {
       const groupRow = renderGroupRow({ group: false });
       expect(groupRow.getIsGrouped()).toBe(true);
-      expect(groupRow.getCanDisclose?.()).toBe(true);
+      expect(groupRow.getCanDisclose()).toBe(true);
     });
 
     it("stops a grouped row disclosing when only the grouped column is visible", () => {
       const groupRow = renderGroupRow({ name: false });
       expect(groupRow.getIsGrouped()).toBe(true);
-      expect(groupRow.getCanDisclose?.()).toBe(false);
+      expect(groupRow.getCanDisclose()).toBe(false);
     });
 
     it("stops every row disclosing when the table turns row disclosure off", () => {
       const table = renderTable({ enableRowDisclosure: false });
-      expect(table.current.getRow("0").getCanDisclose?.()).toBe(false);
+      expect(table.current.getRow("0").getCanDisclose()).toBe(false);
     });
 
     it("lets the table's getRowCanDisclose decide", () => {
       const table = renderTable({
         getRowCanDisclose: (row) => row.original.name === "b",
       });
-      expect(table.current.getRow("0").getCanDisclose?.()).toBe(false);
-      expect(table.current.getRow("1").getCanDisclose?.()).toBe(true);
+      expect(table.current.getRow("0").getCanDisclose()).toBe(false);
+      expect(table.current.getRow("1").getCanDisclose()).toBe(true);
     });
   });
 });

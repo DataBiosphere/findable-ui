@@ -29,7 +29,7 @@ export interface CollapsableCellProps<T extends RowData> {
 
 /**
  * Collapsable cell, rendering the row's pinned cell with a toggle that discloses the row's details, and the row's other visible cells in a collapse below it.
- * Whether the details show is the row's row disclosure state; on a table without the `ROW_DISCLOSURE` feature they never show.
+ * Whether the details show is the row's row disclosure state. The table must register the `ROW_DISCLOSURE` feature.
  * A grouped row's collapse shows its sub-rows' visible cells instead.
  * Aggregated cells are not shown. Placeholder cells are not shown either, so no sub-row repeats the grouped column.
  * Each shown cell is preceded by its column meta's header when set.
@@ -45,7 +45,7 @@ export const CollapsableCell = <T extends RowData>({
   row,
 }: CollapsableCellProps<T>): JSX.Element => {
   const [pinnedCell] = getPinnedCellIndex(row);
-  const isDisclosed = row.getIsDisclosed?.() ?? false;
+  const isDisclosed = row.getIsDisclosed();
   // Generated per instance: every row renders one of these, so a shared id
   // would leave every toggle in the table pointing at the first row's contents.
   const contentsId = useId();
@@ -65,7 +65,7 @@ export const CollapsableCell = <T extends RowData>({
           color="ink"
           disabled={isDisabled}
           edge="end"
-          onClick={() => row.toggleDisclosed?.()}
+          onClick={() => row.toggleDisclosed()}
           size="large"
         >
           <UnfoldMoreIcon fontSize="small" />

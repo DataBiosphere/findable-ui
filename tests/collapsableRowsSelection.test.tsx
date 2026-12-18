@@ -8,6 +8,7 @@ import {
 import { fireEvent, render, screen } from "@testing-library/react";
 import { JSX, useState } from "react";
 import { CollapsableRows } from "../src/components/Table/components/TableRows/components/CollapsableRows/collapsableRows";
+import { ROW_DISCLOSURE } from "../src/components/Table/features/RowDisclosure/constants";
 import { ROW_PREVIEW } from "../src/components/Table/features/RowPreview/constants";
 import { getAllRowsVirtualizer } from "./utils/virtualizer";
 
@@ -58,7 +59,7 @@ const COLUMNS = [
 function TestTable(): JSX.Element {
   const [rowSelection, setRowSelection] = useState({});
   const table = useReactTable<RowData>({
-    _features: [ROW_PREVIEW],
+    _features: [ROW_DISCLOSURE, ROW_PREVIEW],
     columns: COLUMNS,
     data: DATA,
     enableRowSelection: true,

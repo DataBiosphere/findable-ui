@@ -20,12 +20,11 @@ export interface RowDisclosureOptions<T extends RowData> {
 
 /**
  * Row disclosure API added to the TanStack row.
- * Optional: a row has it only when its table registers the `ROW_DISCLOSURE` feature.
  */
 export interface RowDisclosureRow {
-  getCanDisclose?: () => boolean;
-  getIsDisclosed?: () => boolean;
-  toggleDisclosed?: (value?: boolean) => void;
+  getCanDisclose: () => boolean;
+  getIsDisclosed: () => boolean;
+  toggleDisclosed: (value?: boolean) => void;
 }
 
 /**
