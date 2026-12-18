@@ -84,8 +84,11 @@ describe.each([
     expect(options).toHaveProperty("downloadFilename", undefined);
     expect(options).toHaveProperty("initialState", undefined);
     expect(options).toHaveProperty("meta", undefined);
+    expect(options).toHaveProperty("getRowCanDisclose", undefined);
     expect(options).toMatchObject({
+      enableMultiRowDisclosure: true,
       enableMultiRowSelection: true,
+      enableRowDisclosure: true,
       enableRowPosition: false,
       enableRowPreview: false,
       enableRowSelection: true,

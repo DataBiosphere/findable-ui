@@ -609,9 +609,12 @@ describe("entity list table on a switch to another entity", () => {
         { columnVisibility: { name: false }, key: "default", label: "Default" },
       ],
       downloadFilename: "datasets",
+      enableMultiRowDisclosure: false,
+      enableRowDisclosure: false,
       enableRowPosition: true,
       enableRowPreview: true,
       enableRowSelection: false,
+      getRowCanDisclose: (): boolean => false,
       meta: { entity: "datasets" },
     };
     const { rerender, result } = renderTable();
@@ -622,9 +625,12 @@ describe("entity list table on a switch to another entity", () => {
     const { options } = result.current.table;
     expect(options.columnVisibilityPresets).toBeUndefined();
     expect(options.downloadFilename).toBeUndefined();
+    expect(options.enableMultiRowDisclosure).toBe(true);
+    expect(options.enableRowDisclosure).toBe(true);
     expect(options.enableRowPosition).toBe(false);
     expect(options.enableRowPreview).toBe(false);
     expect(options.enableRowSelection).toBe(true);
+    expect(options.getRowCanDisclose).toBeUndefined();
     expect(options.meta).toBeUndefined();
   });
 

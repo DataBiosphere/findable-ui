@@ -122,6 +122,15 @@ describe("ROW_DISCLOSURE", () => {
     });
   });
 
+  it("shows no row as disclosed when the table turns row disclosure off, and keeps the state", () => {
+    const table = renderTable({
+      enableRowDisclosure: false,
+      initialState: { rowDisclosure: { "0": true } },
+    });
+    expect(table.current.getRow("0").getIsDisclosed?.()).toBe(false);
+    expect(table.current.getState().rowDisclosure).toEqual({ "0": true });
+  });
+
   describe("enableMultiRowDisclosure", () => {
     it("closes the other rows when a row opens, with multiple disclosure off", () => {
       const table = renderTable({

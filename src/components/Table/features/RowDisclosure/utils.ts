@@ -19,15 +19,17 @@ export function getCanDisclose<T extends RowData>(
 }
 
 /**
- * Returns whether the row's details are disclosed.
+ * Returns whether the row's details are disclosed: never when the table's `enableRowDisclosure` option is false, which
+ * leaves the row disclosure state as it is for when the option is turned back on.
  * @param row - Row.
  * @param table - Table.
- * @returns True when the row is listed as disclosed in the table's row disclosure state.
+ * @returns True when row disclosure is on and the row is listed as disclosed in the table's row disclosure state.
  */
 export function getIsDisclosed<T extends RowData>(
   row: Row<T>,
   table: Table<T>,
 ): boolean {
+  if (table.options.enableRowDisclosure === false) return false;
   return table.getState().rowDisclosure[row.id] === true;
 }
 
