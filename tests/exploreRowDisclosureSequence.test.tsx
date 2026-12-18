@@ -282,3 +282,49 @@ describe("explore table cards across view and entity switches", () => {
     expect(table.getState().expanded).toBe(true);
   });
 });
+
+// Not in StrictMode, as in a production build: StrictMode's second mount can hide a change sent to the wrong entity.
+describe("explore table expanded rows across view and entity switches", () => {
+  beforeEach(() => {
+    route = ALIGNMENTS;
+  });
+
+  it("keeps each entity's expanded rows in the explore state across a switch through the graph view and another entity", () => {
+    const { rerender } = render(
+      <Explore entityListType={ALIGNMENTS} viewMode={VIEW_MODE.TABLE} />,
+    );
+    receiveRows();
+
+    // Collapse every group but one: the change goes through the explore state.
+    act(() => table.setExpanded({ "name:a": true }));
+    expect(exploreState.entityPageState[ALIGNMENTS].expanded).toEqual({
+      "name:a": true,
+    });
+    expect(table.getState().expanded).toEqual({ "name:a": true });
+
+    // Switch to the graph view, to Annotations, and back to the table view: Annotations has its own expanded rows.
+    rerender(
+      <Explore entityListType={ALIGNMENTS} viewMode={VIEW_MODE.GRAPH} />,
+    );
+    route = ANNOTATIONS;
+    rerender(
+      <Explore entityListType={ANNOTATIONS} viewMode={VIEW_MODE.GRAPH} />,
+    );
+    rerender(
+      <Explore entityListType={ANNOTATIONS} viewMode={VIEW_MODE.TABLE} />,
+    );
+    receiveRows();
+    expect(table.getState().expanded).toBe(true);
+
+    // Switch back to Alignments: its expanded rows are as they were left.
+    route = ALIGNMENTS;
+    rerender(
+      <Explore entityListType={ALIGNMENTS} viewMode={VIEW_MODE.TABLE} />,
+    );
+    receiveRows();
+
+    expect(exploreState.tabValue).toBe(ALIGNMENTS);
+    expect(table.getState().expanded).toEqual({ "name:a": true });
+    expect(exploreState.entityPageState[ANNOTATIONS].expanded).toBe(true);
+  });
+});
