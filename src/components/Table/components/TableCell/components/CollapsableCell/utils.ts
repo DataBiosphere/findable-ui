@@ -1,7 +1,7 @@
 import { ARIA_LABEL } from "./constants";
 
 /**
- * Returns the accessible name for the row's expand toggle. It carries the row's
+ * Returns the accessible name for the row's disclosure toggle. It carries the row's
  * number because every row in a table renders one of these, and a bare "Row
  * details" repeated per row is indistinguishable in a screen reader's element
  * list. The number is the row's position among the rows actually rendered, so

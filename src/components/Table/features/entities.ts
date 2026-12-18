@@ -4,6 +4,12 @@ import type {
   ColumnVisibilityPresetsInstance,
   ColumnVisibilityPresetsOptions,
 } from "./ColumnVisibilityPresets/types";
+import type {
+  RowDisclosureInstance,
+  RowDisclosureOptions,
+  RowDisclosureRow,
+  RowDisclosureTableState,
+} from "./RowDisclosure/types";
 import { RowPositionOptions, RowPositionRow } from "./RowPosition/types";
 import {
   RowPreviewInstance,
@@ -29,10 +35,13 @@ export type CustomFeatureColumn = TableDownloadColumn;
 export interface CustomFeatureInstance<T extends RowData>
   extends
     ColumnVisibilityPresetsInstance,
+    RowDisclosureInstance,
     TableDownloadInstance,
     RowPreviewInstance<T> {}
 
-export type CustomFeatureInitialTableState = Partial<RowPreviewTableState>;
+export type CustomFeatureInitialTableState = Partial<
+  RowDisclosureTableState & RowPreviewTableState
+>;
 
 /**
  * Custom feature options added to the TanStack table options.
@@ -42,6 +51,7 @@ export interface CustomFeatureOptions<T extends RowData>
     ColumnVisibilityPresetsOptions,
     ColumnVisibilityResetOptions,
     TableDownloadOptions<T>,
+    RowDisclosureOptions<T>,
     RowPositionOptions,
     RowPreviewOptions,
     RowSelectionValidationOptions<T> {}
@@ -50,6 +60,11 @@ export interface CustomFeatureOptions<T extends RowData>
  * Custom feature APIs added to the TanStack row.
  */
 export interface CustomFeatureRow
-  extends RowPositionRow, RowPreviewRow, RowSelectionValidationRow {}
+  extends
+    RowDisclosureRow,
+    RowPositionRow,
+    RowPreviewRow,
+    RowSelectionValidationRow {}
 
-export type CustomFeatureTableState = RowPreviewTableState;
+export type CustomFeatureTableState = RowDisclosureTableState &
+  RowPreviewTableState;

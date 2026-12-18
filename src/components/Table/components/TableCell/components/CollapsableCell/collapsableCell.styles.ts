@@ -5,11 +5,11 @@ import { FONT } from "../../../../../../styles/common/constants/font";
 import { PALETTE } from "../../../../../../styles/common/constants/palette";
 
 interface Props {
-  isExpanded: boolean;
+  isDisclosed: boolean;
 }
 
 export const TableCell = styled(MTableCell, {
-  shouldForwardProp: (prop) => prop !== "isExpanded",
+  shouldForwardProp: (prop) => prop !== "isDisclosed",
 })<Props>`
   && {
     display: block;
@@ -17,9 +17,9 @@ export const TableCell = styled(MTableCell, {
     transition: background-color 300ms ease-in;
   }
 
-  // Expanded.
-  ${({ isExpanded }) =>
-    isExpanded &&
+  // Disclosed.
+  ${({ isDisclosed }) =>
+    isDisclosed &&
     css`
       && {
         background-color: ${PALETTE.SMOKE_LIGHTEST};

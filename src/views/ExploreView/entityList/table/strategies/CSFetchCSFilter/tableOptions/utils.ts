@@ -14,6 +14,7 @@ import { EXPANDED_OPTIONS } from "../../../../../../../components/Table/featureO
 import { getFacetedMinMaxValues } from "../../../../../../../components/Table/featureOptions/facetedColumn/getFacetedMinMaxValues";
 import { GROUPING_OPTIONS } from "../../../../../../../components/Table/featureOptions/grouping/constants";
 import { PAGINATION_OPTIONS } from "../../../../../../../components/Table/featureOptions/pagination/constants";
+import { ROW_DISCLOSURE_OPTIONS } from "../../../../../../../components/Table/featureOptions/rowDisclosure/constants";
 import { ROW_POSITION_OPTIONS } from "../../../../../../../components/Table/featureOptions/rowPosition/constants";
 import { ROW_PREVIEW_OPTIONS } from "../../../../../../../components/Table/featureOptions/rowPreview/constants";
 import { ROW_SELECTION_OPTIONS } from "../../../../../../../components/Table/featureOptions/rowSelection/constants";
@@ -57,6 +58,7 @@ export function getTableOptions<T extends RowData>({
     ...EXPANDED_OPTIONS,
     ...GROUPING_OPTIONS,
     ...PAGINATION_OPTIONS,
+    ...ROW_DISCLOSURE_OPTIONS,
     ...ROW_POSITION_OPTIONS,
     ...ROW_PREVIEW_OPTIONS,
     ...ROW_SELECTION_OPTIONS,

@@ -5,11 +5,12 @@ import {
   getGroupedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { Virtualizer } from "@tanstack/react-virtual";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { JSX, useState } from "react";
 import { CollapsableRows } from "../src/components/Table/components/TableRows/components/CollapsableRows/collapsableRows";
+import { ROW_DISCLOSURE } from "../src/components/Table/features/RowDisclosure/constants";
 import { ROW_PREVIEW } from "../src/components/Table/features/RowPreview/constants";
+import { getAllRowsVirtualizer } from "./utils/virtualizer";
 
 interface RowData {
   group: string;
@@ -24,12 +25,11 @@ const DATA: RowData[] = [
   { group: "A", name: "a3" },
 ];
 
-// Stable references so they never perturb the CollapsableTableRow memo: a
-// new grouping array would rebuild the grouped row model (fresh `row` objects),
-// and a new measureElement would change a compared prop — either would re-render
-// the card regardless of the selection signature and mask a broken memo key.
+// A stable reference so it never perturbs the CollapsableTableRow memo: a new
+// grouping array would rebuild the grouped row model (fresh `row` objects) and
+// re-render the card regardless of the selection signature, masking a broken
+// memo key.
 const GROUPING = ["group"];
-const measureElement = (): undefined => undefined;
 
 const columnHelper = createColumnHelper<RowData>();
 
@@ -59,7 +59,7 @@ const COLUMNS = [
 function TestTable(): JSX.Element {
   const [rowSelection, setRowSelection] = useState({});
   const table = useReactTable<RowData>({
-    _features: [ROW_PREVIEW],
+    _features: [ROW_DISCLOSURE, ROW_PREVIEW],
     columns: COLUMNS,
     data: DATA,
     enableRowSelection: true,
@@ -70,21 +70,13 @@ function TestTable(): JSX.Element {
     state: { expanded: true, grouping: GROUPING, rowSelection },
   });
   const rows = table.getRowModel().rows;
-  // Stub virtualizer that renders every row (the real one measures a scroll
-  // container that doesn't exist in jsdom). `measureElement` is the only
-  // virtualizer value passed into the memoized row, and it's a stable
-  // module-level reference so it can't defeat the memo.
-  const virtualizer = {
-    getVirtualItems: () => rows.map((_, index) => ({ index, key: index })),
-    measureElement,
-  } as unknown as Virtualizer<HTMLDivElement, Element>;
   return (
     <table>
       <tbody>
         <CollapsableRows
           rows={rows}
           tableInstance={table}
-          virtualizer={virtualizer}
+          virtualizer={getAllRowsVirtualizer(rows)}
         />
       </tbody>
     </table>

@@ -12,7 +12,7 @@ import { CollapsableTableRowProps } from "./types";
  *
  * Per-row state is passed as props so memo's shallow compare can detect
  * changes. `isPreview` / `isSelected` style the row and `isDisabled` gates the
- * expand toggle — all used directly here. `isExpanded` (collapse state),
+ * disclosure toggle — all used directly here. `isDisclosed` (row disclosure state),
  * `cells` (`row.getVisibleCells()`, whose identity changes only when column
  * visibility does) and `subRowSelectionSignature` (the grouped card's per-sub-row
  * selection signature) are compared as memo keys but re-derived from `row`

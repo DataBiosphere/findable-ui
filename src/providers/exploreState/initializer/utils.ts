@@ -9,6 +9,7 @@ import { SelectCategory, SelectedFilter } from "../../../common/entities";
 import { getFilterSortType } from "../../../common/filters/sort/config/utils";
 import { parseFilterParam } from "../../../common/filters/typeGuards";
 import { assertColumnVisibilityPresets } from "../../../components/Table/features/ColumnVisibilityPresets/utils";
+import type { RowDisclosureState } from "../../../components/Table/features/RowDisclosure/types";
 import { getInitialColumnVisibilityState } from "../../../components/TableCreator/options/initialState/columnVisibility";
 import {
   CategoryGroup,
@@ -228,6 +229,7 @@ function initEntityPageState(config: SiteConfig): EntityPageStateMapper {
         columnVisibility: initColumnVisibility(entity),
         enableRowSelection: initEnableRowSelection(entity),
         grouping: initGrouping(entity),
+        rowDisclosure: initRowDisclosure(entity),
         rowPreview: undefined,
         rowSelection: {},
         sorting: initSorting(entity),
@@ -323,6 +325,18 @@ function initGrouping(entityConfig: EntityConfig): GroupingState {
     list: { tableOptions: { initialState: { grouping = [] } = {} } = {} },
   } = entityConfig;
   return grouping;
+}
+
+/**
+ * Returns the initial row disclosure state for the specified entity list configuration.
+ * @param entityConfig - Entity configuration.
+ * @returns initial row disclosure state.
+ */
+function initRowDisclosure(entityConfig: EntityConfig): RowDisclosureState {
+  const {
+    list: { tableOptions: { initialState: { rowDisclosure = {} } = {} } = {} },
+  } = entityConfig;
+  return rowDisclosure;
 }
 
 /**

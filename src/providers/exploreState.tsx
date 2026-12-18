@@ -30,6 +30,8 @@ import { updateFilterSortAction } from "./exploreState/actions/updateFilterSort/
 import { UpdateFilterSortAction } from "./exploreState/actions/updateFilterSort/types";
 import { updateGroupingAction } from "./exploreState/actions/updateGrouping/action";
 import { UpdateGroupingAction } from "./exploreState/actions/updateGrouping/types";
+import { updateRowDisclosureAction } from "./exploreState/actions/updateRowDisclosure/action";
+import { UpdateRowDisclosureAction } from "./exploreState/actions/updateRowDisclosure/types";
 import { updateColumnVisibilityAction } from "./exploreState/actions/updateVisibility/action";
 import { UpdateColumnVisibilityAction } from "./exploreState/actions/updateVisibility/types";
 import { urlToStateAction } from "./exploreState/actions/urlToState/action";
@@ -228,6 +230,7 @@ export enum ExploreActionKind {
   UpdateFilter = "UPDATE_FILTER",
   UpdateFilterSort = "UPDATE_FILTER_SORT",
   UpdateGrouping = "UPDATE_GROUPING",
+  UpdateRowDisclosure = "UPDATE_ROW_DISCLOSURE",
   UpdateRowPreview = "UPDATE_ROW_PREVIEW",
   UpdateRowSelection = "UPDATE_ROW_SELECTION",
   UpdateSorting = "UPDATE_SORTING",
@@ -255,6 +258,7 @@ export type ExploreAction =
   | UpdateFilterAction
   | UpdateFilterSortAction
   | UpdateGroupingAction
+  | UpdateRowDisclosureAction
   | UpdateRowPreviewAction
   | UpdateRowSelectionAction
   | UpdateSortingAction
@@ -707,6 +711,12 @@ function exploreReducer(
      **/
     case ExploreActionKind.UpdateGrouping: {
       return updateGroupingAction(state, payload);
+    }
+    /**
+     * Update row disclosure
+     **/
+    case ExploreActionKind.UpdateRowDisclosure: {
+      return updateRowDisclosureAction(state, payload);
     }
     /**
      * Update row preview
