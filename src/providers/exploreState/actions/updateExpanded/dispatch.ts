@@ -2,7 +2,7 @@ import { ExploreActionKind } from "../../../exploreState";
 import { UpdateExpandedAction, UpdateExpandedPayload } from "./types";
 
 /**
- * Action creator for updating the current entity's expanded rows.
+ * Action creator for updating an entity's expanded rows.
  * @param payload - Payload.
  * @returns Action with payload and action type.
  */

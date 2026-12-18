@@ -34,8 +34,6 @@ const EXPANDED = { "name:a": true };
 const OTHER_SORTING = [{ desc: true, id: "size" }];
 const SORTING = [{ desc: false, id: "name" }];
 
-// Whether the viewport is mobile width: the table shows cards.
-let bpDownSm = false;
 const exploreDispatch = jest.fn();
 const track = jest.fn();
 let exploreMode: ExploreMode;
@@ -122,10 +120,6 @@ jest.unstable_mockModule("../src/hooks/useConfig", () => ({
     entityConfig: createEntityConfig(ENTITY_LIST_TYPE),
   })),
 }));
-jest.unstable_mockModule("../src/hooks/useBreakpointHelper", () => ({
-  BREAKPOINT_FN_NAME: { DOWN: "down", ONLY: "only", UP: "up" },
-  useBreakpointHelper: jest.fn(() => bpDownSm),
-}));
 jest.unstable_mockModule("../src/hooks/useExploreState", () => ({
   useExploreState: jest.fn(() => ({ exploreDispatch, exploreState })),
 }));
@@ -140,17 +134,6 @@ const { useAdapter } =
   await import("../src/views/ExploreView/entityList/table/adapter/useAdapter");
 
 /**
- * Returns the payloads of the ResetExpanded actions dispatched so far.
- * @returns Payloads.
- */
-function getExpandedResets(): unknown[] {
-  return exploreDispatch.mock.calls
-    .map(([action]) => action as { payload: unknown; type: string })
-    .filter(({ type }) => type === ExploreActionKind.ResetExpanded)
-    .map(({ payload }) => payload);
-}
-
-/**
  * Returns the payloads of the ProcessExploreResponse actions dispatched so far.
  * @returns Payloads.
  */
@@ -162,7 +145,6 @@ function getExploreResponses(): unknown[] {
 }
 
 beforeEach(() => {
-  bpDownSm = false;
   exploreDispatch.mockClear();
   track.mockClear();
   exploreMode = EXPLORE_MODE.CS_FETCH_CS_FILTERING;
@@ -301,34 +283,23 @@ describe("explore state table adapter", () => {
     });
   });
 
-  it("sends an expanded row change to the explore state", () => {
-    const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
+  // The page's entity list, not the explore state's tab, names the entity whose rows changed: they differ for a
+  // render during an entity switch.
+  it("sends an expanded row change to the explore state for the page's entity list", () => {
+    const { result } = renderHook(() =>
+      useStateAdapter<Row>(OTHER_ENTITY_LIST_TYPE),
+    );
     const expanded = { "name:b": true };
 
     result.current.adapter.onExpandedChange?.(expanded);
 
     expect(exploreDispatch).toHaveBeenCalledWith({
-      payload: { updaterOrValue: expanded },
+      payload: {
+        entityListType: OTHER_ENTITY_LIST_TYPE,
+        updaterOrValue: expanded,
+      },
       type: ExploreActionKind.UpdateExpanded,
     });
-  });
-
-  it("resets every entity's expanded rows when the layout changes between desktop rows and mobile cards", () => {
-    const { rerender } = renderHook(() =>
-      useStateAdapter<Row>(ENTITY_LIST_TYPE),
-    );
-    expect(getExpandedResets()).toEqual([{ defaultState: false }]);
-
-    bpDownSm = true;
-    rerender();
-    expect(getExpandedResets()).toEqual([
-      { defaultState: false },
-      { defaultState: true },
-    ]);
-
-    // A render without a layout change, such as a switch to another entity, resets nothing.
-    rerender();
-    expect(getExpandedResets()).toHaveLength(2);
   });
 
   it("keys the table's rows by the entity's id, not the row index", () => {

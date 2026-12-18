@@ -5,8 +5,9 @@ import { UpdateExpandedPayload } from "./types";
 
 /**
  * Reducer function to handle the "update expanded" action.
- * Updates the expanded rows in the state for the current entity.
- * @param state - Explore State.
+ * Updates the expanded rows of the payload's entity, the entity whose table changed, which can differ from `tabValue`
+ * for a render during an entity switch.
+ * @param state - Explore state.
  * @param payload - Payload.
  * @returns explore state.
  */
@@ -14,15 +15,17 @@ export function updateExpandedAction(
   state: ExploreState,
   payload: UpdateExpandedPayload,
 ): ExploreState {
-  const { entityPageState, tabValue } = state;
+  const { entityListType, updaterOrValue } = payload;
   const expanded = functionalUpdate(
-    payload.updaterOrValue,
-    entityPageState[tabValue].expanded,
+    updaterOrValue,
+    state.entityPageState[entityListType].expanded,
   );
   return {
     ...state,
-    entityPageState: updateEntityPageState(tabValue, entityPageState, {
-      expanded,
-    }),
+    entityPageState: updateEntityPageState(
+      entityListType,
+      state.entityPageState,
+      { expanded },
+    ),
   };
 }

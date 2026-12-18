@@ -28,11 +28,6 @@ function makeConfig(presets: ColumnVisibilityPreset[]): SiteConfig {
 
 let config: SiteConfig;
 
-// Desktop width: the state adapter reads the breakpoint, which needs a theme.
-jest.unstable_mockModule("../src/hooks/useBreakpointHelper", () => ({
-  BREAKPOINT_FN_NAME: { DOWN: "down", ONLY: "only", UP: "up" },
-  useBreakpointHelper: jest.fn(() => false),
-}));
 jest.unstable_mockModule("../src/hooks/useConfig", () => ({
   useConfig: jest.fn(() => ({ config, defaultEntityListType: "files" })),
 }));

@@ -2,7 +2,6 @@ import { jest } from "@jest/globals";
 import type { ExpandedState } from "@tanstack/react-table";
 import type { SiteConfig } from "../src/config/entities";
 import type { ExploreState } from "../src/providers/exploreState";
-import { resetExpandedAction } from "../src/providers/exploreState/actions/resetExpanded/action";
 import { updateExpandedAction } from "../src/providers/exploreState/actions/updateExpanded/action";
 import { initReducerArguments } from "../src/providers/exploreState/initializer/utils";
 
@@ -54,7 +53,7 @@ describe("explore state expanded rows", () => {
 });
 
 describe("updateExpandedAction", () => {
-  it("calls a function updater with the current entity's expanded rows", () => {
+  it("calls a function updater with the payload entity's expanded rows", () => {
     const state = createState({
       [ALIGNMENTS]: true,
       [ANNOTATIONS]: { g2: true },
@@ -62,6 +61,7 @@ describe("updateExpandedAction", () => {
     const updater = jest.fn((): ExpandedState => ({ g1: false, g3: true }));
 
     const { entityPageState } = updateExpandedAction(state, {
+      entityListType: ALIGNMENTS,
       updaterOrValue: updater,
     });
 
@@ -72,59 +72,24 @@ describe("updateExpandedAction", () => {
     });
   });
 
-  it("sets a value's expanded rows on the current entity only, keeping its other state", () => {
+  // The state is on the alignments tab, as during an entity switch whose table renders before the tab catches up.
+  it("sets a value's expanded rows on the payload entity only, keeping its other state, while the tab is another", () => {
     const state = createState({
       [ALIGNMENTS]: true,
       [ANNOTATIONS]: { g2: true },
     });
 
     const { entityPageState } = updateExpandedAction(state, {
+      entityListType: ANNOTATIONS,
       updaterOrValue: { g4: true },
     });
 
-    expect(entityPageState[ALIGNMENTS]).toEqual({
+    expect(entityPageState[ANNOTATIONS]).toEqual({
       expanded: { g4: true },
-      sorting: [{ desc: true, id: ALIGNMENTS }],
+      sorting: [{ desc: true, id: ANNOTATIONS }],
     });
-    expect(entityPageState[ANNOTATIONS].expanded).toBe(
-      state.entityPageState[ANNOTATIONS].expanded,
+    expect(entityPageState[ALIGNMENTS].expanded).toBe(
+      state.entityPageState[ALIGNMENTS].expanded,
     );
-  });
-});
-
-describe("resetExpandedAction", () => {
-  it("collapses every entity's rows with the default state", () => {
-    const state = createState({
-      [ALIGNMENTS]: true,
-      [ANNOTATIONS]: { g2: true },
-      [SAMPLES]: { g5: true },
-    });
-
-    const { entityPageState } = resetExpandedAction(
-      state,
-      { defaultState: true },
-      CONFIG,
-    );
-
-    expect(entityPageState[ALIGNMENTS].expanded).toEqual({});
-    expect(entityPageState[ANNOTATIONS].expanded).toEqual({});
-    expect(entityPageState[SAMPLES].expanded).toEqual({});
-  });
-
-  it("resets each entity's rows to its own initial expanded rows, keeping its other state", () => {
-    const state = createState({
-      [ALIGNMENTS]: {},
-      [ANNOTATIONS]: { g6: true },
-      [SAMPLES]: { g5: true },
-    });
-
-    const { entityPageState } = resetExpandedAction(state, {}, CONFIG);
-
-    expect(entityPageState[ALIGNMENTS]).toEqual({
-      expanded: true,
-      sorting: [{ desc: true, id: ALIGNMENTS }],
-    });
-    expect(entityPageState[ANNOTATIONS].expanded).toEqual({ g2: true });
-    expect(entityPageState[SAMPLES].expanded).toEqual({});
   });
 });

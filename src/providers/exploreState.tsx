@@ -22,8 +22,6 @@ import { useConfig } from "../hooks/useConfig";
 import { useURLFilterParams } from "../hooks/useURLFilterParams/hook";
 import { clearMetaAction } from "./exploreState/actions/clearMeta/action";
 import { ClearMetaAction } from "./exploreState/actions/clearMeta/types";
-import { resetExpandedAction } from "./exploreState/actions/resetExpanded/action";
-import { ResetExpandedAction } from "./exploreState/actions/resetExpanded/types";
 import { resetColumnVisibilityAction } from "./exploreState/actions/resetVisibility/action";
 import { ResetColumnVisibilityAction } from "./exploreState/actions/resetVisibility/types";
 import { stateToUrlAction } from "./exploreState/actions/stateToUrl/action";
@@ -224,7 +222,6 @@ export enum ExploreActionKind {
   PatchExploreResponse = "PATCH_EXPLORE_RESPONSE",
   ProcessExploreResponse = "PROCESS_EXPLORE_RESPONSE",
   ResetColumnVisibility = "RESET_COLUMN_VISIBILITY",
-  ResetExpanded = "RESET_EXPANDED",
   ResetExploreResponse = "RESET_EXPLORE_RESPONSE",
   ResetState = "RESET_STATE",
   SelectEntityType = "SELECT_ENTITY_TYPE",
@@ -258,7 +255,6 @@ export type ExploreAction =
   | SelectEntityTypeAction
   | StateToUrlAction
   | ResetColumnVisibilityAction
-  | ResetExpandedAction
   | UpdateColumnVisibilityAction
   | UpdateEntityFiltersAction
   | UpdateEntityViewAccessAction
@@ -613,12 +609,6 @@ function exploreReducer(
      **/
     case ExploreActionKind.ResetColumnVisibility: {
       return resetColumnVisibilityAction(state, config);
-    }
-    /**
-     * Reset expanded
-     **/
-    case ExploreActionKind.ResetExpanded: {
-      return resetExpandedAction(state, payload, config);
     }
     /**
      * Update entity filters.
