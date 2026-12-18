@@ -28,7 +28,8 @@ export interface CollapsableCellProps<T extends RowData> {
 }
 
 /**
- * Collapsable cell, rendering the row's pinned cell with a toggle that expands the row, and the row's other visible cells in a collapse below it.
+ * Collapsable cell, rendering the row's pinned cell with a toggle that discloses the row's details, and the row's other visible cells in a collapse below it.
+ * Whether the details show is the row's row disclosure state; on a table without the `ROW_DISCLOSURE` feature they never show.
  * A grouped row's collapse shows its sub-rows' visible cells instead.
  * Aggregated cells are not shown. Placeholder cells are not shown either, so no sub-row repeats the grouped column.
  * Each shown cell is preceded by its column meta's header when set.
@@ -44,12 +45,12 @@ export const CollapsableCell = <T extends RowData>({
   row,
 }: CollapsableCellProps<T>): JSX.Element => {
   const [pinnedCell] = getPinnedCellIndex(row);
-  const isExpanded = row.getIsExpanded();
+  const isDisclosed = row.getIsDisclosed?.() ?? false;
   // Generated per instance: every row renders one of these, so a shared id
   // would leave every toggle in the table pointing at the first row's contents.
   const contentsId = useId();
   return (
-    <TableCell isExpanded={isExpanded}>
+    <TableCell isDisclosed={isDisclosed}>
       <PinnedCell>
         {flexRender(pinnedCell.column.columnDef.cell, pinnedCell.getContext())}
         <IconButton
@@ -59,18 +60,18 @@ export const CollapsableCell = <T extends RowData>({
           // disabled: the row cannot open, so advertising a disclosure state
           // would describe an interaction that is not offered.
           aria-controls={isDisabled ? undefined : contentsId}
-          aria-expanded={isDisabled ? undefined : isExpanded}
+          aria-expanded={isDisabled ? undefined : isDisclosed}
           aria-label={getToggleLabel(position ?? row.index)}
           color="ink"
           disabled={isDisabled}
           edge="end"
-          onClick={() => row.toggleExpanded()}
+          onClick={() => row.toggleDisclosed?.()}
           size="large"
         >
           <UnfoldMoreIcon fontSize="small" />
         </IconButton>
       </PinnedCell>
-      <Collapse id={contentsId} in={isExpanded}>
+      <Collapse id={contentsId} in={isDisclosed}>
         <CollapsedContents>
           {getRowVisibleCells(row).map((cell) => {
             if (cell.getIsAggregated()) return null; // Display of aggregated cells is currently not supported.

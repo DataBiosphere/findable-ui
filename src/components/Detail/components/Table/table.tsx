@@ -21,6 +21,7 @@ import { COLUMN_DEF } from "../../../Table/common/columnDef";
 import { ROW_DIRECTION } from "../../../Table/common/entities";
 import { TableHead } from "../../../Table/components/TableHead/tableHead";
 import { TABLE_DOWNLOAD_OPTIONS } from "../../../Table/featureOptions/tableDownload/constants";
+import { ROW_DISCLOSURE } from "../../../Table/features/RowDisclosure/constants";
 import { ROW_POSITION } from "../../../Table/features/RowPosition/constants";
 import { ROW_PREVIEW } from "../../../Table/features/RowPreview/constants";
 import { ROW_SELECTION_VALIDATION } from "../../../Table/features/RowSelectionValidation/constants";
@@ -81,6 +82,7 @@ export const Table = <T extends RowData>({
   const { sx: tableContainerSx } = tableContainer || {};
   const tableInstance = useReactTable({
     _features: [
+      ROW_DISCLOSURE,
       ROW_POSITION,
       ROW_PREVIEW,
       ROW_SELECTION_VALIDATION,

@@ -56,12 +56,14 @@ function createExploreState(state: Partial<ExploreState> = {}): ExploreState {
       [ENTITY_LIST_TYPE]: {
         columnVisibility: {},
         grouping: [],
+        rowDisclosure: { "1": true },
         rowSelection: {},
         sorting: SORTING,
       },
       [OTHER_ENTITY_LIST_TYPE]: {
         columnVisibility: { size: false },
         grouping: [],
+        rowDisclosure: {},
         rowSelection: {},
         sorting: OTHER_SORTING,
       },
@@ -159,6 +161,7 @@ describe("explore state table adapter", () => {
       columnVisibility: {},
       grouping: [],
       pagination: { pageIndex: 0, pageSize: 25 },
+      rowDisclosure: { "1": true },
       rowPreview: undefined,
       rowSelection: {},
       sorting: SORTING,
@@ -183,7 +186,24 @@ describe("explore state table adapter", () => {
     expect(result.current.adapter.state).toMatchObject({
       columnVisibility: { size: false },
       grouping: [],
+      rowDisclosure: {},
       sorting: OTHER_SORTING,
+    });
+  });
+
+  // The page's entity list, not the explore state's tab, names the entity whose cards changed: they differ for a
+  // render during an entity switch.
+  it("sends a row disclosure change to the explore state for the page's entity list", () => {
+    const { result } = renderHook(() =>
+      useStateAdapter<Row>(OTHER_ENTITY_LIST_TYPE),
+    );
+    const updaterOrValue = { "2": true };
+
+    result.current.adapter.onRowDisclosureChange?.(updaterOrValue);
+
+    expect(exploreDispatch).toHaveBeenCalledWith({
+      payload: { entityListType: OTHER_ENTITY_LIST_TYPE, updaterOrValue },
+      type: ExploreActionKind.UpdateRowDisclosure,
     });
   });
 

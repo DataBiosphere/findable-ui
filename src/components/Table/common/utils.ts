@@ -203,17 +203,6 @@ export function isClientFilteringEnabled(exploreMode: ExploreMode): boolean {
 }
 
 /**
- * Returns true if the collapsable row is disabled; i.e. only one column is visible.
- * @param tableInstance - Table instance.
- * @returns true if the collapsable row is disabled.
- */
-export function isCollapsableRowDisabled<T extends RowData>(
-  tableInstance: Table<T>,
-): boolean {
-  return tableInstance.getVisibleLeafColumns().length === 1;
-}
-
-/**
  * Returns sort return value from the compare function. The compare function is dependent on the row value type:
  * - row values of type "array" use a compare function based off React Table "basic" compare function,
  * - all other row values use the React Table "alphanumeric" compare function.

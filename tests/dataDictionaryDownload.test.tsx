@@ -4,6 +4,7 @@ import { composeStories } from "@storybook/react";
 import "@testing-library/jest-dom";
 import { render, renderHook, screen } from "@testing-library/react";
 import type { DataDictionaryConfig } from "../src/common/entities";
+import { mockMatchMediaMatchesAll } from "./utils/matchMedia";
 
 jest.unstable_mockModule("../src/hooks/useConfig", () => ({
   useConfig: jest.fn(),
@@ -29,30 +30,6 @@ const DATA_DICTIONARY_CONFIG: DataDictionaryConfig = {
   tableOptions: { columns: [] },
 };
 
-/**
- * Stubs window.matchMedia (absent in jsdom) so every media query matches, as below 820px.
- * @returns Function restoring jsdom's missing matchMedia.
- */
-function mockMatchMediaBelow820(): () => void {
-  Object.defineProperty(window, "matchMedia", {
-    configurable: true,
-    value: (query: string) => ({
-      addEventListener: jest.fn(),
-      addListener: jest.fn(),
-      dispatchEvent: jest.fn(),
-      matches: true,
-      media: query,
-      onchange: null,
-      removeEventListener: jest.fn(),
-      removeListener: jest.fn(),
-    }),
-    writable: true,
-  });
-  return () => {
-    Reflect.deleteProperty(window, "matchMedia");
-  };
-}
-
 describe("DataDictionaryDownload", () => {
   it("renders a download link with the configured href and label", () => {
     render(<WithDownload />);
@@ -70,7 +47,7 @@ describe("DataDictionaryDownload", () => {
     let restoreMatchMedia: () => void;
 
     beforeEach(() => {
-      restoreMatchMedia = mockMatchMediaBelow820();
+      restoreMatchMedia = mockMatchMediaMatchesAll();
     });
 
     afterEach(() => {

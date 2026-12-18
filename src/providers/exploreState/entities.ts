@@ -11,6 +11,7 @@ import {
   SelectCategory,
   SelectedFilter,
 } from "../../common/entities";
+import type { RowDisclosureState } from "../../components/Table/features/RowDisclosure/types";
 import { RowPreviewState } from "../../components/Table/features/RowPreview/entities";
 import {
   CategoryGroup,
@@ -28,6 +29,7 @@ export interface EntityPageState {
   columnVisibility: VisibilityState;
   enableRowSelection: boolean;
   grouping: GroupingState;
+  rowDisclosure: RowDisclosureState;
   rowPreview: RowPreviewState;
   rowSelection: RowSelectionState;
   sorting: ColumnSort[];

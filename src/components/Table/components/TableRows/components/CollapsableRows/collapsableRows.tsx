@@ -1,9 +1,7 @@
 import { Row, RowData, Table } from "@tanstack/react-table";
 import { Fragment, JSX } from "react";
-import { isCollapsableRowDisabled } from "../../../../common/utils";
 import type { TableVirtualizer } from "../../../../hooks/UseVirtualization/types";
 import { CollapsableTableRow } from "../../../TableRow/components/CollapsableTableRow/collapsableTableRow";
-import { useCollapsableRows } from "./hook";
 import { getSubRowSelectionSignature } from "./utils";
 
 /**
@@ -28,10 +26,7 @@ export const CollapsableRows = <T extends RowData>({
   tableInstance,
   virtualizer,
 }: CollapsableRowsProps<T>): JSX.Element => {
-  useCollapsableRows(tableInstance);
   const { grouping } = tableInstance.getState();
-  // Table-level, so compute once and pass to each row (a change re-renders all).
-  const isDisabled = isCollapsableRowDisabled(tableInstance);
   const virtualItems = virtualizer.getVirtualItems();
   return (
     <Fragment>
@@ -43,8 +38,8 @@ export const CollapsableRows = <T extends RowData>({
           <CollapsableTableRow
             key={row.id}
             cells={row.getVisibleCells()}
-            isDisabled={isDisabled}
-            isExpanded={row.getIsExpanded()}
+            isDisabled={!(row.getCanDisclose?.() ?? false)}
+            isDisclosed={row.getIsDisclosed?.() ?? false}
             isPreview={row.getIsPreview()}
             isSelected={row.getIsSelected()}
             measureElement={virtualizer.measureElement}

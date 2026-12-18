@@ -10,7 +10,7 @@ export interface CollapsableTableRowProps<T extends RowData> {
   // destructured.
   cells: Cell<T, unknown>[];
   isDisabled: boolean;
-  isExpanded: boolean;
+  isDisclosed: boolean;
   isPreview: boolean;
   isSelected: boolean;
   measureElement: (element: Element | null) => void;
