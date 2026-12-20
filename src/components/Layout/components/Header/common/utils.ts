@@ -165,6 +165,7 @@ export function isSocialsVisible(
 
 /**
  * Returns the navigation link with the selected matches, for the current breakpoint.
+ * The link's configured selected patterns are kept, and the patterns built from its URL and menu items are added.
  * @param navLinkItem - Navigation link.
  * @param breakpoint - Breakpoint.
  * @returns navigation link with the selected matches.
@@ -173,7 +174,7 @@ function mapSelectedMatches(
   navLinkItem: NavLinkItem,
   breakpoint?: Breakpoint,
 ): NavLinkItem {
-  const setOfPatterns = new Set<string>();
+  const setOfPatterns = new Set<string>(navLinkItem.selectedPatterns);
   // Add selected pattern for the current navigation link.
   addSelectedPattern(setOfPatterns, navLinkItem, breakpoint);
   const cloneLink = { ...navLinkItem };
