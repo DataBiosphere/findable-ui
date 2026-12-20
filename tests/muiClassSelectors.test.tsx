@@ -105,27 +105,32 @@ describe("MUI class selectors", () => {
     ).not.toBeNull();
   });
 
-  it("should indent the header's first primary nav button by 24px", () => {
-    const { container } = render(
-      <ThemeProvider theme={THEME}>
-        <Left data-testid="left">
-          <Button color="primary" variant="nav">
-            Button
-          </Button>
-        </Left>
-      </ThemeProvider>,
-    );
-    const left = getElement(container, "[data-testid='left']");
+  it.each([
+    ["unselected", "nav"],
+    ["selected", "activeNav"],
+  ] as const)(
+    "should indent the header's first primary nav button by 16px when %s",
+    (_, variant) => {
+      const { container } = render(
+        <ThemeProvider theme={THEME}>
+          <Left data-testid="left">
+            <Button color="primary" variant={variant}>
+              Button
+            </Button>
+          </Left>
+        </ThemeProvider>,
+      );
+      const left = getElement(container, "[data-testid='left']");
+      const selector = `.MuiButton-${variant}.MuiButton-colorPrimary:first-child`;
 
-    expect(
-      getEmotionStyles(left)[
-        "& .MuiButton-nav.MuiButton-colorPrimary:first-child:not(style)"
-      ]["margin-left"],
-    ).toBe("24px");
-    expect(
-      left.querySelector(".MuiButton-nav.MuiButton-colorPrimary:first-child"),
-    ).not.toBeNull();
-  });
+      expect(
+        Object.entries(getEmotionStyles(left)).find(([key]) =>
+          key.split(",").includes(`& ${selector}:not(style)`),
+        )?.[1]["margin-left"],
+      ).toBe("16px");
+      expect(left.querySelector(selector)).not.toBeNull();
+    },
+  );
 });
 
 describe("Stepper", () => {
