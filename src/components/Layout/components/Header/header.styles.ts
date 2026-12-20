@@ -55,9 +55,11 @@ export const Left = styled.div`
   grid-area: left;
   justify-content: flex-start;
 
-  .MuiButton-nav.MuiButton-colorPrimary {
+  /* The first link keeps its margin when selected, so the links don't move. */
+  .MuiButton-nav.MuiButton-colorPrimary,
+  .MuiButton-activeNav.MuiButton-colorPrimary {
     &:first-child:not(style)${ignoreSsrWarning} {
-      margin-left: 24px;
+      margin-left: 16px;
     }
   }
 `;
