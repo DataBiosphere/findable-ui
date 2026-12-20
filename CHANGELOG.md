@@ -1,5 +1,12 @@
 # Changelog
 
+## [67.0.1](https://github.com/DataBiosphere/findable-ui/compare/v67.0.0...v67.0.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* keep a header link's configured `selectedPatterns` alongside the patterns built from its URL ([#1461](https://github.com/DataBiosphere/findable-ui/issues/1461)) ([f7570ce](https://github.com/DataBiosphere/findable-ui/commit/f7570cee9e6f0cd32cbd815f6fdb9658c286b44b))
+
 ## [67.0.0](https://github.com/DataBiosphere/findable-ui/compare/v66.0.0...v67.0.0) (2026-12-18)
 
 
