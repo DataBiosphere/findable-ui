@@ -84,8 +84,13 @@ export const Table = <T extends RowData>({
   } = table;
   const gridTemplateColumns = getColumnTrackSizing(getVisibleFlatColumns());
   const noResults = !loading && (!rows || rows.length === 0);
-  // The observers restart when the table is rendered again after "No Results".
-  useStickyHeadColumns(scrollElementRef, gridTemplateColumns, !noResults);
+  // The pinned head copy follows the table's column widths. The observers restart when the copy is rendered again: after
+  // "No Results", or when the rows start virtualizing against the page.
+  useStickyHeadColumns(
+    scrollElementRef,
+    gridTemplateColumns,
+    !noResults && pageScroll,
+  );
   // The pinned head's height, for the index page's scroll padding: a column title can wrap.
   // Observing restarts when the pinned head is rendered again: after "No Results", or when the scroll element changes.
   const { ref: stickyHeadRef } = useLayoutHeight<HTMLDivElement>(

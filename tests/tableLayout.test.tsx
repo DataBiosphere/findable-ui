@@ -92,7 +92,7 @@ describe("Table layout", () => {
     ).not.toBe(container);
   });
 
-  it("measures the pinned head copy's height when it appears after the table first renders", () => {
+  it("measures the pinned head copy's height, and tracks the table's column widths, when the copy appears after the table first renders", () => {
     const observe = jest.fn();
     jest.spyOn(globalThis, "ResizeObserver").mockImplementation(
       () =>
@@ -109,5 +109,9 @@ describe("Table layout", () => {
     const stickyHead = container.querySelector("[aria-hidden='true'] > div");
     expect(stickyHead).not.toBeNull();
     expect(observe).toHaveBeenCalledWith(stickyHead);
+    // The copy's column widths follow the table's own columns.
+    expect(observe).toHaveBeenCalledWith(
+      container.querySelector(".MuiTableContainer-root table"),
+    );
   });
 });

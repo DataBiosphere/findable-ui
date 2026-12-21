@@ -48,6 +48,9 @@ const COLUMNS = [columnHelper.accessor("name", { header: "Name" })];
 const LONG_DATA: Row[] = Array.from({ length: 200 }, (_, index) => ({
   name: `row ${index}`,
 }));
+// Layout for the virtualized row tests: the scroll box (and jsdom's 768px window) shows about a dozen 56px rows.
+const ROW_HEIGHT = 56;
+const SCROLL_BOX_HEIGHT = 700;
 // Options that register the virtualization feature and enable it; each test chooses the scroll element.
 const VIRTUALIZED: Partial<TableOptions<Row>> = {
   _features: [VIRTUALIZATION],
@@ -345,22 +348,52 @@ describe("Scrolling index table", () => {
       expect(screen.getByText("row 199")).toBeTruthy();
     });
 
-    it("renders only some of the rows for a table that virtualizes them", () => {
-      render(
-        <LongTableBody
-          options={{
-            _features: [ROW_PREVIEW, VIRTUALIZATION],
-            enableVirtualization: true,
-            virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.TABLE,
-          }}
-        />,
-      );
-      // jsdom lays nothing out, so the scroll box shows no rows and only the overscan, if any, renders.
-      expect(screen.queryAllByRole("row").length).toBeLessThan(
-        LONG_DATA.length,
-      );
-      expect(screen.queryByText("row 199")).toBeNull();
-    });
+    /**
+     * Gives every element a layout, which jsdom lacks: the virtualizer reads the scroll box's height from clientHeight and each
+     * row's height from offsetHeight.
+     */
+    function mockLayout(): void {
+      jest
+        .spyOn(HTMLElement.prototype, "clientHeight", "get")
+        .mockReturnValue(SCROLL_BOX_HEIGHT);
+      jest
+        .spyOn(HTMLElement.prototype, "offsetHeight", "get")
+        .mockReturnValue(ROW_HEIGHT);
+    }
+
+    it.each([
+      ["the table's own scroll box", VIRTUALIZATION_SCROLL_ELEMENT.TABLE],
+      [
+        "the page, where the browser lacks the page scroll layout",
+        VIRTUALIZATION_SCROLL_ELEMENT.PAGE,
+      ],
+    ])(
+      "renders the rows in view and the overscan, not every row, for a table that virtualizes them against %s",
+      (_, scrollElement) => {
+        mockCssSupports(false);
+        mockLayout();
+        // The page is at its top. (Each test's cleanup removes the property, so set it here.)
+        Object.defineProperty(window, "scrollY", {
+          configurable: true,
+          value: 0,
+        });
+        render(
+          <LongTableBody
+            options={{
+              _features: [ROW_PREVIEW, VIRTUALIZATION],
+              enableVirtualization: true,
+              virtualizationScrollElement: scrollElement,
+            }}
+          />,
+        );
+        // The first rows are in view; the rows past the overscan aren't rendered.
+        expect(screen.getByText("row 0")).toBeTruthy();
+        const rendered = screen.getAllByRole("row").length;
+        expect(rendered).toBeGreaterThan(1);
+        expect(rendered).toBeLessThan(LONG_DATA.length / 2);
+        expect(screen.queryByText("row 199")).toBeNull();
+      },
+    );
   });
 
   describe("useVirtualization utils", () => {
