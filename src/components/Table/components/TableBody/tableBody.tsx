@@ -14,17 +14,17 @@ export interface TableBodyProps<T extends RowData> {
   rowDirection: ROW_DIRECTION;
   rows: Row<T>[];
   tableInstance: Table<T>;
-  virtualizer: TableVirtualizer;
+  virtualizer: TableVirtualizer | undefined;
 }
 
 /**
- * Table body, rendering the virtualized rows between top and bottom spacer rows.
- * Rows render as table rows in the default row direction and as collapsable rows otherwise.
+ * Table body, rendering the virtualized rows between top and bottom spacer rows, or every row when the table doesn't
+ * virtualize its rows. Rows render as table rows in the default row direction and as collapsable rows otherwise.
  * @param props - Component props.
  * @param props.rowDirection - Row direction.
- * @param props.rows - Rows to virtualize.
+ * @param props.rows - Rows.
  * @param props.tableInstance - TanStack table instance.
- * @param props.virtualizer - Row virtualizer.
+ * @param props.virtualizer - Row virtualizer; undefined when the table doesn't virtualize its rows.
  * @returns The table body.
  */
 export const TableBody = <T extends RowData>({
@@ -35,7 +35,9 @@ export const TableBody = <T extends RowData>({
 }: TableBodyProps<T>): JSX.Element => {
   return (
     <MTableBody>
-      <VirtualizedRow isUpperRow={true} virtualizer={virtualizer} />
+      {virtualizer && (
+        <VirtualizedRow isUpperRow={true} virtualizer={virtualizer} />
+      )}
       {rowDirection === ROW_DIRECTION.DEFAULT ? (
         <TableRows rows={rows} virtualizer={virtualizer} />
       ) : (
@@ -45,7 +47,9 @@ export const TableBody = <T extends RowData>({
           virtualizer={virtualizer}
         />
       )}
-      <VirtualizedRow isUpperRow={false} virtualizer={virtualizer} />
+      {virtualizer && (
+        <VirtualizedRow isUpperRow={false} virtualizer={virtualizer} />
+      )}
     </MTableBody>
   );
 };

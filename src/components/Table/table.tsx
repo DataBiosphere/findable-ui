@@ -41,8 +41,6 @@ import { GridTable, StyledStickyHead, StyledTableScroll } from "./table.styles";
 export interface TableProps<T extends RowData> {
   listView?: ListViewConfig;
   loading: boolean;
-  /** Whether the page scrolls rather than the table, as on the index page: the column head pins through a copy, and rows are virtualized against the page. Defaults to false. */
-  pageScroll?: boolean;
   table: TanStackTable<T>;
 }
 
@@ -53,14 +51,12 @@ export interface TableProps<T extends RowData> {
  * @param props - Component props.
  * @param props.listView - List view config; pagination is hidden when its disablePagination is true.
  * @param props.loading - Whether the table data is loading.
- * @param props.pageScroll - Whether the page scrolls rather than the table; defaults to false, where the table scrolls in its own box.
  * @param props.table - TanStack table instance.
  * @returns The table, or the no results message.
  */
 export const Table = <T extends RowData>({
   listView,
   loading,
-  pageScroll = false,
   table,
 }: TableProps<T>): JSX.Element => {
   const bpDownSm = useBreakpointHelper(BREAKPOINT_FN_NAME.DOWN, "sm");
@@ -73,11 +69,13 @@ export const Table = <T extends RowData>({
   const rowDirection = bpDownSm
     ? ROW_DIRECTION.VERTICAL
     : ROW_DIRECTION.DEFAULT;
-  const { rows, scrollElementRef, virtualizer } = useVirtualization({
-    pageScroll,
-    rowDirection,
-    table,
-  });
+  // The rows virtualize against the page when the table's `virtualizationScrollElement` is the page: the column head then pins through a copy.
+  const { pageScroll, rows, scrollElementRef, virtualizer } = useVirtualization(
+    {
+      rowDirection,
+      table,
+    },
+  );
 
   const {
     getVisibleFlatColumns,
@@ -89,9 +87,10 @@ export const Table = <T extends RowData>({
   // The observers restart when the table is rendered again after "No Results".
   useStickyHeadColumns(scrollElementRef, gridTemplateColumns, !noResults);
   // The pinned head's height, for the index page's scroll padding: a column title can wrap.
+  // Observing restarts when the pinned head is rendered again: after "No Results", or when the scroll element changes.
   const { ref: stickyHeadRef } = useLayoutHeight<HTMLDivElement>(
     PROPERTY.TABLE_HEAD_HEIGHT,
-    noResults,
+    noResults || !pageScroll,
   );
 
   const handleTableNextPage = useCallback((): void => {
@@ -168,9 +167,9 @@ export const Table = <T extends RowData>({
         loading={loading}
         panelStyle={LOADING_PANEL_STYLE.INHERIT}
       />
-      {pageScroll ? (
-        <StyledTableScroll>
-          {/* A copy of the column head that pins as the page scrolls. */}
+      <StyledTableScroll>
+        {pageScroll && (
+          /* A copy of the column head that pins as the page scrolls. */
           <StyledStickyHead aria-hidden>
             <div ref={stickyHeadRef}>
               <GridTable
@@ -183,11 +182,9 @@ export const Table = <T extends RowData>({
               </GridTable>
             </div>
           </StyledStickyHead>
-          {tableContainer}
-        </StyledTableScroll>
-      ) : (
-        tableContainer
-      )}
+        )}
+        {tableContainer}
+      </StyledTableScroll>
       {!disablePagination && (
         <TablePagination
           canNextPage={canNextPage()}

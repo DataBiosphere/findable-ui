@@ -1,6 +1,10 @@
 import type { ColumnDef, RowData } from "@tanstack/react-table";
 import { CORE_FEATURES } from "../src/components/Table/coreOptions/features/constants";
 import { OPTIONS_INITIAL_STATE } from "../src/components/Table/features/OptionsInitialState/constants";
+import {
+  VIRTUALIZATION,
+  VIRTUALIZATION_SCROLL_ELEMENT,
+} from "../src/components/Table/features/Virtualization/constants";
 import { getTableOptions as getClientFilterTableOptions } from "../src/views/ExploreView/entityList/table/strategies/CSFetchCSFilter/tableOptions/utils";
 import { getTableOptions as getServerFilterTableOptions } from "../src/views/ExploreView/entityList/table/strategies/SSFetchSSFilter/tableOptions/utils";
 
@@ -62,6 +66,16 @@ describe.each([
       OPTIONS_INITIAL_STATE,
     ]);
     expect(options.getCoreRowModel).toEqual(expect.any(Function));
+  });
+
+  it("virtualizes its rows against the page", () => {
+    const options = getTableOptions<Row>({ columns: COLUMNS, data: DATA });
+
+    expect(options._features).toContain(VIRTUALIZATION);
+    expect(options).toMatchObject({
+      enableVirtualization: true,
+      virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.PAGE,
+    });
   });
 
   it("sets the feature options, with a default for each option an entity can set", () => {

@@ -17,3 +17,14 @@ global.ResizeObserver = jest.fn().mockImplementation(() => ({
 // Polyfill TextEncoder/TextDecoder for environments (like Jest) where they're not globally available
 global.TextEncoder = global.TextEncoder || TextEncoder;
 global.TextDecoder = global.TextDecoder || TextDecoder;
+
+// Polyfill CSS.supports, which jsdom lacks: no feature query holds, as in a browser without scroll-driven animations
+if (typeof CSS === "undefined" || typeof CSS.supports !== "function") {
+  Object.defineProperty(globalThis, "CSS", {
+    configurable: true,
+    value: {
+      ...(typeof CSS === "undefined" ? {} : CSS),
+      supports: (): boolean => false,
+    },
+  });
+}

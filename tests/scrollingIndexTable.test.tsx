@@ -11,21 +11,33 @@ import { JSX } from "react";
 import { COLUMN_DEF } from "../src/components/Table/common/columnDef";
 import { STICKY_HEAD_COLUMNS } from "../src/components/Table/common/constants";
 import { ROW_DIRECTION } from "../src/components/Table/common/entities";
+import { TableBody } from "../src/components/Table/components/TableBody/tableBody";
 import {
   STICKY_HEAD_CONTEXT_VALUE,
   TableHeadContext,
 } from "../src/components/Table/components/TableHead/context";
 import { TableHead } from "../src/components/Table/components/TableHead/tableHead";
 import { VirtualizedRow } from "../src/components/Table/components/TableRows/components/VirtualizedRow/virtualizedRow";
+import { ROW_PREVIEW } from "../src/components/Table/features/RowPreview/constants";
+import {
+  VIRTUALIZATION,
+  VIRTUALIZATION_SCROLL_ELEMENT,
+} from "../src/components/Table/features/Virtualization/constants";
 import { observeColumnTracks } from "../src/components/Table/hooks/UseStickyHeadColumns/utils";
 import { useVirtualization } from "../src/components/Table/hooks/UseVirtualization/hook";
-import type { TableVirtualizer } from "../src/components/Table/hooks/UseVirtualization/types";
+import type {
+  TableVirtualizer,
+  UseVirtualizationProps,
+} from "../src/components/Table/hooks/UseVirtualization/types";
 import {
   getScrollMargin,
   observeScrollMargin,
   supportsPageScroll,
 } from "../src/components/Table/hooks/UseVirtualization/utils";
+import { useVirtualizationScrollElement } from "../src/components/Table/hooks/UseVirtualizationScrollElement/hook";
+import { getServerScrollElement } from "../src/components/Table/hooks/UseVirtualizationScrollElement/utils";
 import { SUPPORTS_SCROLL_DRIVEN_ANIMATIONS } from "../src/styles/common/constants/supports";
+import { mockCssSupports } from "./utils/cssSupports";
 
 interface Row {
   name: string;
@@ -33,6 +45,14 @@ interface Row {
 
 const columnHelper = createColumnHelper<Row>();
 const COLUMNS = [columnHelper.accessor("name", { header: "Name" })];
+const LONG_DATA: Row[] = Array.from({ length: 200 }, (_, index) => ({
+  name: `row ${index}`,
+}));
+// Options that register the virtualization feature and enable it; each test chooses the scroll element.
+const VIRTUALIZED: Partial<TableOptions<Row>> = {
+  _features: [VIRTUALIZATION],
+  enableVirtualization: true,
+};
 
 /**
  * Renders a sortable, selectable table's head, as the pinned copy or the table's own.
@@ -111,23 +131,6 @@ function spacerHeight(
 }
 
 /**
- * Mocks the browser's CSS.supports.
- * @param supports - Result, or a mock to inspect calls.
- * @returns The mock.
- */
-function mockCssSupports(
-  supports: boolean | jest.Mock<(condition: string) => boolean>,
-): jest.Mock<(condition: string) => boolean> {
-  const mock =
-    typeof supports === "boolean" ? jest.fn(() => supports) : supports;
-  Object.defineProperty(globalThis, "CSS", {
-    configurable: true,
-    value: { supports: mock },
-  });
-  return mock;
-}
-
-/**
  * Builds a table container with its pinned head copy just before it, as the Table renders them.
  * @param tableHtml - The table's markup.
  * @returns The head copy and the container.
@@ -175,38 +178,77 @@ describe("Scrolling index table", () => {
 
   describe("useVirtualization", () => {
     /**
-     * Renders the hook with a one-row table and returns the virtualizer's scroll element.
-     * @param pageScroll - Whether the page scrolls rather than the table.
-     * @returns The element the virtualizer scrolls against.
+     * Renders the hook with a one-row table built from the given options.
+     * @param options - Table options, e.g. the features and the virtualization options.
+     * @returns The hook's result.
      */
-    function scrollElement(pageScroll?: boolean): unknown {
+    function renderVirtualization(
+      options: Partial<TableOptions<Row>>,
+    ): UseVirtualizationProps<Row> {
       const { result } = renderHook(() => {
         const table = useReactTable<Row>({
           columns: COLUMNS,
           data: [{ name: "a" }],
           getCoreRowModel: getCoreRowModel(),
+          ...options,
         });
         return useVirtualization({
-          pageScroll,
           rowDirection: ROW_DIRECTION.DEFAULT,
           table,
         });
       });
-      return result.current.virtualizer.options.getScrollElement();
+      return result.current;
     }
 
-    it("virtualizes against the table's own scroll container by default, as consumers' tables expect", () => {
-      mockCssSupports(true);
-      expect(scrollElement()).not.toBe(window);
+    it.each([
+      [
+        "a table without the feature, even with virtualization enabled",
+        { enableVirtualization: true },
+      ],
+      [
+        "a table with the feature that doesn't enable it",
+        { _features: [VIRTUALIZATION] },
+      ],
+    ])("builds no virtualizer for %s", (_, options) => {
+      const { pageScroll, virtualizer } = renderVirtualization({
+        ...options,
+        virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.PAGE,
+      });
+      expect(virtualizer).toBeUndefined();
+      expect(pageScroll).toBe(false);
     });
 
-    it("virtualizes against the page with page scroll, where supported", () => {
-      mockCssSupports(true);
-      expect(scrollElement(true)).toBe(window);
+    it("virtualizes against the page when the table chooses the page, even where the browser lacks the page scroll layout", () => {
+      mockCssSupports(false);
+      const { pageScroll, virtualizer } = renderVirtualization({
+        ...VIRTUALIZED,
+        virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.PAGE,
+      });
+      expect(virtualizer?.options.getScrollElement()).toBe(window);
+      expect(pageScroll).toBe(true);
+    });
+
+    it("virtualizes against the table's own scroll box when the table chooses it", () => {
+      const { pageScroll, scrollElementRef, virtualizer } =
+        renderVirtualization({
+          ...VIRTUALIZED,
+          virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.TABLE,
+        });
+      scrollElementRef.current = document.createElement("div");
+      expect(virtualizer?.options.getScrollElement()).toBe(
+        scrollElementRef.current,
+      );
+      expect(pageScroll).toBe(false);
+    });
+
+    it("throws when the table enables virtualization without a scroll element", () => {
+      jest.spyOn(console, "error").mockImplementation(() => undefined);
+      expect(() => renderVirtualization(VIRTUALIZED)).toThrow(
+        "virtualizationScrollElement",
+      );
     });
 
     it('observes the table\'s offset again when rows come back, e.g. after "No Results"', () => {
-      mockCssSupports(true);
       const observe = jest.fn();
       jest.spyOn(globalThis, "ResizeObserver").mockImplementation(
         () =>
@@ -220,12 +262,13 @@ describe("Scrolling index table", () => {
       const { rerender } = renderHook(
         ({ data }: { data: Row[] }) => {
           const table = useReactTable<Row>({
+            ...VIRTUALIZED,
             columns: COLUMNS,
             data,
             getCoreRowModel: getCoreRowModel(),
+            virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.PAGE,
           });
           const result = useVirtualization({
-            pageScroll: true,
             rowDirection: ROW_DIRECTION.DEFAULT,
             table,
           });
@@ -239,10 +282,84 @@ describe("Scrolling index table", () => {
       rerender({ data: [{ name: "a" }] });
       expect(observe).toHaveBeenCalledTimes(1);
     });
+  });
 
-    it("falls back to the table's scroll container where page scroll isn't supported", () => {
+  describe("useVirtualizationScrollElement", () => {
+    it("chooses the table's own scroll box where the browser lacks the page scroll layout", () => {
       mockCssSupports(false);
-      expect(scrollElement(true)).not.toBe(window);
+      const { result } = renderHook(() => useVirtualizationScrollElement());
+      expect(result.current).toBe(VIRTUALIZATION_SCROLL_ELEMENT.TABLE);
+    });
+
+    it("chooses the page on the server and in the hydration render, as the page scroll layout renders there", () => {
+      expect(getServerScrollElement()).toBe(VIRTUALIZATION_SCROLL_ELEMENT.PAGE);
+    });
+
+    it("chooses the page where the browser supports the page scroll layout", () => {
+      mockCssSupports(true);
+      const { result } = renderHook(() => useVirtualizationScrollElement());
+      expect(result.current).toBe(VIRTUALIZATION_SCROLL_ELEMENT.PAGE);
+    });
+  });
+
+  describe("TableBody", () => {
+    /**
+     * Renders a 200-row table's body, virtualized as the given options say.
+     * @param props - Props.
+     * @param props.options - Table options, e.g. the features and the virtualization options.
+     * @returns The table body in its scroll box.
+     */
+    function LongTableBody({
+      options,
+    }: {
+      options: Partial<TableOptions<Row>>;
+    }): JSX.Element {
+      const table = useReactTable<Row>({
+        _features: [ROW_PREVIEW],
+        columns: COLUMNS,
+        data: LONG_DATA,
+        getCoreRowModel: getCoreRowModel(),
+        ...options,
+      });
+      const { rows, scrollElementRef, virtualizer } = useVirtualization({
+        rowDirection: ROW_DIRECTION.DEFAULT,
+        table,
+      });
+      return (
+        <div ref={scrollElementRef}>
+          <table>
+            <TableBody
+              rowDirection={ROW_DIRECTION.DEFAULT}
+              rows={rows}
+              tableInstance={table}
+              virtualizer={virtualizer}
+            />
+          </table>
+        </div>
+      );
+    }
+
+    it("renders every row, and no spacer row, for a table that doesn't virtualize its rows", () => {
+      render(<LongTableBody options={{}} />);
+      expect(screen.getAllByRole("row")).toHaveLength(LONG_DATA.length);
+      expect(screen.getByText("row 199")).toBeTruthy();
+    });
+
+    it("renders only some of the rows for a table that virtualizes them", () => {
+      render(
+        <LongTableBody
+          options={{
+            _features: [ROW_PREVIEW, VIRTUALIZATION],
+            enableVirtualization: true,
+            virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.TABLE,
+          }}
+        />,
+      );
+      // jsdom lays nothing out, so the scroll box shows no rows and only the overscan, if any, renders.
+      expect(screen.queryAllByRole("row").length).toBeLessThan(
+        LONG_DATA.length,
+      );
+      expect(screen.queryByText("row 199")).toBeNull();
     });
   });
 

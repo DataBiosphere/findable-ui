@@ -26,6 +26,10 @@ import {
   TableDownloadInstance,
   TableDownloadOptions,
 } from "./TableDownload/types";
+import type {
+  VirtualizationInstance,
+  VirtualizationOptions,
+} from "./Virtualization/types";
 
 export type CustomFeatureColumn = TableDownloadColumn;
 
@@ -37,7 +41,8 @@ export interface CustomFeatureInstance<T extends RowData>
     ColumnVisibilityPresetsInstance,
     RowDisclosureInstance,
     TableDownloadInstance,
-    RowPreviewInstance<T> {}
+    RowPreviewInstance<T>,
+    VirtualizationInstance {}
 
 export type CustomFeatureInitialTableState = Partial<
   RowDisclosureTableState & RowPreviewTableState
@@ -54,7 +59,8 @@ export interface CustomFeatureOptions<T extends RowData>
     RowDisclosureOptions<T>,
     RowPositionOptions,
     RowPreviewOptions,
-    RowSelectionValidationOptions<T> {}
+    RowSelectionValidationOptions<T>,
+    VirtualizationOptions {}
 
 /**
  * Custom feature APIs added to the TanStack row.

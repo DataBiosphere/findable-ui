@@ -1,6 +1,8 @@
 import { Row, RowData, Table } from "@tanstack/react-table";
 import { SUPPORTS_SCROLL_DRIVEN_ANIMATIONS } from "../../../../styles/common/constants/supports";
 import { ROW_DIRECTION } from "../../common/entities";
+import { VIRTUALIZATION } from "../../features/Virtualization/constants";
+import type { VirtualizationScrollElement } from "../../features/Virtualization/types";
 
 /**
  * Filters and returns the appropriate rows for a virtualized table based on row direction
@@ -25,6 +27,27 @@ export function getRowsForVirtualization<T extends RowData>(
 
   // If the row direction is VERTICAL, return only grouped rows.
   return rows.filter(({ getIsGrouped }) => getIsGrouped());
+}
+
+/**
+ * Returns the element the table's rows virtualize against: none unless the table registers the `VIRTUALIZATION` feature and
+ * enables it, and otherwise the page or the table's own scroll box, as the table's `virtualizationScrollElement` option says.
+ * @param table - Table.
+ * @returns The scroll element, or undefined when the rows aren't virtualized.
+ * @throws If virtualization is enabled without a `virtualizationScrollElement`.
+ */
+export function getVirtualizationScrollElement<T extends RowData>(
+  table: Table<T>,
+): VirtualizationScrollElement | undefined {
+  if (!table._features.includes(VIRTUALIZATION) || !table.getCanVirtualize())
+    return;
+  const { virtualizationScrollElement } = table.options;
+  if (!virtualizationScrollElement) {
+    throw new Error(
+      "The table enables virtualization without a `virtualizationScrollElement`: set it to `VIRTUALIZATION_SCROLL_ELEMENT.PAGE` or `VIRTUALIZATION_SCROLL_ELEMENT.TABLE`.",
+    );
+  }
+  return virtualizationScrollElement;
 }
 
 /**
