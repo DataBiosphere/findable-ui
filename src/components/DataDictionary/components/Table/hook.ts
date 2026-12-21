@@ -7,6 +7,7 @@ import {
 import { useMemo } from "react";
 import { Attribute, Class } from "../../../../common/entities";
 import { useDataDictionaryState } from "../../../../providers/dataDictionaryState/hooks/UseDataDictionaryState/hook";
+import { useResetRowDetails } from "./hooks/UseResetRowDetails/hook";
 import { useTableOptions } from "./options/hook";
 import { buildClassMeta, buildTableData } from "./utils";
 
@@ -38,11 +39,16 @@ export const useTable = <T extends RowData = Attribute>(
   const { state = {} } = dictionaries?.[dictionary] || {};
 
   // Table instance.
-  return useReactTable<T>({
+  const table = useReactTable<T>({
     ...defaultTableOptions,
     ...tableOptions,
     data,
     meta: { classMeta },
     state,
   });
+
+  // Close open rows when the search text or column filters change.
+  useResetRowDetails(table);
+
+  return table;
 };

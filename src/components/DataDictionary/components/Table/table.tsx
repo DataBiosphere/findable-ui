@@ -2,11 +2,11 @@ import { TableContainer } from "@mui/material";
 import { RowData } from "@tanstack/react-table";
 import { JSX } from "react";
 import { useBreakpoint } from "../../../../hooks/useBreakpoint";
-import { TableBody } from "../../../Detail/components/Table/components/TableBody/tableBody";
 import { ROW_DIRECTION } from "../../../Table/common/entities";
 import { TableHead } from "../../../Table/components/TableHead/tableHead";
 import { GridTable } from "../../../Table/table.styles";
 import { getColumnTrackSizing } from "../../../TableCreator/options/columnTrackSizing/utils";
+import { TableBody } from "./components/TableBody/tableBody";
 import { StyledFluidPaper } from "./table.styles";
 import { TableProps } from "./types";
 
@@ -36,7 +36,7 @@ export const Table = <T extends RowData>({
           <TableBody
             rowDirection={rowDirection}
             rows={row.getLeafRows()}
-            tableInstance={table}
+            table={table}
           />
         </GridTable>
       </TableContainer>

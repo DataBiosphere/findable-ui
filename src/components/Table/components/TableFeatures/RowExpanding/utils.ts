@@ -18,8 +18,16 @@ export function handleToggleExpanded<T extends RowData>(row: Row<T>): void {
   if (getIsGrouped()) return;
 
   // User is selecting text - do not toggle row expanded state.
-  if (window.getSelection()?.toString()) return;
+  if (isSelectingText()) return;
 
   // Toggle row expanded state.
   toggleExpanded();
+}
+
+/**
+ * Returns whether the user is selecting text, so a row click that ends a text selection does not toggle the row.
+ * @returns True when the page has a text selection.
+ */
+export function isSelectingText(): boolean {
+  return Boolean(window.getSelection()?.toString());
 }
