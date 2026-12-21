@@ -40,7 +40,8 @@ export const GridTable = styled(Table, {
         && {
           background-color: ${PALETTE.COMMON_WHITE};
           gap: 0;
-          grid-template-columns: 1fr;
+          /* A 1fr column can't be narrower than its widest row, so one long chip would widen every row past the screen. */
+          grid-template-columns: minmax(0, 1fr);
 
           .MuiTableHead-root {
             height: 1px;

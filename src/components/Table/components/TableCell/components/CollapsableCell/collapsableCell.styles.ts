@@ -36,6 +36,10 @@ export const PinnedCell = styled.div`
   padding: 12px 16px;
   word-break: break-word;
 
+  > * {
+    min-width: 0; /* lets content wider than the row, such as a long chip, shrink instead of pushing the toggle out */
+  }
+
   .MuiIconButton-root.Mui-disabled {
     opacity: 0.5;
   }
