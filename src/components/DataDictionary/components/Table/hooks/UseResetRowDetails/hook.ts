@@ -23,7 +23,9 @@ export const useResetRowDetails = <T extends RowData>(
     filtersRef.current = { columnFilters, globalFilter };
     // Read the open rows here, not as dependencies, so opening a row doesn't run the effect; skip a change that does nothing.
     const { rowDisclosure } = table.getState();
-    if (Object.values(rowDisclosure).some(Boolean)) table.resetRowDisclosure();
+    // Close every row, including rows the table's initial state opens.
+    if (Object.values(rowDisclosure).some(Boolean))
+      table.resetRowDisclosure(true);
     // Close the preview as a panel's close button does; the panel keeps the row until its closing transition ends, then resets the preview.
     if (table.getIsRowPreview()) table.toggleRowPreview();
   }, [columnFilters, globalFilter, table]);

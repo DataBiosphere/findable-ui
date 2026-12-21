@@ -94,6 +94,7 @@ const EXPANDING_OPTIONS = [
 
 interface DictionaryTableProps {
   enableRowPreview?: boolean;
+  initialRowDisclosure?: Record<string, boolean>;
   onRender?: () => void;
 }
 
@@ -101,17 +102,22 @@ interface DictionaryTableProps {
  * Renders the data dictionary's table for its one class, built with `useTable`, and writes the table's open state into an output.
  * @param props - Component props.
  * @param props.enableRowPreview - The dictionary's enableRowPreview table option.
+ * @param props.initialRowDisclosure - Rows the table's initial state opens.
  * @param props.onRender - Called on each render.
  * @returns The table and its state.
  */
 function DictionaryTable({
   enableRowPreview,
+  initialRowDisclosure,
   onRender,
 }: DictionaryTableProps): JSX.Element {
   onRender?.();
   const table = useTable<Field>(DICTIONARY, CLASSES, {
     columns: COLUMNS,
     enableRowPreview,
+    ...(initialRowDisclosure && {
+      initialState: { rowDisclosure: initialRowDisclosure },
+    }),
   } as Omit<TableOptions<Field>, "data" | "getCoreRowModel">);
   const [group] = table.getGroupedRowModel().rows;
   const [firstRow] = group.getLeafRows();
@@ -298,6 +304,18 @@ describe("data dictionary row details", () => {
 
       tableState = { ...tableState, globalFilter: "Sample" };
       rerender(<DictionaryTable />);
+      expect(openIds(getState().rowDisclosure)).toHaveLength(0);
+    });
+
+    it("closes a row the table's initial state opens when the search text changes", () => {
+      matchMedia = mockMatchMedia(false);
+      const { rerender } = render(
+        <DictionaryTable initialRowDisclosure={{ "0": true }} />,
+      );
+      expect(openIds(getState().rowDisclosure)).toEqual(["0"]);
+
+      tableState = { ...tableState, globalFilter: "Sample" };
+      rerender(<DictionaryTable initialRowDisclosure={{ "0": true }} />);
       expect(openIds(getState().rowDisclosure)).toHaveLength(0);
     });
 
