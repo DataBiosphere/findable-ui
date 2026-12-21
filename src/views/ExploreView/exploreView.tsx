@@ -33,13 +33,14 @@ import { SELECT_CATEGORY_KEY } from "../../providers/exploreState/constants";
 import { TEST_IDS } from "../../tests/testIds";
 import { ARIA_LABEL } from "./constants";
 import { DataSelector } from "./entityList/data/selector/dataSelector";
-import { ToggleButtonGroup } from "./entityList/filters/components/ToggleButtonGroup/toggleButtonGroup";
 import { StyledGrid, StyledStack } from "./entityList/filters/filters.styles";
 import { TableSelector } from "./entityList/table/selector/tableSelector";
 import { useRestoreCatalogParam } from "./hooks/UseRestoreCatalogParam/hook";
 import { useUpdateFilterSort } from "./hooks/UseUpdateFilterSort/hook";
 import { useValidateFilterParam } from "./hooks/UseValidateFilterParam/hook";
 import type { ExploreViewProps } from "./types";
+import { ToggleButtonGroup } from "./ui/slots/ToggleButtonGroup/toggleButtonGroup";
+import { StyledBox } from "./ui/slots/ToggleButtonGroup/toggleButtonGroup.styles";
 import { buildStateSyncManagerContext } from "./utils";
 
 /**
@@ -158,7 +159,9 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
             <Fragment>
               {categoryViews && !!categoryViews.length && (
                 <Sidebar label={ARIA_LABEL.SIDEBAR}>
-                  <ToggleButtonGroup />
+                  <StyledBox>
+                    <ToggleButtonGroup />
+                  </StyledBox>
                   <StyledStack>
                     <StyledGrid data-testid={TEST_IDS.FILTER_CONTROLS}>
                       <SidebarLabel label={"Filters"} />

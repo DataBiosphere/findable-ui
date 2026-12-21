@@ -6,6 +6,7 @@ import { Input } from "./components/Input/input";
 import { getPlaceholder } from "./components/Input/utils";
 import { Messages } from "./components/Messages/messages";
 import { ToggleButtonGroup } from "./components/ToggleButtonGroup/toggleButtonGroup";
+import { StyledBox } from "./components/ToggleButtonGroup/toggleButtonGroup.styles";
 
 /**
  * Renders the research assistant drawer.
@@ -15,7 +16,9 @@ export const Assistant = (): JSX.Element => {
   const { state } = useChatState();
   return (
     <Drawer>
-      <ToggleButtonGroup />
+      <StyledBox>
+        <ToggleButtonGroup />
+      </StyledBox>
       <Form status={state.status}>
         <Messages state={state} />
         <Input

@@ -7,6 +7,10 @@ export const StyledBox = styled(Box)`
   margin-bottom: -16px;
   padding: 16px;
   z-index: 1;
+
+  &:empty {
+    display: none;
+  }
 `;
 
 export const StyledToggleButtonGroup = styled(ToggleButtonGroup)`
