@@ -7,6 +7,7 @@ import NLink from "next/link";
 import { JSX, ReactNode } from "react";
 import { isValidUrl } from "../../../../common/utils";
 import { TYPOGRAPHY_PROPS } from "../../../../styles/common/mui/typography";
+import { mergeClassNames } from "../../../../utils/className";
 import { CopyToClipboard } from "../../../common/CopyToClipboard/copyToClipboard";
 import { TypographyProps } from "../../../common/Typography/common/entities";
 import { BaseComponentProps } from "../../../types";
@@ -17,7 +18,7 @@ import {
   isURLString,
 } from "../../common/utils";
 import { ExploreViewLink } from "./components/ExploreViewLink/exploreViewLink";
-import { getFallbackProps, mergeClassNames } from "./utils";
+import { getFallbackProps } from "./utils";
 
 /**
  * Props for the Link component.
