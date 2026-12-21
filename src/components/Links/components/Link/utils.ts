@@ -1,3 +1,4 @@
+import { mergeClassNames } from "../../../../utils/className";
 import type { TypographyProps } from "../../../common/Typography/common/entities";
 import type { AnchorOnlyProps, FallbackProps, LinkOnlyProps } from "./types";
 
@@ -33,18 +34,6 @@ export function getFallbackProps<P extends AnchorOnlyProps & LinkOnlyProps>(
   }
 
   return fallbackProps;
-}
-
-/**
- * Merges class name values into a single className string.
- * @param classNames - Class names to merge.
- * @returns The merged className, or undefined when no class names are provided.
- */
-export function mergeClassNames(
-  ...classNames: (string | undefined)[]
-): string | undefined {
-  const mergedClassName = classNames.filter(Boolean).join(" ");
-  return mergedClassName || undefined;
 }
 
 /**
