@@ -18,10 +18,11 @@ import type {
 } from "./types";
 
 /**
- * Returns the index of the value item with the given key.
+ * Returns the index of the value item with the given key, if that value can be toggled, so the highlight clears when
+ * its value becomes fixed or excluded, e.g. when Enter deselects a not applied value.
  * @param items - List items.
  * @param key - Value item key, or null when nothing is highlighted.
- * @returns The value item's index, or -1 when the key is null or not in the list.
+ * @returns The value item's index, or -1 when the key is null, not in the list, or a fixed or excluded value's.
  */
 export function findValueIndex(
   items: SearchAllFiltersItem[],
@@ -29,7 +30,10 @@ export function findValueIndex(
 ): number {
   if (key === null) return -1;
   return items.findIndex(
-    (item) => item.type === ITEM_TYPE.VALUE && item.key === key,
+    (item) =>
+      item.type === ITEM_TYPE.VALUE &&
+      item.key === key &&
+      canToggleValue(item.value),
   );
 }
 
