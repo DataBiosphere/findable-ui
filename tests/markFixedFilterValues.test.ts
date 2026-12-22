@@ -32,6 +32,24 @@ describe("markFixedFilterValues", () => {
     });
   });
 
+  it.each([
+    ["a boolean", true, "true"],
+    ["a number", 1, "1"],
+  ])(
+    "should mark a string key as fixed when the fixed value is %s with the same string",
+    (_, fixedValue, key) => {
+      // The TanStack adapter keys each value by its string, while the table's filter value keeps its type.
+      const [view] = markFixedFilterValues(
+        [buildSelectView(ACCESS, [buildValue(key, "Granted", false)])],
+        [{ id: ACCESS, value: [fixedValue] }],
+      );
+      expect(getValue(view, key)).toMatchObject({
+        selected: true,
+        selectedState: SELECTED_VALUE_STATE.FIXED,
+      });
+    },
+  );
+
   it("should mark the user's other selected value as not applied", () => {
     const [view] = markFixedFilterValues(
       [buildAccessView([false])],

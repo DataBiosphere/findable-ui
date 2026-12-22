@@ -54,7 +54,9 @@ export function markFixedFilterValues(
 }
 
 /**
- * Returns the value view marked against its category's fixed values: fixed, not applied, or unchanged.
+ * Returns the value view marked against its category's fixed values: fixed, not applied, or unchanged. A value and a
+ * fixed value match when their strings are equal, because the TanStack adapter keys each value by `String(label)`
+ * while a table's filter values keep their type (e.g. `true`).
  * @param value - Select category value view.
  * @param fixedValues - The category's fixed values.
  * @returns The value view.
@@ -63,7 +65,9 @@ function markValue(
   value: SelectCategoryValueView,
   fixedValues: unknown[],
 ): SelectCategoryValueView {
-  if (fixedValues.includes(value.key)) {
+  if (
+    fixedValues.some((fixedValue) => String(fixedValue) === String(value.key))
+  ) {
     return {
       ...value,
       selected: true,
