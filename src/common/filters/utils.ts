@@ -20,3 +20,33 @@ export function mergeFilters(
     ...requestFilters,
   ];
 }
+
+/**
+ * Returns the user's filters with each request filter's values added to the user's values on the same category key,
+ * for restoring the terms a response leaves out: a term the request filters on stays in the filter panel, with a count
+ * of zero, even when no result has it.
+ * @param filterState - The user's filters.
+ * @param requestFilters - The entity's request filters (`apiRequestParams.filters`).
+ * @returns The user's filters, with the request filters' values added.
+ */
+export function unionFilters(
+  filterState: Filters,
+  requestFilters: Filters,
+): Filters {
+  if (requestFilters.length === 0) return filterState;
+  const filters = filterState.map((filter) => {
+    const requestFilter = requestFilters.find(
+      ({ categoryKey }) => categoryKey === filter.categoryKey,
+    );
+    if (!requestFilter) return filter;
+    return {
+      ...filter,
+      value: [...new Set([...filter.value, ...requestFilter.value])],
+    };
+  });
+  const filterKeys = new Set(filterState.map(({ categoryKey }) => categoryKey));
+  return [
+    ...filters,
+    ...requestFilters.filter(({ categoryKey }) => !filterKeys.has(categoryKey)),
+  ];
+}

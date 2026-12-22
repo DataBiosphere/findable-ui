@@ -69,6 +69,18 @@ describe("useFilters", () => {
     ]);
   });
 
+  it("should drop the marks when the same table's option is removed", () => {
+    // The explore view keeps one table across entities, so moving from My studies to Find studies changes the option
+    // on the same table object.
+    const table = {
+      options: { fixedColumnFilters: FIXED_COLUMN_FILTERS },
+    } as unknown as Table<unknown>;
+    const { rerender, result } = renderHook(() => useFilters(table));
+    table.options.fixedColumnFilters = undefined;
+    rerender();
+    expect(result.current.categoryViews).toBe(CATEGORY_VIEWS);
+  });
+
   it("should leave the views unmarked on a table without the option", () => {
     const table = { options: {} } as unknown as Table<unknown>;
     const { result } = renderHook(() => useFilters(table));
