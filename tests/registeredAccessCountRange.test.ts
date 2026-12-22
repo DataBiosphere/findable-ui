@@ -1,4 +1,4 @@
-import { getRegisteredAccessCountRange } from "../src/apis/azul/common/utils";
+import { getRegisteredAccessCountRange } from "../src/apis/azul/registeredAccess/utils";
 
 describe("getRegisteredAccessCountRange", () => {
   it.each([

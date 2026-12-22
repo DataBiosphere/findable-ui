@@ -175,11 +175,3 @@ export enum MANIFEST_DOWNLOAD_FORMAT {
   TERRA_PFB = "terra.pfb",
   VERBATIM_PFB = "verbatim.pfb",
 }
-
-/**
- * Range of an exact count that Azul reports, in registered access, as its bucket's upper bound.
- */
-export interface RegisteredAccessCountRange {
-  lowerBound: number; // Inclusive; 0 for the first bucket.
-  upperBound: number; // Exclusive; the reported count.
-}
