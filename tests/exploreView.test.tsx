@@ -1,18 +1,24 @@
+import { matchers } from "@emotion/jest";
 import { jest } from "@jest/globals";
 import { ThemeProvider } from "@mui/material";
 import type { Table } from "@tanstack/react-table";
-import { fireEvent, render, screen } from "@testing-library/react";
+import "@testing-library/jest-dom";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { JSX, MouseEvent, ReactNode, useEffect } from "react";
 import { VIEW_MODE } from "../src/components/Index/components/EntityView/components/controls/ViewToggle/hooks/UseViewToggle/types";
 import { useEntityView } from "../src/components/Index/components/EntityView/context/hook";
 import type { ExploreState } from "../src/providers/exploreState";
 import { createAppTheme } from "../src/theme/theme";
 
+expect.extend(matchers);
+
 const CATALOG = "dcp2";
 const ENTITY_LIST_TYPE = "datasets";
 const OTHER_ENTITY_LIST_TYPE = "files";
 
 const DATASETS_QUERY = { entityListType: ENTITY_LIST_TYPE };
+
+const AI_ROUTES = { research: "/research/datasets", search: "/datasets" };
 
 const dataSelector = jest.fn<(props: unknown) => void>();
 const filters = jest.fn<(props: unknown) => void>();
@@ -44,7 +50,7 @@ jest.unstable_mockModule("../src/hooks/useBreakpoint", () => ({
 }));
 jest.unstable_mockModule("../src/hooks/useConfig", () => ({
   useConfig: jest.fn(() => ({
-    config: {},
+    config: { ai: { enabled: true, routes: AI_ROUTES, url: "" } },
     entityConfig: { label: "Datasets" },
   })),
 }));
@@ -100,10 +106,6 @@ jest.unstable_mockModule(
 jest.unstable_mockModule(
   "../src/components/Layout/components/Sidebar/components/SidebarLabel/sidebarLabel",
   () => ({ SidebarLabel: (): null => null }),
-);
-jest.unstable_mockModule(
-  "../src/views/ExploreView/entityList/filters/components/ToggleButtonGroup/toggleButtonGroup",
-  () => ({ ToggleButtonGroup: (): null => null }),
 );
 jest.unstable_mockModule(
   "../src/components/Filter/components/ClearAllFilters/clearAllFilters",
@@ -306,6 +308,34 @@ describe("ExploreView", () => {
     expect(filters.mock.lastCall?.[0]).toMatchObject({
       categoryFilters: [{ categoryViews }],
     });
+  });
+
+  it("renders the Search/Research toggle in the filters sidebar, with AI routes configured", () => {
+    exploreState.categoryViews = [
+      { key: "access", label: "Access", values: [] },
+    ] as unknown as ExploreState["categoryViews"];
+
+    render(
+      <ThemeProvider theme={createAppTheme()}>
+        <ExploreView entityListType={ENTITY_LIST_TYPE} />
+      </ThemeProvider>,
+    );
+
+    const { getByRole } = within(screen.getByLabelText(ARIA_LABEL.SIDEBAR));
+    expect(getByRole("link", { name: "Search" })).toHaveAttribute(
+      "href",
+      AI_ROUTES.search,
+    );
+    expect(getByRole("link", { name: /Research/ })).toHaveAttribute(
+      "href",
+      AI_ROUTES.research,
+    );
+    // The toggle sits in its box, which hides itself when the toggle renders nothing.
+    expect(
+      getByRole("link", { name: "Search" }).closest(
+        ".MuiToggleButtonGroup-root",
+      )?.parentElement,
+    ).toHaveStyleRule("display", "none", { target: ":empty" });
   });
 
   it("keeps the view mode when the explore state's tab changes", () => {
