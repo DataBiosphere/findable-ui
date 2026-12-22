@@ -11,6 +11,7 @@ import {
   getValueTooltip,
 } from "../../../../../../common/categories/views/select/utils";
 import { OnFilterFn } from "../../../../../../hooks/useCategoryFilter";
+import { POPPER_PROPS } from "../../../../../../styles/common/mui/popper";
 import { TYPOGRAPHY_PROPS } from "../../../../../../styles/common/mui/typography";
 import { TEST_IDS } from "../../../../../../tests/testIds";
 import { StyledVisuallyHidden } from "../../../../../common/VisuallyHidden/visuallyHidden.styles";
@@ -73,7 +74,7 @@ export default function VariableSizeListItem({
         arrow
         describeChild
         disableInteractive
-        placement="right"
+        placement={POPPER_PROPS.PLACEMENT.RIGHT}
         slotProps={FILTER_TOOLTIP_SLOT_PROPS}
         title={getValueTooltip(value)}
       >

@@ -15,6 +15,7 @@ import { VIEW_KIND } from "../../../../common/categories/views/types";
 import { CategoryKey } from "../../../../common/entities";
 import { OnFilterFn } from "../../../../hooks/useCategoryFilter";
 import { SELECT_CATEGORY_KEY } from "../../../../providers/exploreState/constants";
+import { POPPER_PROPS } from "../../../../styles/common/mui/popper";
 import { TYPOGRAPHY_PROPS } from "../../../../styles/common/mui/typography";
 import { TEST_IDS } from "../../../../tests/testIds";
 import { FILTER_TOOLTIP_SLOT_PROPS } from "../../common/constants";
@@ -73,7 +74,7 @@ export default function VariableSizeListItem({
       arrow
       describeChild
       disableInteractive
-      placement="right"
+      placement={POPPER_PROPS.PLACEMENT.RIGHT}
       slotProps={FILTER_TOOLTIP_SLOT_PROPS}
       title={getValueTooltip(value)}
     >
