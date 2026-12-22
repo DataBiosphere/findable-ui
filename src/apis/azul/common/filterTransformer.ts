@@ -86,7 +86,9 @@ function extractIndex(url: string | undefined): PaginationIndex | null {
 }
 
 /**
- * Generalize Azul term facets model into categories and category values.
+ * Generalize Azul term facets model into categories and category values. A filter value matches a term when their
+ * strings are equal (e.g. `true` matches the term "true"), and each filter value no term matches is added with a count
+ * of zero, keeping its own type.
  * @param termFacets - Model of term facets returned from Azul.
  * @param filterState - Filter state.
  * @returns Categories and category values built from Azul term facets.
@@ -100,19 +102,20 @@ export function transformTermFacets(
   // Build categories and category values from term facets.
   return Object.keys(termFacets).reduce((accum, key) => {
     const termFacet = termFacets[key];
-    // Build a set of filter state category values for the category.
-    const setOfFilterStateValues = new Set(
-      filterState.find(({ categoryKey }) => categoryKey === key)?.value,
+    // Build a map of filter state category values for the category, keyed by their strings, so a value matches its
+    // term whatever its type.
+    const filterStateValues = new Map(
+      filterState
+        .find(({ categoryKey }) => categoryKey === key)
+        ?.value.map((value) => [String(value), value]),
     );
 
     // Build category values from terms of term facet.
     const categoryValues: SelectCategoryValue[] = termFacet.terms.map(
       (term) => {
-        if (setOfFilterStateValues.has(term.term)) {
-          // Delete the filter state category value; the term facet term equivalent will build the
-          // select category value.
-          setOfFilterStateValues.delete(term.term);
-        }
+        // Delete the filter state category value, if any; the term facet term equivalent will build the select
+        // category value.
+        filterStateValues.delete(String(term.term));
         return {
           count: term.count,
           key: term.term,
@@ -125,7 +128,7 @@ export function transformTermFacets(
     // Add remaining filter state category values to the category values. This allows us to maintain the selected
     // state of values that are selected but possibly filtered out from subsequent category selection.
     // Selected category values filtered out are assigned a zero count.
-    for (const term of [...setOfFilterStateValues]) {
+    for (const term of filterStateValues.values()) {
       categoryValues.push({
         count: 0,
         key: term,
