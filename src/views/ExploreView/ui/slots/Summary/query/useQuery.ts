@@ -18,18 +18,19 @@ import { getPlaceholderData, removeFailedSummary } from "./utils";
  *
  * Why the query works this way:
  * - The response depends only on what the request sends: the path, the catalog, the token and the filters. The entity
- * doesn't change it, so the key (see `useQueryKey`) holds the catalog, the signed-in state and the filters, and
- * entities with the same filters share one summary. Between tabs, only the filters matter. The path is not in the key:
+ * doesn't change it, so the key (see `useQueryKey`) holds the catalog, the signed-in state, the filters and any search
+ * params, and entities with the same filters and search params share one summary. Between tabs, only the filters matter. The path is not in the key:
  * the summary and its readers are on the same page, and use one path.
  * - `Summary` stays mounted on a tab switch, and its key changes only when the filters do, so a tab switch to an entity
  * with the same filters makes no request. A summary stays cached after the key moves on, and a cached summary is never
  * requested again, so a switch back to an entity makes no request either. The counts change only when the catalog, the
- * signed-in state or the filters do.
+ * signed-in state, the filters or the search params do.
  * - The filters are the entity's own, read by `entityListType`, because explore state's copy for the selected tab still
  * holds the previous entity's filters for a render after a tab switch.
  * - While the next summary loads after a filter change or a tab switch, the previous one is returned, so the summary bar
- * keeps showing the previous counts rather than going blank. After a sign-in, a sign-out or a catalog change, nothing is
- * returned until the next summary arrives, so counts aren't shown for the wrong user (see `getPlaceholderData`).
+ * keeps showing the previous counts rather than going blank. After a sign-in, a sign-out, a catalog change or a change
+ * of search params, nothing is returned until the next summary arrives, so counts aren't shown for the wrong user or
+ * request (see `getPlaceholderData`).
  * - `options.searchParams` are added to the request and to the key, so a summary with them, e.g. Azul's
  * `{ registered_access: 1 }`, has its own cache entry beside the summary without them.
  * - `options.enabled` is passed to TanStack Query. The app decides it, e.g. from whether the user may make the request;

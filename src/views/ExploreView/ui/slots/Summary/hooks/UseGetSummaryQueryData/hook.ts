@@ -9,9 +9,10 @@ import { getPlaceholderData } from "../../query/utils";
  * the catalog, the signed-in state and the given search params, and re-renders when it arrives or changes. Without search
  * params, it returns the summary requested without them. Reads the cache only: its `queryFn` is `skipToken`,
  * so it never requests the summary. While the next summary loads after a filter change, returns the previous summary,
- * as the summary bar keeps showing the previous counts; after a sign-in, a sign-out or a catalog change, returns
- * undefined until the next summary is cached. Returns undefined until a summary for the key is
- * cached, e.g. on a page that doesn't place `Summary`. Needs the app's QueryClientProvider. For components other than
+ * as the summary bar keeps showing the previous counts; after a sign-in, a sign-out, a catalog change or a change of
+ * search params, e.g. from the summary without them to the summary with `{ registered_access: 1 }`, returns undefined
+ * until the next summary is cached (see `getPlaceholderData`). Otherwise returns undefined until a summary for the key
+ * is cached, e.g. on a page that doesn't place `Summary`. Needs the app's QueryClientProvider. For components other than
  * the summary bar, such as an app's table cell.
  * @typeParam R - The app's summary response type; the cached response is not checked against it.
  * @param entityListType - Entity list type, as passed to `Summary`.
