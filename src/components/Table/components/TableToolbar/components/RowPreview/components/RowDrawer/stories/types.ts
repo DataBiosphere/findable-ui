@@ -1,4 +1,4 @@
-import type { Table, Row as TableRow } from "@tanstack/react-table";
+import type { Table } from "@tanstack/react-table";
 
 /**
  * Story table row: a genome assembly.
@@ -10,11 +10,10 @@ export interface Row {
 }
 
 /**
- * The story table, its previewed row, and its "Next page" action.
+ * The story table and its "Next page" action.
  */
 export interface StoryTableModel {
   onNextPage: () => void;
-  previewRow: TableRow<Row> | undefined;
   table: Table<Row>;
 }
 

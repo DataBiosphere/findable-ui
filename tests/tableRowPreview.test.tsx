@@ -107,9 +107,10 @@ function PreviewTable({ globalFilter }: PreviewTableProps): JSX.Element {
     data: DATA,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
+    getRowId: (item) => item.name,
     state: { globalFilter },
   });
-  previewFirstRow = (): void => table.setRowPreview({ 0: true });
+  previewFirstRow = (): void => table.setRowPreview({ Alpha: true });
   closePreview = (): void => table.toggleRowPreview();
   return (
     <ThemeProvider theme={createAppTheme()}>

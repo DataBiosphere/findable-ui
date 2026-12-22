@@ -23,7 +23,8 @@ import { searchRows } from "./utils";
  * @returns The story table.
  */
 export const StoryTable = ({ pages }: StoryTableProps): JSX.Element => {
-  const { onNextPage, previewRow, table } = useStoryTable(pages);
+  const { onNextPage, table } = useStoryTable(pages);
+  const previewRow = table.getRowPreviewRow();
   return (
     <Stack sx={{ gap: 4 }}>
       <Stack direction="row" sx={{ alignItems: "center", gap: 2 }}>

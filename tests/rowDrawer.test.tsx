@@ -15,7 +15,6 @@ import {
 import type { JSX } from "react";
 import { RowDrawer } from "../src/components/Table/components/TableToolbar/components/RowPreview/components/RowDrawer/rowDrawer";
 import { ROW_PREVIEW } from "../src/components/Table/features/RowPreview/constants";
-import { useRowPreviewRow } from "../src/components/Table/hooks/UseRowPreviewRow/hook";
 import { createAppTheme } from "../src/theme/theme";
 
 interface Item {
@@ -32,8 +31,8 @@ const COLUMNS: ColumnDef<Item>[] = [{ accessorKey: "name" }];
 const DATA: Item[] = [{ name: "Alpha" }, { name: "Beta" }];
 
 /**
- * A table with the row preview feature and a drawer that shows the previewed row's name from `useRowPreviewRow`, as
- * `RowPreview` gives it to an app's preview view.
+ * A table with the row preview feature, rows keyed by name, and a drawer that shows the previewed row's name, as an
+ * app's preview view does.
  * @param props - Component props.
  * @param props.data - Table data.
  * @param props.globalFilter - Global filter.
@@ -46,15 +45,15 @@ function PreviewTable({ data, globalFilter }: PreviewTableProps): JSX.Element {
     data,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
+    getRowId: (item) => item.name,
     state: { globalFilter },
   });
-  const row = useRowPreviewRow(table);
   return (
     <ThemeProvider theme={createAppTheme()}>
-      <button onClick={() => table.setRowPreview({ 0: true })}>Open</button>
+      <button onClick={() => table.setRowPreview({ Alpha: true })}>Open</button>
       <button onClick={() => table.toggleRowPreview()}>Close</button>
       <RowDrawer tableInstance={table} title="Preview">
-        <p data-testid="previewed">{row?.original.name}</p>
+        <p data-testid="previewed">{table.getRowPreviewRow()?.original.name}</p>
       </RowDrawer>
     </ThemeProvider>
   );
