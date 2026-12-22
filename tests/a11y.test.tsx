@@ -72,6 +72,8 @@ const KNOWN_VIOLATIONS: Record<string, Record<string, number>> = {
   // (#1067).
   "components/Index/components/EntityView/components/views/ChartView/components/Chart/stories/chart.stories.tsx#Default":
     { "aria-prohibited-attr": 2 },
+  "components/Index/components/EntityView/components/views/ChartView/components/Chart/stories/chart.stories.tsx#NotApplied":
+    { "aria-prohibited-attr": 2 },
   "components/Index/components/EntityView/components/views/ChartView/components/Chart/stories/chart.stories.tsx#Selected":
     { "aria-prohibited-attr": 2 },
   "components/Index/components/EntityView/components/views/ChartView/stories/chartView.stories.tsx#Default":

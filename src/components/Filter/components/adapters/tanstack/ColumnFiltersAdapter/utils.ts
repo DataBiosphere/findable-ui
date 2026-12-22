@@ -13,6 +13,7 @@ import {
   getRangeMax,
   getRangeMin,
 } from "../../../../../../common/categories/views/range/utils";
+import { markFixedFilterValues } from "../../../../../../common/categories/views/select/utils";
 import { CategoryView } from "../../../../../../common/categories/views/types";
 import {
   SelectCategoryValueView,
@@ -27,6 +28,7 @@ import { sortCategoryValueViews } from "../../../../../../common/filters/sort/mo
 import { CategoryGroup } from "../../../../../../config/entities";
 import { getSelectCategoryValue } from "../../../../../../hooks/useCategoryFilter";
 import { getColumnHeader } from "../../../../../Table/common/utils";
+import { getFixedColumnFilters } from "../../../../../Table/features/FixedColumnFilters/utils";
 import { CategoryFilter } from "../../../Filters/filters";
 import { SurfaceProps } from "../../../surfaces/types";
 import { ColumnFiltersTableMeta } from "./types";
@@ -154,7 +156,8 @@ function mapCategoryConfig<T extends RowData>(
 
 /**
  * Adapter for TanStack table to category filter.
- * Values are sorted with the table meta's filter sort comparator, when one is set.
+ * Values are sorted with the table meta's filter sort comparator, when one is set. Values of a column with a fixed filter
+ * (the `fixedColumnFilters` table option) are marked fixed or not applied.
  * @param table - Table.
  * @param filterSort - Filter sort.
  * @param categoryGroup - Category group.
@@ -167,6 +170,7 @@ function mapCategoryFilter<T extends RowData>(
 ): CategoryFilter | undefined {
   const { categoryConfigs, label } = categoryGroup;
   const { compare } = getFilterSortConfig(table);
+  const fixedColumnFilters = getFixedColumnFilters(table);
 
   const categoryViews = categoryConfigs.reduce<CategoryView[]>(
     (acc, categoryConfig) => {
@@ -196,7 +200,10 @@ function mapCategoryFilter<T extends RowData>(
 
   if (categoryViews.length === 0) return;
 
-  return { categoryViews, label };
+  return {
+    categoryViews: markFixedFilterValues(categoryViews, fixedColumnFilters),
+    label,
+  };
 }
 
 /**

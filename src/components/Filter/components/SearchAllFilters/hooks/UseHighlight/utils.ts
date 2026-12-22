@@ -1,3 +1,4 @@
+import { isFixedValue } from "../../../../../../common/categories/views/select/utils";
 import {
   IME_KEY_CODE,
   KEY,
@@ -33,11 +34,11 @@ export function findValueIndex(
 }
 
 /**
- * Returns the index of the next value item in the given direction, skipping category headers, dividers and the no results item, and wrapping at either end. From no highlight (-1), the next value is the first and the previous value is the last.
+ * Returns the index of the next value item in the given direction, skipping category headers, dividers, the no results item and fixed values, and wrapping at either end. From no highlight (-1), the next value is the first and the previous value is the last.
  * @param items - List items.
  * @param index - Index of the highlighted item, or -1 when nothing is highlighted.
  * @param step - Direction to move.
- * @returns The next value item's index, or -1 when the list has no values.
+ * @returns The next value item's index, or -1 when the list has no values that can be toggled.
  */
 export function getNextValueIndex(
   items: SearchAllFiltersItem[],
@@ -48,7 +49,8 @@ export function getNextValueIndex(
   const start = index === -1 && step === STEP.PREVIOUS ? length : index;
   for (let i = 1; i <= length; i++) {
     const next = (((start + step * i) % length) + length) % length;
-    if (items[next].type === ITEM_TYPE.VALUE) return next;
+    const item = items[next];
+    if (item.type === ITEM_TYPE.VALUE && !isFixedValue(item.value)) return next;
   }
   return -1;
 }

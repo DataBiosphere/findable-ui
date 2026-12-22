@@ -96,6 +96,7 @@ describe.each([
     });
     expect(options).toHaveProperty("columnVisibilityPresets", undefined);
     expect(options).toHaveProperty("downloadFilename", undefined);
+    expect(options).toHaveProperty("fixedColumnFilters", undefined);
     expect(options).toHaveProperty("initialState", undefined);
     expect(options).toHaveProperty("meta", undefined);
     expect(options).toHaveProperty("getRowCanDisclose", undefined);

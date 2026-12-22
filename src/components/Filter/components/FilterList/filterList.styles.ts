@@ -5,6 +5,7 @@ import {
   listItemTextClasses,
   List as MList,
 } from "@mui/material";
+import { SELECTED_VALUE_CLASS_NAME } from "../../../../common/categories/views/select/constants";
 import { PALETTE } from "../../../../styles/common/constants/palette";
 import { LIST_MARGIN } from "../../common/constants";
 
@@ -16,6 +17,12 @@ export const MuiListItemButtonRoot = css`
     &.Mui-disabled {
       color: ${PALETTE.SMOKE_MAIN};
       opacity: 1;
+    }
+
+    // A fixed value can't be toggled: no pointer, and the term (checkbox, label and count) drawn lighter.
+    &.${SELECTED_VALUE_CLASS_NAME.FIXED} {
+      cursor: default;
+      opacity: 0.6;
     }
   }
 `;

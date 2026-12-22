@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { JSX } from "react";
+import { SELECTED_VALUE_STATE } from "../../../../common/categories/views/select/types";
 import { FilterTags } from "./filterTags";
 
 const onRemove = (): void => {
@@ -51,6 +52,31 @@ export const FilterTagsStory: Story = {
       {
         label: "alcohol abuse",
         onRemove: onRemove,
+      },
+    ],
+  },
+};
+
+/**
+ * A category with a fixed filter: the fixed value's tag has no close icon, and the user's other values are drawn grey,
+ * because the fixed filter replaces them.
+ */
+export const FilterTagsWithFixedFilterStory: Story = {
+  args: {
+    tags: [
+      {
+        label: "Granted",
+        selectedState: SELECTED_VALUE_STATE.FIXED,
+      },
+      {
+        label: "Required",
+        onRemove: onRemove,
+        selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+      },
+      {
+        label: "Open",
+        onRemove: onRemove,
+        selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
       },
     ],
   },

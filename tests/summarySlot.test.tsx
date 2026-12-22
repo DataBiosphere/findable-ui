@@ -31,6 +31,13 @@ jest.unstable_mockModule("../src/config/config", () => ({
   // `getConfig` is mocked with only the relevant parts of the site config included in the return value
   getConfig: jest.fn((): TestSiteConfig => SITE_CONFIG),
 }));
+// The entities have no request filters (`apiRequestParams`), so the summary sends the user's filters.
+jest.unstable_mockModule(
+  "../src/views/ExploreView/hooks/UseEntities/hook",
+  () => ({
+    useEntities: jest.fn((route: string) => ({ route })),
+  }),
+);
 jest.unstable_mockModule("../src/hooks/useCatalog", () => ({
   useCatalog: jest.fn(() => "dcp1"),
 }));

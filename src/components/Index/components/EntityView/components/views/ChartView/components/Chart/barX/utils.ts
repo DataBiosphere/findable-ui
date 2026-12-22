@@ -5,15 +5,30 @@ import {
   RenderFunction,
   ScaleFunctions,
 } from "@observablehq/plot";
+import { SELECTED_VALUE_STATE } from "../../../../../../../../../../common/categories/views/select/types";
 import { SelectCategoryValueView } from "../../../../../../../../../../common/entities";
 import { PALETTE } from "../../../../../../../../../../styles/common/constants/palette";
 import {
   BAR_GAP,
   BAR_HEIGHT,
+  BAR_STATUS,
   MARGIN_LEFT,
   TEXT_PADDING,
   TICKS,
 } from "./constants";
+import type { BarStatus } from "./types";
+
+/**
+ * Returns the bar's status, which sets its color: not applied for a selected value that a fixed filter replaces,
+ * selected for any other selected value, otherwise unselected.
+ * @param d - Data point.
+ * @returns Bar status.
+ */
+export function getBarStatus(d: SelectCategoryValueView): BarStatus {
+  if (isNotApplied(d)) return BAR_STATUS.NOT_APPLIED;
+  if (d.selected) return BAR_STATUS.SELECTED;
+  return BAR_STATUS.UNSELECTED;
+}
 
 /**
  * Calculates the total count of all category values from the provided array of category value views.
@@ -32,6 +47,7 @@ export function getCategoryTotalCount(
  * @returns Formatted text string.
  */
 export function getCategoryValueText(d: SelectCategoryValueView): string {
+  if (isNotApplied(d)) return `${d.label} (not applied)`;
   if (d.selected) return `${d.label} (selected)`;
   return d.label;
 }
@@ -102,6 +118,7 @@ export function getCountTextFill(
   d: SelectCategoryValueView,
   isCategorySelected: boolean,
 ): string {
+  if (isNotApplied(d)) return PALETTE.INK_MAIN;
   if (d.selected) return PALETTE.COMMON_WHITE;
   if (isCategorySelected) return PALETTE.SMOKE_DARK;
   return PALETTE.INK_MAIN;
@@ -212,6 +229,15 @@ export function getYPaddingOuter(): number {
  */
 export function isAnyValueSelected(data: SelectCategoryValueView[]): boolean {
   return data.some(({ selected }) => selected);
+}
+
+/**
+ * Returns true if the value is selected but a fixed filter replaces it, so the list doesn't apply it.
+ * @param d - Data point.
+ * @returns True if the value is not applied.
+ */
+export function isNotApplied(d: SelectCategoryValueView): boolean {
+  return d.selectedState === SELECTED_VALUE_STATE.NOT_APPLIED;
 }
 
 /**

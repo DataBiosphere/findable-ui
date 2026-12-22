@@ -1,4 +1,8 @@
 import { RowData, TableOptions } from "@tanstack/react-table";
+import type {
+  SELECTED_VALUE_STATE,
+  SelectedValueState,
+} from "./categories/views/select/types";
 import { Chart } from "./chart/types";
 
 /**
@@ -41,6 +45,7 @@ export type ClearAll = typeof CLEAR_ALL;
 export interface CategoryTag {
   label: string;
   onRemove: () => void;
+  selectedState?: typeof SELECTED_VALUE_STATE.NOT_APPLIED; // Set on a value that a fixed filter replaces.
 }
 
 /**
@@ -112,6 +117,14 @@ export interface DataDictionaryDownload {
 export type Filters = SelectedFilter[];
 
 /**
+ * Tag of a fixed filter value: the list is always limited to it, so the tag can't be removed.
+ */
+export interface FixedCategoryTag {
+  label: string;
+  selectedState: typeof SELECTED_VALUE_STATE.FIXED;
+}
+
+/**
  * Generic pagination model used by both static and dynamic lists.
  */
 export interface Pagination {
@@ -168,6 +181,7 @@ export interface SelectCategoryValueView {
   key: CategoryValueKey;
   label: string;
   selected: boolean;
+  selectedState?: SelectedValueState; // Set only on a selected value of a category with a fixed filter.
 }
 
 /**

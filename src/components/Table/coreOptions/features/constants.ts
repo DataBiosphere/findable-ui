@@ -1,5 +1,6 @@
 import type { TableFeature } from "@tanstack/react-table";
 import { COLUMN_VISIBILITY_PRESETS } from "../../features/ColumnVisibilityPresets/constants";
+import { FIXED_COLUMN_FILTERS } from "../../features/FixedColumnFilters/constants";
 import { ROW_DISCLOSURE } from "../../features/RowDisclosure/constants";
 import { ROW_POSITION } from "../../features/RowPosition/constants";
 import { ROW_PREVIEW } from "../../features/RowPreview/constants";
@@ -12,6 +13,7 @@ import { VIRTUALIZATION } from "../../features/Virtualization/constants";
  */
 export const CORE_FEATURES: TableFeature[] = [
   COLUMN_VISIBILITY_PRESETS,
+  FIXED_COLUMN_FILTERS,
   ROW_DISCLOSURE,
   ROW_POSITION,
   ROW_PREVIEW,

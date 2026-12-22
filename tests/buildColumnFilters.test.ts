@@ -3,10 +3,12 @@ import {
   getCoreRowModel,
   getFacetedUniqueValues,
   getFilteredRowModel,
+  type TableOptions,
   useReactTable,
 } from "@tanstack/react-table";
 import { renderHook } from "@testing-library/react";
 import { isSelectCategoryView } from "../src/common/categories/views/select/typeGuards";
+import { SELECTED_VALUE_STATE } from "../src/common/categories/views/select/types";
 import type { SelectCategoryValueView } from "../src/common/entities";
 import { FILTER_SORT } from "../src/common/filters/sort/config/types";
 import {
@@ -88,6 +90,34 @@ describe("buildColumnFilters", () => {
       );
     },
   );
+
+  it("marks the values of a column with a fixed filter", () => {
+    const table = renderTable(
+      DATA,
+      { categoryGroups: CATEGORY_GROUPS },
+      {
+        fixedColumnFilters: [{ id: "ancestry", value: ["a"] }],
+        initialState: { columnFilters: [{ id: "ancestry", value: ["b"] }] },
+      },
+    );
+    const [{ categoryViews }] = buildColumnFilters(table, FILTER_SORT.ALPHA);
+    const [categoryView] = categoryViews;
+
+    if (!isSelectCategoryView(categoryView)) throw new Error("Not select");
+    expect(
+      Object.fromEntries(
+        categoryView.values.map(({ key, selected, selectedState }) => [
+          key,
+          { selected, selectedState },
+        ]),
+      ),
+    ).toEqual({
+      a: { selected: true, selectedState: SELECTED_VALUE_STATE.FIXED },
+      b: { selected: true, selectedState: SELECTED_VALUE_STATE.NOT_APPLIED },
+      c: { selected: false, selectedState: undefined },
+      d: { selected: false, selectedState: undefined },
+    });
+  });
 });
 
 describe("column filters sort from the table meta", () => {
@@ -164,9 +194,14 @@ function mapLabel(value: SelectCategoryValueView): SelectCategoryValueView {
  * Renders a table with an ancestry column filter.
  * @param data - Rows.
  * @param meta - Table meta.
+ * @param options - Other table options, e.g. fixed column filters.
  * @returns Table.
  */
-function renderTable(data: Row[], meta: ColumnFiltersTableMeta<Row>): Table {
+function renderTable(
+  data: Row[],
+  meta: ColumnFiltersTableMeta<Row>,
+  options: Pick<TableOptions<Row>, "fixedColumnFilters" | "initialState"> = {},
+): Table {
   const columnHelper = createColumnHelper<Row>();
   const { result } = renderHook(() =>
     useReactTable<Row>({
@@ -181,6 +216,7 @@ function renderTable(data: Row[], meta: ColumnFiltersTableMeta<Row>): Table {
       getFacetedUniqueValues: getFacetedUniqueValues(),
       getFilteredRowModel: getFilteredRowModel(),
       meta,
+      ...options,
     }),
   );
   return result.current;

@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import { FilterChip } from "../../../../contracts/cc/FilterChip/filterChip";
 import { useTooltipTitle } from "./hooks/UseTooltipTitle/hook";
 import type { FilterTagProps } from "./types";
+import { getFilterChipProps } from "./utils";
 
 const DEFAULT_SLOT_PROPS = {
   popper: {
@@ -24,14 +25,14 @@ const DEFAULT_SLOT_PROPS = {
 /**
  * Filter tag, a `FilterChip` that removes its filter when clicked or deleted, with a tooltip of the full label when the
  * label is truncated. The tooltip describes the chip rather than naming it, so the chip keeps `FilterChip`'s accessible
- * name, "Remove filter: " and the label.
- * @param props - Component props.
- * @param props.label - Tag label.
- * @param props.onRemove - Function invoked to remove the filter.
+ * name, "Remove filter: " and the label. A not applied tag is drawn grey, and a fixed tag is a fixed chip with no remove
+ * action.
+ * @param props - Component props: a removable tag, with its label, remove function and optional not applied mark, or a
+ * fixed tag, with its label.
  * @returns The filter tag.
  */
-export const FilterTag = ({ label, onRemove }: FilterTagProps): JSX.Element => {
-  const { ref, title } = useTooltipTitle(label);
+export const FilterTag = (props: FilterTagProps): JSX.Element => {
+  const { ref, title } = useTooltipTitle(props.label);
 
   return (
     <Tooltip
@@ -41,12 +42,7 @@ export const FilterTag = ({ label, onRemove }: FilterTagProps): JSX.Element => {
       slotProps={DEFAULT_SLOT_PROPS}
       title={title}
     >
-      <FilterChip
-        label={label}
-        onClick={onRemove}
-        onDelete={onRemove}
-        ref={ref}
-      />
+      <FilterChip {...getFilterChipProps(props)} ref={ref} />
     </Tooltip>
   );
 };

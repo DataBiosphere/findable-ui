@@ -2,6 +2,7 @@ import styled from "@emotion/styled";
 import { Chip } from "@mui/material";
 import { FONT } from "../../../styles/common/constants/font";
 import { PALETTE } from "../../../styles/common/constants/palette";
+import { FILTER_CHIP_STATUS } from "./constants";
 
 // Sets every style the chip draws with, its colours, focus ring and focused background included, so no change to the
 // theme's MuiChip can change it. The layout follows the Findable-UI library's filter tag: 8px, the label, a 2px gap, a
@@ -30,6 +31,22 @@ export const StyledChip = styled(Chip)`
   // As MUI draws a removable primary chip on keyboard focus.
   &.Mui-focusVisible {
     background-color: ${PALETTE.PRIMARY_DARK};
+  }
+
+  // A filter the user chose that a fixed filter replaces: the Findable-UI library's neutral filter tag, grey with ink
+  // text, also on keyboard focus.
+  &[data-status="${FILTER_CHIP_STATUS.NOT_APPLIED}"] {
+    background-color: ${PALETTE.SMOKE_DARK};
+    color: ${PALETTE.INK_MAIN};
+
+    &.Mui-focusVisible {
+      background-color: ${PALETTE.SMOKE_DARK};
+    }
+  }
+
+  // A fixed filter has no remove action, so no pointer.
+  &[data-status="${FILTER_CHIP_STATUS.FIXED}"] {
+    cursor: default;
   }
 
   .MuiChip-label {

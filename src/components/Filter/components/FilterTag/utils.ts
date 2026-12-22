@@ -1,9 +1,13 @@
 import { RangeCategoryView } from "../../../../common/categories/views/range/types";
+import { SELECTED_VALUE_STATE } from "../../../../common/categories/views/select/types";
 import { VIEW_KIND } from "../../../../common/categories/views/types";
-import { CategoryTag } from "../../../../common/entities";
+import { CategoryTag, FixedCategoryTag } from "../../../../common/entities";
+import { FILTER_CHIP_STATUS } from "../../../../contracts/cc/FilterChip/constants";
+import type { FilterChipProps } from "../../../../contracts/cc/FilterChip/types";
 import { OnFilterFn } from "../../../../hooks/useCategoryFilter";
 import { RANGE_OPERATOR } from "../FilterRange/hooks/UseFilterRange/types";
 import { getRangeOperator } from "../FilterRange/utils";
+import type { FilterTagProps } from "./types";
 
 /**
  * Returns set of filter tags with tag label (the selected range values) and corresponding Tag onRemove function.
@@ -53,4 +57,37 @@ function buildRangeTagLabel(
     default:
       return "";
   }
+}
+
+/**
+ * Returns the filter chip props for a tag. A fixed tag is a fixed chip, with no remove action. Any other tag removes its
+ * filter when the chip is clicked or deleted, and is not applied when a fixed filter replaces its value, otherwise
+ * applied.
+ * @param tag - Filter tag props.
+ * @returns Filter chip props.
+ */
+export function getFilterChipProps(tag: FilterTagProps): FilterChipProps {
+  if (isFixedCategoryTag(tag)) {
+    return { label: tag.label, status: FILTER_CHIP_STATUS.FIXED };
+  }
+  return {
+    label: tag.label,
+    onClick: tag.onRemove,
+    onDelete: tag.onRemove,
+    status:
+      tag.selectedState === SELECTED_VALUE_STATE.NOT_APPLIED
+        ? FILTER_CHIP_STATUS.NOT_APPLIED
+        : FILTER_CHIP_STATUS.APPLIED,
+  };
+}
+
+/**
+ * Returns true if the tag is a fixed tag, which has no remove action.
+ * @param tag - Filter tag props.
+ * @returns True if the tag is fixed.
+ */
+export function isFixedCategoryTag(
+  tag: FilterTagProps,
+): tag is FixedCategoryTag {
+  return tag.selectedState === SELECTED_VALUE_STATE.FIXED;
 }

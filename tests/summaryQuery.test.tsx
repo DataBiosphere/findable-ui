@@ -8,7 +8,7 @@ import {
 import { act, renderHook, waitFor } from "@testing-library/react";
 import fetchMock from "jest-fetch-mock";
 import { Component, type JSX, type ReactNode } from "react";
-import type { SiteConfig } from "../src/config/entities";
+import type { ApiRequestParams, SiteConfig } from "../src/config/entities";
 import type { ExploreState } from "../src/providers/exploreState";
 import { getRequests, mockGlobalFetch } from "./utils/fetchMock";
 import { buildSummaryExploreState } from "./utils/summaryExploreState";
@@ -25,6 +25,7 @@ const API_PATH = "index/summary";
 const SUMMARY_URL = `https://service.azul.data/${API_PATH}`;
 const TOKEN = "test-token";
 
+let apiRequestParams: ApiRequestParams | undefined;
 let catalog: string | undefined;
 let entityListType: string;
 let filterState: ExploreState["filterState"];
@@ -35,6 +36,13 @@ jest.unstable_mockModule("../src/config/config", () => ({
   // `getConfig` is mocked with only the relevant parts of the site config included in the return value
   getConfig: jest.fn((): TestSiteConfig => SITE_CONFIG),
 }));
+// The entity's request filters (`apiRequestParams`); none unless a test sets them.
+jest.unstable_mockModule(
+  "../src/views/ExploreView/hooks/UseEntities/hook",
+  () => ({
+    useEntities: jest.fn((route: string) => ({ apiRequestParams, route })),
+  }),
+);
 jest.unstable_mockModule("../src/hooks/useCatalog", () => ({
   useCatalog: jest.fn(() => catalog),
 }));
@@ -160,6 +168,7 @@ beforeAll(mockGlobalFetch);
 
 beforeEach(() => {
   fetchMock.resetMocks();
+  apiRequestParams = undefined;
   catalog = "dcp1";
   entityListType = "projects";
   filterState = [];
@@ -174,6 +183,23 @@ describe("useQueryKey", () => {
     const { result } = renderHook(() => useQueryKey(entityListType));
 
     expect(result.current).toEqual(["summary", "dcp1", true, filterState]);
+  });
+
+  it("replaces the user's value with the entity's request filter on its category", () => {
+    apiRequestParams = {
+      filters: [{ categoryKey: "accessible", value: [true] }],
+    };
+    filterState = [
+      { categoryKey: "accessible", value: [false] },
+      { categoryKey: "organ", value: ["brain"] },
+    ];
+
+    const { result } = renderHook(() => useQueryKey(entityListType));
+
+    expect(result.current[3]).toEqual([
+      { categoryKey: "organ", value: ["brain"] },
+      { categoryKey: "accessible", value: [true] },
+    ]);
   });
 });
 
@@ -218,6 +244,26 @@ describe("useQuery", () => {
       }),
     );
     expect(request.headers.get("Authorization")).toBe(`Bearer ${TOKEN}`);
+  });
+
+  it("requests the summary with the entity's request filter in place of the user's value on its category", async () => {
+    fetchMock.mockResponseOnce(responseBody(1));
+    apiRequestParams = {
+      filters: [{ categoryKey: "accessible", value: [true] }],
+    };
+    filterState = [{ categoryKey: "accessible", value: [false] }];
+
+    const { result } = renderHook(() => useQuery(API_PATH, entityListType), {
+      wrapper: makeWrapper(),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(getRequests()[0].url).toBe(
+      summaryUrl({
+        catalog: "dcp1",
+        filters: JSON.stringify({ accessible: { is: [true] } }),
+      }),
+    );
   });
 
   it("requests the summary without a catalog when there is none", async () => {

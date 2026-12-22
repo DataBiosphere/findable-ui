@@ -1,8 +1,11 @@
 import { jest } from "@jest/globals";
 import { composeStories } from "@storybook/react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { SELECTED_VALUE_STATE } from "../src/common/categories/views/select/types";
 import type { SelectCategoryValueView } from "../src/common/entities";
+import { BAR_STATUS } from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/barX/constants";
 import {
+  getBarStatus,
   getCategoryTotalCount,
   getCountText,
   parseTranslate,
@@ -17,7 +20,7 @@ const CLASSNAMES = {
   TEXT_COUNT: "text-count",
 };
 
-const { Default, Selected } = composeStories(stories);
+const { Default, NotApplied, Selected } = composeStories(stories);
 
 const DATA: SelectCategoryValueView[] =
   Default.args.selectCategoryValueViews || [];
@@ -128,6 +131,69 @@ describe("Chart", () => {
 
     it("renders at least one bar in PRIMARY_MAIN", () => {
       expect([...barEls].some(isFillPrimaryMain)).toBeTruthy();
+    });
+  });
+
+  describe("bars with a not applied value", () => {
+    beforeEach(() => {
+      render(<NotApplied testId={CHART_TEST_ID} />);
+    });
+
+    it("draws the fixed value's bar in PRIMARY_MAIN and the not applied value's bar in SMOKE_DARK", () => {
+      const fills = [...getEls("x-bar", "path")].map((el) =>
+        el.getAttribute("fill"),
+      );
+      expect(fills).toEqual([PALETTE.PRIMARY_MAIN, PALETTE.SMOKE_DARK]);
+    });
+
+    it("labels the fixed value '(selected)' and the not applied value '(not applied)'", () => {
+      const titles = [...getEls(CLASSNAMES.TEXT_CATEGORY_LABEL, "title")].map(
+        ({ textContent }) => textContent,
+      );
+      expect(titles).toEqual(["Granted (selected)", "Required (not applied)"]);
+    });
+
+    it("draws the not applied value's count in INK_MAIN", () => {
+      const countFills = [...getEls(CLASSNAMES.TEXT_COUNT, "text")].map((el) =>
+        el.getAttribute("fill"),
+      );
+      expect(countFills[1]).toEqual(PALETTE.INK_MAIN);
+    });
+  });
+
+  describe("getBarStatus", () => {
+    const VALUE: SelectCategoryValueView = {
+      count: 1,
+      key: "key",
+      label: "label",
+      selected: false,
+    };
+
+    it("returns UNSELECTED for an unselected value", () => {
+      expect(getBarStatus(VALUE)).toEqual(BAR_STATUS.UNSELECTED);
+    });
+
+    it("returns SELECTED for a selected value, and for a fixed value", () => {
+      expect(getBarStatus({ ...VALUE, selected: true })).toEqual(
+        BAR_STATUS.SELECTED,
+      );
+      expect(
+        getBarStatus({
+          ...VALUE,
+          selected: true,
+          selectedState: SELECTED_VALUE_STATE.FIXED,
+        }),
+      ).toEqual(BAR_STATUS.SELECTED);
+    });
+
+    it("returns NOT_APPLIED for a not applied value", () => {
+      expect(
+        getBarStatus({
+          ...VALUE,
+          selected: true,
+          selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+        }),
+      ).toEqual(BAR_STATUS.NOT_APPLIED);
     });
   });
 

@@ -1,6 +1,5 @@
 import {
   ListItemButton,
-  listItemButtonClasses,
   ListItemText,
   ListSubheader,
   Typography,
@@ -14,7 +13,7 @@ import { FilterNoResultsFound } from "../../../FilterNoResultsFound/filterNoResu
 import { HighlightedLabel } from "../../../HighlightedLabel/highlightedLabel";
 import { Checkbox } from "../../../views/select/components/Checkbox/checkbox";
 import { ITEM_TYPE, SearchAllFiltersDynamicItem } from "../../common/entities";
-import { toggleValue } from "../../common/utils";
+import { getValueItemClassName, toggleValue } from "../../common/utils";
 
 interface Props {
   highlighted: boolean;
@@ -27,7 +26,7 @@ interface Props {
 }
 
 /**
- * Search all filters list item: a value option with a checkbox, highlighted label and count that toggles the value when clicked; a category header; or a no results message. Records its height for the list.
+ * Search all filters list item: a value option with a checkbox, highlighted label and count that toggles the value when clicked; a fixed value is ticked, does nothing when clicked, and carries its selected state as `data-status` and a class name; a category header; or a no results message. Records its height for the list.
  * A value option is in the tab order, so Tab moves through the terms; it also shows the focus style while keyboard highlighted from the search input. Its accessible name includes its category, hidden on screen, as screen readers don't relate the option to the category header above it; the header is hidden from screen readers.
  * @param props - Component props.
  * @param props.highlighted - Whether the item is keyboard highlighted.
@@ -61,15 +60,13 @@ export default function VariableSizeListItem({
   }, [key, onUpdateItemSizeByItemKey]);
 
   if (item.type === ITEM_TYPE.VALUE) {
-    const {
-      categoryLabel,
-      matchRanges,
-      value: { count, label, selected },
-    } = item;
+    const { categoryLabel, matchRanges, value } = item;
+    const { count, label, selected } = value;
     return (
       <ListItemButton
         aria-selected={selected}
-        className={highlighted ? listItemButtonClasses.focusVisible : undefined}
+        className={getValueItemClassName(value, highlighted)}
+        data-status={value.selectedState}
         data-testid={TEST_IDS.FILTER_ITEM}
         id={id}
         ref={setRef}

@@ -1,8 +1,9 @@
 import { Divider } from "@mui/material";
 import { Fragment, JSX, useEffect, useRef, useState } from "react";
 import { isRangeCategoryView } from "../../../../common/categories/views/range/typeGuards";
+import { SELECTED_VALUE_STATE } from "../../../../common/categories/views/select/types";
 import { CategoryView } from "../../../../common/categories/views/types";
-import { CategoryTag } from "../../../../common/entities";
+import { CategoryTag, FixedCategoryTag } from "../../../../common/entities";
 import { TrackFilterOpenedFunction } from "../../../../config/entities";
 import { OnFilterFn } from "../../../../hooks/useCategoryFilter";
 import { useWindowResize } from "../../../../hooks/useWindowResize";
@@ -36,7 +37,8 @@ export interface FiltersProps extends BaseComponentProps {
 }
 
 /**
- * Returns filter tags for the given category view.
+ * Returns filter tags for the given category view. A fixed value's tag has no remove function, and the tag of a value that
+ * a fixed filter replaces is marked not applied.
  * @param categoryView - View model of category to display.
  * @param onFilter - Function to execute on selection or removal of category value.
  * @returns Array of filter tags.
@@ -44,7 +46,7 @@ export interface FiltersProps extends BaseComponentProps {
 function buildFilterTags(
   categoryView: CategoryView,
   onFilter: OnFilterFn,
-): CategoryTag[] {
+): (CategoryTag | FixedCategoryTag)[] {
   // Handle range category views
   if (isRangeCategoryView(categoryView)) {
     return buildRangeTag(categoryView, onFilter);
@@ -54,10 +56,14 @@ function buildFilterTags(
   const { key: categoryKey, values } = categoryView;
   return values
     .filter(({ selected }) => selected)
-    .map(({ key: categoryValueKey, label, selected }) => {
+    .map(({ key: categoryValueKey, label, selected, selectedState }) => {
+      if (selectedState === SELECTED_VALUE_STATE.FIXED) {
+        return { label, selectedState };
+      }
       return {
         label: label,
         onRemove: () => onFilter(categoryKey, categoryValueKey, !selected),
+        selectedState,
       };
     });
 }

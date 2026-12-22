@@ -3,8 +3,9 @@ import { PlotOptions } from "@observablehq/plot";
 import { SelectCategoryValueView } from "../../../../../../../../../../common/entities";
 import { PALETTE } from "../../../../../../../../../../styles/common/constants/palette";
 import { formatCountSize } from "../../../../../../../../../../utils/formatCountSize";
-import { DATA_FIELD, MARGIN_LEFT, TEXT_PADDING } from "./constants";
+import { BAR_STATUS, DATA_FIELD, MARGIN_LEFT, TEXT_PADDING } from "./constants";
 import {
+  getBarStatus,
   getCategoryValueText,
   getCategoryValueTextFill,
   getColorRangeValue,
@@ -21,7 +22,7 @@ import {
 
 /**
  * Returns the Observable Plot options for a horizontal bar chart of the category values, in the given order.
- * Each bar is labelled with its category value (suffixed "(selected)" when selected) and its count and percentage of the total; when any value is selected, the selected bars are highlighted and the others muted.
+ * Each bar is labelled with its category value (suffixed "(selected)" when selected, or "(not applied)" when a fixed filter replaces it) and its count and percentage of the total; when any value is selected, the selected bars are highlighted, not applied bars are grey, and the others muted.
  * @param selectCategoryValueViews - Category values to plot.
  * @param totalCount - Total count, used for the percentages.
  * @param width - Plot width.
@@ -35,9 +36,17 @@ export function getPlotOptions(
   const isCategorySelected = isAnyValueSelected(selectCategoryValueViews);
   return {
     color: {
-      domain: [false, true], // false = unselected, true = selected.
+      domain: [
+        BAR_STATUS.UNSELECTED,
+        BAR_STATUS.SELECTED,
+        BAR_STATUS.NOT_APPLIED,
+      ],
       legend: false,
-      range: [getColorRangeValue(isCategorySelected), PALETTE.PRIMARY_MAIN],
+      range: [
+        getColorRangeValue(isCategorySelected),
+        PALETTE.PRIMARY_MAIN,
+        PALETTE.SMOKE_DARK, // The not applied filter chip's grey.
+      ],
     },
     height: getPlotHeight(selectCategoryValueViews.length),
     margin: 0,
@@ -58,7 +67,7 @@ export function getPlotOptions(
       }),
       Plot.barX(selectCategoryValueViews, {
         className: "x-bar",
-        fill: DATA_FIELD.SELECTED,
+        fill: getBarStatus,
         rx1: 0,
         rx2: 4,
         x: DATA_FIELD.COUNT,

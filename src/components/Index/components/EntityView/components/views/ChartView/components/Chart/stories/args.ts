@@ -1,4 +1,5 @@
 import { ComponentProps } from "react";
+import { SELECTED_VALUE_STATE } from "../../../../../../../../../../common/categories/views/select/types";
 import { Chart } from "../chart";
 
 export const CHART_ARGS: ComponentProps<typeof Chart> = {
@@ -68,6 +69,26 @@ export const SELECT_CHART_ARGS: ComponentProps<typeof Chart> = {
       key: "mixed",
       label: "mixed",
       selected: false,
+    },
+  ],
+  width: 800,
+};
+
+export const NOT_APPLIED_CHART_ARGS: ComponentProps<typeof Chart> = {
+  selectCategoryValueViews: [
+    {
+      count: 3,
+      key: "true",
+      label: "Granted",
+      selected: true,
+      selectedState: SELECTED_VALUE_STATE.FIXED,
+    },
+    {
+      count: 3,
+      key: "false",
+      label: "Required",
+      selected: true,
+      selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
     },
   ],
   width: 800,

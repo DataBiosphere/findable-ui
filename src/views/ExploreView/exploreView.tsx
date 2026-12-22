@@ -1,16 +1,13 @@
 import { Stack } from "@mui/material";
-import { Fragment, JSX, useEffect, useMemo } from "react";
+import { Fragment, JSX, useEffect } from "react";
 import { track } from "../../common/analytics/analytics";
 import { EVENT_NAME, EVENT_PARAM } from "../../common/analytics/entities";
-import { CategoryView, VIEW_KIND } from "../../common/categories/views/types";
+import { VIEW_KIND } from "../../common/categories/views/types";
 import { CategoryKey, CategoryValueKey } from "../../common/entities";
 import { DrawerProvider } from "../../components/common/Drawer/provider/provider";
 import { ClearAllFilters } from "../../components/Filter/components/ClearAllFilters/clearAllFilters";
 import { FilterSort } from "../../components/Filter/components/controls/Controls/components/FilterSort/filterSort";
-import {
-  CategoryFilter,
-  Filters,
-} from "../../components/Filter/components/Filters/filters";
+import { Filters } from "../../components/Filter/components/Filters/filters";
 import { SearchAllFilters } from "../../components/Filter/components/SearchAllFilters/searchAllFilters";
 import { SURFACE_TYPE } from "../../components/Filter/components/surfaces/types";
 import { useViewToggle } from "../../components/Index/components/EntityView/components/controls/ViewToggle/hooks/UseViewToggle/hook";
@@ -18,7 +15,6 @@ import { EntityViewContext } from "../../components/Index/components/EntityView/
 import { Index as IndexView } from "../../components/Index/indexView";
 import { SidebarLabel } from "../../components/Layout/components/Sidebar/components/SidebarLabel/sidebarLabel";
 import { Sidebar } from "../../components/Layout/components/Sidebar/sidebar";
-import { CategoryGroup } from "../../config/entities";
 import { useStateSyncManager } from "../../hooks/stateSyncManager/hook";
 import { useBreakpoint } from "../../hooks/useBreakpoint";
 import { useConfig } from "../../hooks/useConfig";
@@ -34,6 +30,7 @@ import { TEST_IDS } from "../../tests/testIds";
 import { ARIA_LABEL } from "./constants";
 import { DataSelector } from "./entityList/data/selector/dataSelector";
 import { StyledGrid, StyledStack } from "./entityList/filters/filters.styles";
+import { FilterSelector } from "./entityList/filters/selector/filterSelector";
 import { TableSelector } from "./entityList/table/selector/tableSelector";
 import { useRestoreCatalogParam } from "./hooks/UseRestoreCatalogParam/hook";
 import { useUpdateFilterSort } from "./hooks/UseUpdateFilterSort/hook";
@@ -58,14 +55,10 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
   const catalog = useCatalogParam();
   const { trackingConfig } = config;
   const { label } = entityConfig;
-  const { categoryGroups, categoryViews, loading, tabValue } = exploreState;
+  const { loading, tabValue } = exploreState;
   useValidateFilterParam();
   const { data, entityListType } = props;
   useSetExploreList(entityListType);
-  const categoryFilters = useMemo(
-    () => buildCategoryFilters(categoryViews, categoryGroups),
-    [categoryGroups, categoryViews],
-  );
   const {
     enabled: filterSortEnabled,
     filterSort,
@@ -156,85 +149,60 @@ export const ExploreView = (props: ExploreViewProps): JSX.Element => {
       <EntityViewContext.Provider value={{ onChange, viewMode, viewStatus }}>
         <TableSelector entityListType={entityListType}>
           {({ table }): JSX.Element => (
-            <Fragment>
-              {categoryViews && !!categoryViews.length && (
-                <Sidebar label={ARIA_LABEL.SIDEBAR}>
-                  <StyledBox>
-                    <ToggleButtonGroup />
-                  </StyledBox>
-                  <StyledStack>
-                    <StyledGrid data-testid={TEST_IDS.FILTER_CONTROLS}>
-                      <SidebarLabel label={"Filters"} />
-                      <Stack direction="row" sx={{ gap: 4 }}>
-                        <ClearAllFilters />
-                        <FilterSort
-                          enabled={filterSortEnabled}
-                          filterSort={filterSort}
-                          onFilterSortChange={onFilterSortChange}
+            <FilterSelector table={table}>
+              {({ categoryFilters, categoryViews }): JSX.Element => (
+                <Fragment>
+                  {categoryViews && !!categoryViews.length && (
+                    <Sidebar label={ARIA_LABEL.SIDEBAR}>
+                      <StyledBox>
+                        <ToggleButtonGroup />
+                      </StyledBox>
+                      <StyledStack>
+                        <StyledGrid data-testid={TEST_IDS.FILTER_CONTROLS}>
+                          <SidebarLabel label={"Filters"} />
+                          <Stack direction="row" sx={{ gap: 4 }}>
+                            <ClearAllFilters />
+                            <FilterSort
+                              enabled={filterSortEnabled}
+                              filterSort={filterSort}
+                              onFilterSortChange={onFilterSortChange}
+                            />
+                          </Stack>
+                        </StyledGrid>
+                        <SearchAllFilters
+                          categoryViews={categoryViews}
+                          onFilter={onFilterChange.bind(null, true)}
+                          surfaceType={
+                            mdDown
+                              ? SURFACE_TYPE.POPPER_DRAWER
+                              : SURFACE_TYPE.POPPER_MENU
+                          }
                         />
-                      </Stack>
-                    </StyledGrid>
-                    <SearchAllFilters
-                      categoryViews={categoryViews}
-                      onFilter={onFilterChange.bind(null, true)}
-                      surfaceType={
-                        mdDown
-                          ? SURFACE_TYPE.POPPER_DRAWER
-                          : SURFACE_TYPE.POPPER_MENU
-                      }
-                    />
-                  </StyledStack>
-                  <Filters
+                      </StyledStack>
+                      <Filters
+                        categoryFilters={categoryFilters}
+                        onFilter={onFilterChange.bind(null, false)}
+                        surfaceType={
+                          mdDown ? SURFACE_TYPE.DRAWER : SURFACE_TYPE.MENU
+                        }
+                        trackFilterOpened={trackingConfig?.trackFilterOpened}
+                      />
+                    </Sidebar>
+                  )}
+                  <IndexView
+                    className={props.className}
                     categoryFilters={categoryFilters}
-                    onFilter={onFilterChange.bind(null, false)}
-                    surfaceType={
-                      mdDown ? SURFACE_TYPE.DRAWER : SURFACE_TYPE.MENU
-                    }
-                    trackFilterOpened={trackingConfig?.trackFilterOpened}
+                    entityName={label}
+                    // Until the explore state's tab is the page's entity list, the table has no rows: show it as loading.
+                    loading={loading || entityListType !== tabValue}
+                    table={table}
                   />
-                </Sidebar>
+                </Fragment>
               )}
-              <IndexView
-                className={props.className}
-                categoryFilters={categoryFilters}
-                entityName={label}
-                // Until the explore state's tab is the page's entity list, the table has no rows: show it as loading.
-                loading={loading || entityListType !== tabValue}
-                table={table}
-              />
-            </Fragment>
+            </FilterSelector>
           )}
         </TableSelector>
       </EntityViewContext.Provider>
     </DrawerProvider>
   );
 };
-
-/**
- * Builds the category views into category views grouped by the given category group configuration.
- * @param categoryViews - View models of categories to display.
- * @param categoryGroups - Category groups.
- * @returns category filters.
- */
-function buildCategoryFilters(
-  categoryViews: CategoryView[],
-  categoryGroups?: CategoryGroup[],
-): CategoryFilter[] {
-  if (!categoryGroups) {
-    return [{ categoryViews }];
-  }
-  return categoryGroups.reduce((accGroups, { categoryConfigs, label }) => {
-    // Grab the category views for the configured grouped categories.
-    const views = categoryConfigs.reduce((accViews, { key: categoryKey }) => {
-      const categoryView = categoryViews.find(({ key }) => key === categoryKey);
-      if (categoryView) {
-        accViews.push(categoryView);
-      }
-      return accViews;
-    }, [] as CategoryView[]);
-    if (views.length > 0) {
-      accGroups.push({ categoryViews: views, label });
-    }
-    return accGroups;
-  }, [] as CategoryFilter[]);
-}

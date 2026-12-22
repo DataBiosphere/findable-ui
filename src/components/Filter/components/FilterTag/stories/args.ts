@@ -1,19 +1,33 @@
-import { ComponentProps } from "react";
 import { fn } from "storybook/test";
+import { SELECTED_VALUE_STATE } from "../../../../../common/categories/views/select/types";
+import type {
+  CategoryTag,
+  FixedCategoryTag,
+} from "../../../../../common/entities";
 import { LOREM_IPSUM } from "../../../../../storybook/loremIpsum";
-import { FilterTag } from "../filterTag";
 
-export const DEFAULT_ARGS: ComponentProps<typeof FilterTag> = {
+export const DEFAULT_ARGS: CategoryTag = {
   label: "male",
   onRemove: fn(),
 };
 
-export const WITH_ELLIPSIS_ARGS: ComponentProps<typeof FilterTag> = {
+export const FIXED_ARGS: FixedCategoryTag = {
+  label: "Granted",
+  selectedState: SELECTED_VALUE_STATE.FIXED,
+};
+
+export const NOT_APPLIED_ARGS: CategoryTag = {
+  label: "Required",
+  onRemove: fn(),
+  selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+};
+
+export const WITH_ELLIPSIS_ARGS: CategoryTag = {
   label: LOREM_IPSUM.LONG,
   onRemove: fn(),
 };
 
-export const WITH_RANGE_ARGS: ComponentProps<typeof FilterTag> = {
+export const WITH_RANGE_ARGS: CategoryTag = {
   label: "10 - 34",
   onRemove: fn(),
 };
