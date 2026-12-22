@@ -3,7 +3,6 @@ import { Attribute } from "../../../../../common/entities";
 import { TABLE_DOWNLOAD_OPTIONS } from "../../../../Table/featureOptions/tableDownload/constants";
 import { useColumnFiltersOptions } from "./columnFilters/hook";
 import { CORE_OPTIONS } from "./core/constants";
-import { EXPANDED_OPTIONS } from "./expanded/constants";
 import { FACETED_OPTIONS } from "./faceted/constants";
 import { useGlobalFilterOptions } from "./globalFilter/hook";
 import { GROUPING_OPTIONS } from "./grouping/constants";
@@ -29,7 +28,6 @@ export const useTableOptions = <T extends RowData = Attribute>(): Omit<
   return {
     ...columnFiltersOptions,
     ...CORE_OPTIONS,
-    ...EXPANDED_OPTIONS,
     ...FACETED_OPTIONS,
     ...globalFilterOptions,
     ...GROUPING_OPTIONS,

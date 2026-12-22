@@ -32,8 +32,10 @@ export const ROW_DISCLOSURE: TableFeature = {
     };
   },
   createTable: <T extends RowData>(table: Table<T>): void => {
-    table.resetRowDisclosure = (): void => {
-      table.setRowDisclosure(table.initialState.rowDisclosure);
+    table.resetRowDisclosure = (defaultState?: boolean): void => {
+      table.setRowDisclosure(
+        defaultState ? {} : table.initialState.rowDisclosure,
+      );
     };
     table.setRowDisclosure = (updater: Updater<RowDisclosureState>): void => {
       table.options.onRowDisclosureChange?.(updater);

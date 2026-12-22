@@ -4,7 +4,10 @@ import type { OnChangeFn, Row, RowData, Updater } from "@tanstack/react-table";
  * Row disclosure API added to the TanStack table.
  */
 export interface RowDisclosureInstance {
-  resetRowDisclosure: () => void;
+  /**
+   * Resets the row disclosure state to the table's initial state, or, with `defaultState` true, to no disclosed rows, as TanStack's `resetExpanded` does.
+   */
+  resetRowDisclosure: (defaultState?: boolean) => void;
   setRowDisclosure: (updater: Updater<RowDisclosureState>) => void;
 }
 

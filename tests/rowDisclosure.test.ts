@@ -106,6 +106,13 @@ describe("ROW_DISCLOSURE", () => {
     expect(table.current.getState().rowDisclosure).toEqual({ 0: true });
   });
 
+  it("resets to no disclosed rows with defaultState", () => {
+    const table = renderTable({ initialState: { rowDisclosure: { 0: true } } });
+    act(() => table.current.getRow("2").toggleDisclosed());
+    act(() => table.current.resetRowDisclosure(true));
+    expect(table.current.getState().rowDisclosure).toEqual({});
+  });
+
   it("sends each change to onRowDisclosureChange", () => {
     const onRowDisclosureChange = jest.fn<OnChangeFn<RowDisclosureState>>();
     const rowDisclosure: RowDisclosureState = { 0: true };
