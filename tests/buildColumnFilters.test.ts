@@ -114,8 +114,8 @@ describe("buildColumnFilters", () => {
     ).toEqual({
       a: { selected: true, selectedState: SELECTED_VALUE_STATE.FIXED },
       b: { selected: true, selectedState: SELECTED_VALUE_STATE.NOT_APPLIED },
-      c: { selected: false, selectedState: undefined },
-      d: { selected: false, selectedState: undefined },
+      c: { selected: false, selectedState: SELECTED_VALUE_STATE.EXCLUDED },
+      d: { selected: false, selectedState: SELECTED_VALUE_STATE.EXCLUDED },
     });
   });
 });

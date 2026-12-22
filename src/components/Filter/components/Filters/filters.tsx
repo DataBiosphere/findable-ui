@@ -2,6 +2,7 @@ import { Divider } from "@mui/material";
 import { Fragment, JSX, useEffect, useRef, useState } from "react";
 import { isRangeCategoryView } from "../../../../common/categories/views/range/typeGuards";
 import { SELECTED_VALUE_STATE } from "../../../../common/categories/views/select/types";
+import { getNotAppliedTagTooltip } from "../../../../common/categories/views/select/utils";
 import { CategoryView } from "../../../../common/categories/views/types";
 import { CategoryTag, FixedCategoryTag } from "../../../../common/entities";
 import { TrackFilterOpenedFunction } from "../../../../config/entities";
@@ -56,14 +57,22 @@ function buildFilterTags(
   const { key: categoryKey, values } = categoryView;
   return values
     .filter(({ selected }) => selected)
-    .map(({ key: categoryValueKey, label, selected, selectedState }) => {
+    .map((value) => {
+      const { key: categoryValueKey, label, selected, selectedState } = value;
       if (selectedState === SELECTED_VALUE_STATE.FIXED) {
         return { label, selectedState };
+      }
+      if (selectedState === SELECTED_VALUE_STATE.NOT_APPLIED) {
+        return {
+          label,
+          onRemove: () => onFilter(categoryKey, categoryValueKey, !selected),
+          selectedState,
+          tooltip: getNotAppliedTagTooltip(value),
+        };
       }
       return {
         label: label,
         onRemove: () => onFilter(categoryKey, categoryValueKey, !selected),
-        selectedState,
       };
     });
 }

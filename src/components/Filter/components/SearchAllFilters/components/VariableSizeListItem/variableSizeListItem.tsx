@@ -2,13 +2,19 @@ import {
   ListItemButton,
   ListItemText,
   ListSubheader,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import { CSSProperties, JSX, useEffect, useRef } from "react";
+import {
+  getDisplayCount,
+  getValueTooltip,
+} from "../../../../../../common/categories/views/select/utils";
 import { OnFilterFn } from "../../../../../../hooks/useCategoryFilter";
 import { TYPOGRAPHY_PROPS } from "../../../../../../styles/common/mui/typography";
 import { TEST_IDS } from "../../../../../../tests/testIds";
 import { StyledVisuallyHidden } from "../../../../../common/VisuallyHidden/visuallyHidden.styles";
+import { FILTER_TOOLTIP_SLOT_PROPS } from "../../../../common/constants";
 import { FilterNoResultsFound } from "../../../FilterNoResultsFound/filterNoResultsFound";
 import { HighlightedLabel } from "../../../HighlightedLabel/highlightedLabel";
 import { Checkbox } from "../../../views/select/components/Checkbox/checkbox";
@@ -26,7 +32,7 @@ interface Props {
 }
 
 /**
- * Search all filters list item: a value option with a checkbox, highlighted label and count that toggles the value when clicked; a fixed value is ticked, does nothing when clicked, and carries its selected state as `data-status` and a class name; a category header; or a no results message. Records its height for the list.
+ * Search all filters list item: a value option with a checkbox, highlighted label and count that toggles the value when clicked; on a category with a fixed filter, the value carries its selected state as `data-status` and a class name, a fixed value is ticked and does nothing when clicked, an excluded value does nothing when clicked, and an excluded or not applied value shows a count of zero and has a tooltip that says why it can't be applied; a category header; or a no results message. Records its height for the list.
  * A value option is in the tab order, so Tab moves through the terms; it also shows the focus style while keyboard highlighted from the search input. Its accessible name includes its category, hidden on screen, as screen readers don't relate the option to the category header above it; the header is hidden from screen readers.
  * @param props - Component props.
  * @param props.highlighted - Whether the item is keyboard highlighted.
@@ -61,45 +67,54 @@ export default function VariableSizeListItem({
 
   if (item.type === ITEM_TYPE.VALUE) {
     const { categoryLabel, matchRanges, value } = item;
-    const { count, label, selected } = value;
+    const { label, selected } = value;
     return (
-      <ListItemButton
-        aria-selected={selected}
-        className={getValueItemClassName(value, highlighted)}
-        data-status={value.selectedState}
-        data-testid={TEST_IDS.FILTER_ITEM}
-        id={id}
-        ref={setRef}
-        key={key}
-        onClick={(): void => toggleValue(item, onFilter, searchTerm)}
-        role="option"
-        selected={selected}
-        style={style}
+      <Tooltip
+        arrow
+        describeChild
+        disableInteractive
+        placement="right"
+        slotProps={FILTER_TOOLTIP_SLOT_PROPS}
+        title={getValueTooltip(value)}
       >
-        <Checkbox checked={selected} />
-        <ListItemText
-          disableTypography
-          primary={
-            <>
-              <HighlightedLabel
-                label={label}
-                ranges={matchRanges}
-                testId={TEST_IDS.FILTER_TERM}
-              />
-              <StyledVisuallyHidden>, {categoryLabel}</StyledVisuallyHidden>
-            </>
-          }
-          secondary={
-            <Typography
-              color={TYPOGRAPHY_PROPS.COLOR.INK_LIGHT}
-              data-testid={TEST_IDS.FILTER_COUNT}
-              variant={TYPOGRAPHY_PROPS.VARIANT.BODY_SMALL_400}
-            >
-              {count}
-            </Typography>
-          }
-        />
-      </ListItemButton>
+        <ListItemButton
+          aria-selected={selected}
+          className={getValueItemClassName(value, highlighted)}
+          data-status={value.selectedState}
+          data-testid={TEST_IDS.FILTER_ITEM}
+          id={id}
+          ref={setRef}
+          key={key}
+          onClick={(): void => toggleValue(item, onFilter, searchTerm)}
+          role="option"
+          selected={selected}
+          style={style}
+        >
+          <Checkbox checked={selected} />
+          <ListItemText
+            disableTypography
+            primary={
+              <>
+                <HighlightedLabel
+                  label={label}
+                  ranges={matchRanges}
+                  testId={TEST_IDS.FILTER_TERM}
+                />
+                <StyledVisuallyHidden>, {categoryLabel}</StyledVisuallyHidden>
+              </>
+            }
+            secondary={
+              <Typography
+                color={TYPOGRAPHY_PROPS.COLOR.INK_LIGHT}
+                data-testid={TEST_IDS.FILTER_COUNT}
+                variant={TYPOGRAPHY_PROPS.VARIANT.BODY_SMALL_400}
+              >
+                {getDisplayCount(value)}
+              </Typography>
+            }
+          />
+        </ListItemButton>
+      </Tooltip>
     );
   } else if (item.type === ITEM_TYPE.CATEGORY) {
     return (

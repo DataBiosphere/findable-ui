@@ -1,8 +1,8 @@
 import { listItemButtonClasses } from "@mui/material";
 import type { SyntheticEvent } from "react";
 import {
+  canToggleValue,
   getSelectedValueClassName,
-  isFixedValue,
 } from "../../../../../common/categories/views/select/utils";
 import { VIEW_KIND } from "../../../../../common/categories/views/types";
 import {
@@ -176,7 +176,7 @@ export function setElementsOverflowStyle(
 }
 
 /**
- * Toggles the given value: selects it when unselected, otherwise deselects it. Does nothing for a fixed value.
+ * Toggles the given value: selects it when unselected, otherwise deselects it. Does nothing for a fixed or excluded value.
  * @param item - Value list item.
  * @param onFilter - Function invoked with the value and search term.
  * @param searchTerm - Search term.
@@ -187,7 +187,7 @@ export function toggleValue(
   searchTerm?: string,
 ): void {
   const { categoryKey, value } = item;
-  if (isFixedValue(value)) return;
+  if (!canToggleValue(value)) return;
   const { key, selected } = value;
   onFilter(
     categoryKey,

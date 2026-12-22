@@ -46,6 +46,7 @@ export interface CategoryTag {
   label: string;
   onRemove: () => void;
   selectedState?: typeof SELECTED_VALUE_STATE.NOT_APPLIED; // Set on a value that a fixed filter replaces.
+  tooltip?: string; // Says why the value isn't applied; set with a not applied mark.
 }
 
 /**
@@ -178,10 +179,11 @@ export interface SelectCategoryValue {
  */
 export interface SelectCategoryValueView {
   count: number;
+  fixedLabels?: string[]; // Set on an excluded or not applied value: the labels of its category's fixed values.
   key: CategoryValueKey;
   label: string;
   selected: boolean;
-  selectedState?: SelectedValueState; // Set only on a selected value of a category with a fixed filter.
+  selectedState?: SelectedValueState; // Set only on a value of a category with a fixed filter.
 }
 
 /**

@@ -71,16 +71,18 @@ describe("markFixedFilterValues", () => {
     );
   });
 
-  it("should leave an unselected value of the fixed category unmarked", () => {
+  it("should mark an unselected value of the fixed category as excluded, with the fixed values' labels", () => {
     const [view] = markFixedFilterValues(
       [buildAccessView([])],
       [{ id: ACCESS, value: [true] }],
     );
     expect(getValue(view, false)).toEqual({
       count: 2,
+      fixedLabels: ["Granted"],
       key: false,
       label: "Required",
       selected: false,
+      selectedState: SELECTED_VALUE_STATE.EXCLUDED,
     });
   });
 
@@ -98,6 +100,31 @@ describe("markFixedFilterValues", () => {
     ]);
     expect(consent).toBe(consentView);
     expect(range).toBe(RANGE_VIEW);
+  });
+
+  it("should give a value that isn't fixed the labels of several fixed values, in the fixed filter's order", () => {
+    const [view] = markFixedFilterValues(
+      [
+        buildSelectView(CONSENT, [
+          buildValue("GRU", "General research use", false),
+          buildValue("HMB", "Health/medical/biomedical", false),
+          buildValue("NPU", "Not-for-profit use", false),
+        ]),
+      ],
+      [{ id: CONSENT, value: ["NPU", "GRU"] }],
+    );
+    expect(getValue(view, "HMB")?.fixedLabels).toEqual([
+      "Not-for-profit use",
+      "General research use",
+    ]);
+  });
+
+  it("should label a fixed value that isn't one of the category's values by its string", () => {
+    const [view] = markFixedFilterValues(
+      [buildSelectView(ACCESS, [buildValue(false, "Required", false)])],
+      [{ id: ACCESS, value: [true] }],
+    );
+    expect(getValue(view, false)?.fixedLabels).toEqual(["true"]);
   });
 
   it("should return the input when there are no fixed filters", () => {

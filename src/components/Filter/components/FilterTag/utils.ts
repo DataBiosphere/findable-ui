@@ -82,6 +82,21 @@ export function getFilterChipProps(tag: FilterTagProps): FilterChipProps {
 }
 
 /**
+ * Returns the tag's tooltip title: a not applied tag's tooltip, which says why it isn't applied; otherwise the
+ * truncated label's title, if any.
+ * @param tag - Filter tag props.
+ * @param truncatedTitle - The full label when the chip truncates it, otherwise null.
+ * @returns The tooltip title.
+ */
+export function getTooltipTitle(
+  tag: FilterTagProps,
+  truncatedTitle: string | null,
+): string | null {
+  if (!isFixedCategoryTag(tag) && tag.tooltip) return tag.tooltip;
+  return truncatedTitle;
+}
+
+/**
  * Returns true if the tag is a fixed tag, which has no remove action.
  * @param tag - Filter tag props.
  * @returns True if the tag is fixed.

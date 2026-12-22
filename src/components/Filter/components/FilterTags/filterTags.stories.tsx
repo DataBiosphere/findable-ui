@@ -72,11 +72,13 @@ export const FilterTagsWithFixedFilterStory: Story = {
         label: "Required",
         onRemove: onRemove,
         selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+        tooltip: "Required isn't applied: this list only shows Granted.",
       },
       {
         label: "Open",
         onRemove: onRemove,
         selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+        tooltip: "Open isn't applied: this list only shows Granted.",
       },
     ],
   },

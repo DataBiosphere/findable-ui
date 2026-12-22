@@ -36,6 +36,7 @@ export const FilterTags = ({ tags }: FilterTagsProps): JSX.Element | null => {
             label={tag.label}
             onRemove={getRemoveHandler(tag.onRemove, onRemoving, labelRef)}
             selectedState={tag.selectedState}
+            tooltip={tag.tooltip}
           />
         );
       })}

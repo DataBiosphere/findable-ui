@@ -1,4 +1,4 @@
-import { isFixedValue } from "../../../../../../common/categories/views/select/utils";
+import { canToggleValue } from "../../../../../../common/categories/views/select/utils";
 import {
   IME_KEY_CODE,
   KEY,
@@ -34,7 +34,7 @@ export function findValueIndex(
 }
 
 /**
- * Returns the index of the next value item in the given direction, skipping category headers, dividers, the no results item and fixed values, and wrapping at either end. From no highlight (-1), the next value is the first and the previous value is the last.
+ * Returns the index of the next value item in the given direction, skipping category headers, dividers, the no results item, and fixed and excluded values, and wrapping at either end. From no highlight (-1), the next value is the first and the previous value is the last.
  * @param items - List items.
  * @param index - Index of the highlighted item, or -1 when nothing is highlighted.
  * @param step - Direction to move.
@@ -50,7 +50,8 @@ export function getNextValueIndex(
   for (let i = 1; i <= length; i++) {
     const next = (((start + step * i) % length) + length) % length;
     const item = items[next];
-    if (item.type === ITEM_TYPE.VALUE && !isFixedValue(item.value)) return next;
+    if (item.type === ITEM_TYPE.VALUE && canToggleValue(item.value))
+      return next;
   }
   return -1;
 }

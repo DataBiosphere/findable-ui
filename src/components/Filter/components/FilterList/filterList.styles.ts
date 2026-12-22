@@ -19,8 +19,9 @@ export const MuiListItemButtonRoot = css`
       opacity: 1;
     }
 
-    // A fixed value can't be toggled: no pointer, no hover background, and the term (checkbox, label and count) drawn lighter.
-    &.${SELECTED_VALUE_CLASS_NAME.FIXED} {
+    // A fixed or excluded value can't be toggled: no pointer, no hover background, and the term (checkbox, label and count) drawn lighter.
+    &.${SELECTED_VALUE_CLASS_NAME.EXCLUDED},
+      &.${SELECTED_VALUE_CLASS_NAME.FIXED} {
       cursor: default;
       opacity: 0.6;
 

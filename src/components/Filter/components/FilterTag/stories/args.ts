@@ -20,6 +20,7 @@ export const NOT_APPLIED_ARGS: CategoryTag = {
   label: "Required",
   onRemove: fn(),
   selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+  tooltip: "Required isn't applied: this list only shows Granted.",
 };
 
 export const WITH_ELLIPSIS_ARGS: CategoryTag = {
