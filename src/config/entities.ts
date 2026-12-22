@@ -47,7 +47,8 @@ export interface AnalyticsConfig {
  */
 export interface ApiRequestParams {
   // The data side of a fixed filter. To show it in the filter panel, the entity also declares the same filters as the
-  // table option `fixedColumnFilters` (in `list.tableOptions`), which is the table side.
+  // table option `fixedColumnFilters` (in `list.tableOptions`), which is the table side. Each value is the facet's term
+  // as the API returns it, e.g. Azul's `"true"`, not `true`.
   filters?: Filters;
 }
 

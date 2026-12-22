@@ -171,38 +171,6 @@ describe("useAdapter", () => {
     entities = [{ apiPath: API_PATH, route: "projects" }];
   });
 
-  it.each([
-    ["a boolean", true, "true"],
-    ["a number", 1, "1"],
-  ])(
-    "matches a request filter value that is %s to its string term, keeping the term's count",
-    async (_, requestValue, term) => {
-      entities = [
-        {
-          apiPath: API_PATH,
-          apiRequestParams: {
-            filters: [{ categoryKey: "accessible", value: [requestValue] }],
-          },
-          route: "projects",
-        },
-      ];
-      fetchMock.mockResponse(
-        JSON.stringify({
-          hits: [],
-          pagination: { count: 3, pages: 1, size: 25, total: 3 },
-          termFacets: { accessible: { terms: [{ count: 3, term }], total: 3 } },
-        }),
-      );
-      exploreState = makeExploreState(false);
-      renderHook(() => useAdapter("projects"), { wrapper: makeWrapper() });
-      await waitFor(() => expect(getSelectCategories()).toBeDefined());
-      expect(getSelectCategories()?.[0].values).toEqual([
-        { count: 3, key: term, label: term, selected: false },
-      ]);
-      entities = [{ apiPath: API_PATH, route: "projects" }];
-    },
-  );
-
   // The loading look depends on this: explore state clears the rows while `loading` is true.
   it("sends `loading: true` into explore state while a changed query loads, then the new response", async () => {
     const pending: Deferred[] = [];
