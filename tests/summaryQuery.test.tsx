@@ -22,6 +22,7 @@ const SITE_CONFIG: TestSiteConfig = {
 };
 
 const API_PATH = "index/summary";
+const REGISTERED = { registered_access: 1 };
 const SUMMARY_URL = `https://service.azul.data/${API_PATH}`;
 const TOKEN = "test-token";
 
@@ -182,7 +183,12 @@ describe("useQueryKey", () => {
 
     const { result } = renderHook(() => useQueryKey(entityListType));
 
-    expect(result.current).toEqual(["summary", "dcp1", true, filterState]);
+    expect(result.current).toStrictEqual([
+      "summary",
+      "dcp1",
+      true,
+      filterState,
+    ]);
   });
 
   it("replaces the user's value with the entity's request filter on its category", () => {
@@ -200,6 +206,14 @@ describe("useQueryKey", () => {
       { categoryKey: "organ", value: ["brain"] },
       { categoryKey: "accessible", value: [true] },
     ]);
+  });
+
+  it("appends the search params when they're given", () => {
+    const { result } = renderHook(() =>
+      useQueryKey(entityListType, REGISTERED),
+    );
+
+    expect(result.current).toEqual(["summary", "dcp1", true, [], REGISTERED]);
   });
 });
 
@@ -684,3 +698,163 @@ describe("useQuery under an app query client whose defaults differ", () => {
     expect(getRequests()).toHaveLength(2);
   });
 });
+
+describe("useQuery with options", () => {
+  it("adds the search params to the request, after the catalog and the filters", async () => {
+    fetchMock.mockResponseOnce(responseBody(2));
+
+    const { result } = renderHook(
+      () => useQuery(API_PATH, entityListType, { searchParams: REGISTERED }),
+      { wrapper: makeWrapper() },
+    );
+
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 2 }));
+    expect(getRequests()[0].url).toBe(
+      summaryUrl({ catalog: "dcp1", filters: "{}", registered_access: "1" }),
+    );
+  });
+
+  it("keeps the summaries with and without search params apart, each read by useGetSummaryQueryData", async () => {
+    fetchMock.mockResponse((request) =>
+      Promise.resolve(responseBody(isRegistered(request.url) ? 2 : 1)),
+    );
+
+    const { result } = renderHook(
+      () => {
+        useQuery(API_PATH, entityListType);
+        useQuery(API_PATH, entityListType, { searchParams: REGISTERED });
+        return {
+          normal: useGetSummaryQueryData(entityListType),
+          registered: useGetSummaryQueryData(entityListType, REGISTERED),
+        };
+      },
+      { wrapper: makeWrapper() },
+    );
+
+    await waitFor(() =>
+      expect(result.current).toEqual({
+        normal: { donorCount: 1 },
+        registered: { donorCount: 2 },
+      }),
+    );
+    const urls = getRequests().map((request) => request.url);
+    expect(urls).toHaveLength(2);
+    expect(urls.filter(isRegistered)).toHaveLength(1);
+  });
+
+  it("makes no request and returns nothing when it isn't enabled", async () => {
+    fetchMock.mockResponse(responseBody(1));
+
+    const { result } = renderHook(
+      () => {
+        useQuery(API_PATH, entityListType);
+        const registeredQuery = useQuery(API_PATH, entityListType, {
+          enabled: false,
+          searchParams: REGISTERED,
+        });
+        return {
+          normal: useGetSummaryQueryData(entityListType),
+          registered: useGetSummaryQueryData(entityListType, REGISTERED),
+          registeredQuery: registeredQuery.data,
+        };
+      },
+      { wrapper: makeWrapper() },
+    );
+
+    await waitFor(() =>
+      expect(result.current.normal).toEqual({ donorCount: 1 }),
+    );
+    await wait(50);
+    expect(getRequests()).toHaveLength(1);
+    expect(isRegistered(getRequests()[0].url)).toBe(false);
+    expect(result.current.registered).toBeUndefined();
+    expect(result.current.registeredQuery).toBeUndefined();
+  });
+
+  it("returns nothing, not the signed-in summary, when the user signs out and it isn't enabled", async () => {
+    fetchMock.mockResponse(responseBody(2));
+    let enabled = true;
+
+    const { rerender, result } = renderHook(
+      () => ({
+        query: useQuery(API_PATH, entityListType, {
+          enabled,
+          searchParams: REGISTERED,
+        }).data,
+        reader: useGetSummaryQueryData(entityListType, REGISTERED),
+      }),
+      { wrapper: makeWrapper() },
+    );
+    await waitFor(() =>
+      expect(result.current).toEqual({
+        query: { donorCount: 2 },
+        reader: { donorCount: 2 },
+      }),
+    );
+
+    enabled = false;
+    token = undefined;
+    rerender();
+
+    expect(result.current).toEqual({ query: undefined, reader: undefined });
+    await wait(50);
+    expect(getRequests()).toHaveLength(1);
+  });
+
+  it("returns nothing, not the signed-out summary, while the summary loads after a sign-in", async () => {
+    const pending: Deferred[] = [];
+    fetchMock.mockResponse(
+      () => new Promise<string>((resolve) => pending.push({ resolve })),
+    );
+    token = undefined;
+
+    const { rerender, result } = renderHook(
+      () => useQuery(API_PATH, entityListType),
+      { wrapper: makeWrapper() },
+    );
+    await waitFor(() => expect(pending).toHaveLength(1));
+    pending[0].resolve(responseBody(1));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 1 }));
+
+    token = TOKEN;
+    rerender();
+    await waitFor(() => expect(pending).toHaveLength(2));
+
+    expect(result.current.data).toBeUndefined();
+
+    pending[1].resolve(responseBody(2));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 2 }));
+  });
+
+  it("returns nothing, not the summary without search params, while the summary with them loads", async () => {
+    const pending: Deferred[] = [];
+    fetchMock.mockResponse(
+      () => new Promise<string>((resolve) => pending.push({ resolve })),
+    );
+    const { rerender, result } = renderHook(
+      ({ searchParams }: { searchParams?: typeof REGISTERED }) =>
+        useQuery(API_PATH, entityListType, { searchParams }),
+      { initialProps: {}, wrapper: makeWrapper() },
+    );
+    await waitFor(() => expect(pending).toHaveLength(1));
+    pending[0].resolve(responseBody(1));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 1 }));
+
+    rerender({ searchParams: REGISTERED });
+    await waitFor(() => expect(pending).toHaveLength(2));
+
+    expect(result.current.data).toBeUndefined();
+
+    pending[1].resolve(responseBody(2));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 2 }));
+  });
+});
+
+/**
+ * Returns true if the request URL asks for the registered summary.
+ * @param url - Request URL.
+ * @returns True if the URL has `registered_access=1`.
+ */
+function isRegistered(url: string): boolean {
+  return new URL(url).searchParams.get("registered_access") === "1";
+}

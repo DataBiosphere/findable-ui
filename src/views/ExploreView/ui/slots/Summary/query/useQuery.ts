@@ -1,6 +1,5 @@
 import {
   type DefaultError,
-  keepPreviousData,
   useQueryClient,
   type UseQueryResult,
   useQuery as useReactQuery,
@@ -9,13 +8,13 @@ import { useEffect } from "react";
 import { useToken } from "../../../../../../hooks/authentication/token/useToken";
 import { QUERY_OPTIONS } from "./constants";
 import { queryFn } from "./queryFn";
-import type { QueryKey } from "./types";
+import type { QueryKey, UseQueryOptions } from "./types";
 import { useQueryKey } from "./useQueryKey";
-import { removeFailedSummary } from "./utils";
+import { getPlaceholderData, removeFailedSummary } from "./utils";
 
 /**
- * Fetches the summary for the given entity's filters, the catalog and the signed-in state, using the app's query client
- * from its QueryClientProvider. The query sets the settings in ./constants, so the app's client defaults never apply.
+ * Fetches the summary for the given entity's filters, the catalog, the signed-in state and any extra search params,
+ * using the app's query client from its QueryClientProvider. The query sets the settings in ./constants, so the app's client defaults never apply.
  *
  * Why the query works this way:
  * - The response depends only on what the request sends: the path, the catalog, the token and the filters. The entity
@@ -28,23 +27,32 @@ import { removeFailedSummary } from "./utils";
  * signed-in state or the filters do.
  * - The filters are the entity's own, read by `entityListType`, because explore state's copy for the selected tab still
  * holds the previous entity's filters for a render after a tab switch.
- * - While the next summary loads, e.g. after a filter change or a tab switch, the previous one is returned, so the
- * summary bar keeps showing the previous counts rather than going blank.
+ * - While the next summary loads after a filter change or a tab switch, the previous one is returned, so the summary bar
+ * keeps showing the previous counts rather than going blank. After a sign-in, a sign-out or a catalog change, nothing is
+ * returned until the next summary arrives, so counts aren't shown for the wrong user (see `getPlaceholderData`).
+ * - `options.searchParams` are added to the request and to the key, so a summary with them, e.g. Azul's
+ * `{ registered_access: 1 }`, has its own cache entry beside the summary without them.
+ * - `options.enabled` is passed to TanStack Query. The app decides it, e.g. from whether the user may make the request;
+ * a disabled query makes no request.
  * - An error is thrown to the error boundary once its request has settled (`throwOnError`). The failed summary is
  * removed when `Summary` unmounts: TanStack doesn't request a cached failure again under an error boundary, so the
  * error would otherwise show again with no request.
  * @typeParam R - The app's summary response type; the response is not checked against it.
  * @param apiPath - Path of the summary endpoint, e.g. `index/summary`.
  * @param entityListType - Entity list type whose filters the summary is for.
+ * @param options - Query options.
+ * @param options.enabled - Whether the summary is requested; unset, it is.
+ * @param options.searchParams - Search params added to the request and to the query key.
  * @returns Query result.
  */
 export const useQuery = <R>(
   apiPath: string,
   entityListType: string,
+  { enabled, searchParams }: UseQueryOptions = {},
 ): UseQueryResult<R, DefaultError> => {
   const queryClient = useQueryClient();
   const { token } = useToken();
-  const queryKey = useQueryKey(entityListType);
+  const queryKey = useQueryKey(entityListType, searchParams);
 
   useEffect(
     () => removeFailedSummary(queryClient, queryKey),
@@ -53,7 +61,8 @@ export const useQuery = <R>(
 
   return useReactQuery<R, DefaultError, R, QueryKey>({
     ...QUERY_OPTIONS,
-    placeholderData: keepPreviousData,
+    enabled,
+    placeholderData: getPlaceholderData(queryKey),
     queryFn: queryFn<R>(apiPath, token),
     queryKey,
   });
