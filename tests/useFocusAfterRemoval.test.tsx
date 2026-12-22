@@ -5,6 +5,7 @@ import { JSX, useRef, useState } from "react";
 import { useFocusAfterRemoval } from "../src/hooks/useFocusAfterRemoval/hook";
 import {
   buildPendingRemoval,
+  getChips,
   settlePendingRemoval,
 } from "../src/hooks/useFocusAfterRemoval/utils";
 
@@ -152,7 +153,7 @@ function buildList(count: number): {
   const list = document.createElement("div");
   const chips = Array.from({ length: count }, () => {
     const chip = document.createElement("div");
-    chip.className = chipClasses.root;
+    chip.className = `${chipClasses.root} ${chipClasses.deletable}`;
     chip.tabIndex = 0;
     return list.appendChild(chip);
   });
@@ -175,6 +176,16 @@ describe("buildPendingRemoval", () => {
       count: 3,
       index: 1,
     });
+  });
+});
+
+describe("getChips", () => {
+  it("should leave out a chip with no remove action", () => {
+    const { chips, list } = buildList(2);
+    const fixedChip = document.createElement("div");
+    fixedChip.className = chipClasses.root;
+    list.prepend(fixedChip);
+    expect(getChips(list)).toEqual(chips);
   });
 });
 

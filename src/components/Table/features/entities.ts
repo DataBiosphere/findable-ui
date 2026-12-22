@@ -5,6 +5,10 @@ import type {
   ColumnVisibilityPresetsOptions,
 } from "./ColumnVisibilityPresets/types";
 import type {
+  FixedColumnFiltersInstance,
+  FixedColumnFiltersOptions,
+} from "./FixedColumnFilters/types";
+import type {
   RowDisclosureInstance,
   RowDisclosureOptions,
   RowDisclosureRow,
@@ -39,6 +43,7 @@ export type CustomFeatureColumn = TableDownloadColumn;
 export interface CustomFeatureInstance<T extends RowData>
   extends
     ColumnVisibilityPresetsInstance,
+    FixedColumnFiltersInstance,
     RowDisclosureInstance,
     TableDownloadInstance,
     RowPreviewInstance<T>,
@@ -55,6 +60,7 @@ export interface CustomFeatureOptions<T extends RowData>
   extends
     ColumnVisibilityPresetsOptions,
     ColumnVisibilityResetOptions,
+    FixedColumnFiltersOptions,
     TableDownloadOptions<T>,
     RowDisclosureOptions<T>,
     RowPositionOptions,

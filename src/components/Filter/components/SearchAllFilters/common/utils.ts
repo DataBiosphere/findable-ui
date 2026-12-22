@@ -1,7 +1,16 @@
+import { listItemButtonClasses } from "@mui/material";
 import type { SyntheticEvent } from "react";
+import {
+  canToggleValue,
+  getSelectedValueClassName,
+} from "../../../../../common/categories/views/select/utils";
 import { VIEW_KIND } from "../../../../../common/categories/views/types";
-import { SelectCategoryView } from "../../../../../common/entities";
+import {
+  SelectCategoryValueView,
+  SelectCategoryView,
+} from "../../../../../common/entities";
 import { OnFilterFn } from "../../../../../hooks/useCategoryFilter";
+import { mergeClassNames } from "../../../../../utils/className";
 import { getSortMatchesFn } from "../../../common/utils";
 import { SURFACE_TYPE } from "../../surfaces/types";
 import {
@@ -94,6 +103,23 @@ export function getOptionId(optionIdPrefix: string, index: number): string {
 }
 
 /**
+ * Returns the class name of a search results value item: MUI's focus visible class when the item is highlighted, and
+ * the class name of the value's selected state, if it has one.
+ * @param value - Select category value view.
+ * @param highlighted - Whether the item is highlighted.
+ * @returns The class name, or undefined when there is none.
+ */
+export function getValueItemClassName(
+  value: SelectCategoryValueView,
+  highlighted: boolean,
+): string | undefined {
+  return mergeClassNames(
+    highlighted ? listItemButtonClasses.focusVisible : undefined,
+    getSelectedValueClassName(value),
+  );
+}
+
+/**
  * Returns the autocomplete's slot props for the surface: the list's popper props with its container, and paper props with its focus handlers.
  * @param surfaceType - Filter surface type.
  * @param listSlotProps - List slot props.
@@ -150,7 +176,7 @@ export function setElementsOverflowStyle(
 }
 
 /**
- * Toggles the given value: selects it when unselected, otherwise deselects it.
+ * Toggles the given value: selects it when unselected, otherwise deselects it. Does nothing for a fixed or excluded value.
  * @param item - Value list item.
  * @param onFilter - Function invoked with the value and search term.
  * @param searchTerm - Search term.
@@ -160,10 +186,9 @@ export function toggleValue(
   onFilter: OnFilterFn,
   searchTerm?: string,
 ): void {
-  const {
-    categoryKey,
-    value: { key, selected },
-  } = item;
+  const { categoryKey, value } = item;
+  if (!canToggleValue(value)) return;
+  const { key, selected } = value;
   onFilter(
     categoryKey,
     key,

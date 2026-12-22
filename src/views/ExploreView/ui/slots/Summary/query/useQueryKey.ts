@@ -1,3 +1,4 @@
+import { mergeFilters } from "../../../../../../common/filters/utils";
 import { useToken } from "../../../../../../hooks/authentication/token/useToken";
 import { useCatalog } from "../../../../../../hooks/useCatalog";
 import { useExploreState } from "../../../../../../hooks/useExploreState";
@@ -5,6 +6,7 @@ import {
   getEntityCategoryGroupConfigKey,
   getEntityState,
 } from "../../../../../../providers/exploreState/utils";
+import { useEntities } from "../../../../hooks/UseEntities/hook";
 import type { QueryKey } from "./types";
 
 /**
@@ -15,6 +17,8 @@ import type { QueryKey } from "./types";
  * user is signed in, not the token: a token refresh for the same user doesn't request the summary again, and the token
  * stays out of the query cache. The summary query and `useGetSummaryQueryData` both build their key with it, so they
  * read the same query.
+ * The filters are merged with the entity's request filters (`apiRequestParams.filters`, see `mergeFilters`), as the
+ * list request's are, so the summary counts what the list shows, and the key holds the filters the summary sends.
  * @param entityListType - Entity list type whose filters the summary is for.
  * @returns Query key.
  */
@@ -29,5 +33,13 @@ export const useQueryKey = (entityListType: string): QueryKey => {
       exploreState.entityPageState,
     ),
   );
-  return ["summary", catalog, Boolean(token), filterState];
+  const { apiRequestParams } = useEntities(entityListType);
+  // The field is optional config: an entity without it has no request filters.
+  const requestFilters = apiRequestParams?.filters ?? [];
+  return [
+    "summary",
+    catalog,
+    Boolean(token),
+    mergeFilters(filterState, requestFilters),
+  ];
 };

@@ -54,6 +54,16 @@ exports[`FilterChip styles should keep its styles 1`] = `
       "outline": "2px solid var(--palette-primary-main)",
       "outline-offset": "2px",
     },
+    "&[data-status="FIXED"]": {
+      "cursor": "default",
+    },
+    "&[data-status="NOT_APPLIED"]": {
+      "background-color": "var(--palette-smoke-dark)",
+      "color": "var(--palette-ink-main)",
+    },
+    "&[data-status="NOT_APPLIED"].Mui-focusVisible": {
+      "background-color": "var(--palette-smoke-dark)",
+    },
   },
 }
 `;

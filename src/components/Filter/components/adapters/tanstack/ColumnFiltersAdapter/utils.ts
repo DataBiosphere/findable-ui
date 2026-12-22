@@ -13,6 +13,7 @@ import {
   getRangeMax,
   getRangeMin,
 } from "../../../../../../common/categories/views/range/utils";
+import { markFixedFilterValues } from "../../../../../../common/categories/views/select/utils";
 import { CategoryView } from "../../../../../../common/categories/views/types";
 import {
   SelectCategoryValueView,
@@ -154,7 +155,8 @@ function mapCategoryConfig<T extends RowData>(
 
 /**
  * Adapter for TanStack table to category filter.
- * Values are sorted with the table meta's filter sort comparator, when one is set.
+ * Values are sorted with the table meta's filter sort comparator, when one is set. Values of a column with a fixed filter
+ * (the `fixedColumnFilters` table option) are marked fixed or not applied.
  * @param table - Table.
  * @param filterSort - Filter sort.
  * @param categoryGroup - Category group.
@@ -196,7 +198,13 @@ function mapCategoryFilter<T extends RowData>(
 
   if (categoryViews.length === 0) return;
 
-  return { categoryViews, label };
+  return {
+    categoryViews: markFixedFilterValues(
+      categoryViews,
+      table.getFixedColumnFilters?.(),
+    ),
+    label,
+  };
 }
 
 /**

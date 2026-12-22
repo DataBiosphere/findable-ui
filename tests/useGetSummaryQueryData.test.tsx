@@ -19,6 +19,13 @@ const SUMMARY: TestSummaryResponse = { donorCount: 1 };
 
 let filterState: ExploreState["filterState"];
 
+// The entities have no request filters (`apiRequestParams`), so the summary sends the user's filters.
+jest.unstable_mockModule(
+  "../src/views/ExploreView/hooks/UseEntities/hook",
+  () => ({
+    useEntities: jest.fn((route: string) => ({ route })),
+  }),
+);
 jest.unstable_mockModule("../src/hooks/useCatalog", () => ({
   useCatalog: jest.fn(() => "dcp1"),
 }));

@@ -12,6 +12,7 @@ import { COLUMN_FILTERS_OPTIONS } from "../../../../../../../components/Table/fe
 import { COLUMN_VISIBILITY_PRESETS_OPTIONS } from "../../../../../../../components/Table/featureOptions/columnVisibilityPresets/constants";
 import { EXPANDED_OPTIONS } from "../../../../../../../components/Table/featureOptions/expanded/constants";
 import { getFacetedMinMaxValues } from "../../../../../../../components/Table/featureOptions/facetedColumn/getFacetedMinMaxValues";
+import { FIXED_COLUMN_FILTERS_OPTIONS } from "../../../../../../../components/Table/featureOptions/fixedColumnFilters/constants";
 import { GROUPING_OPTIONS } from "../../../../../../../components/Table/featureOptions/grouping/constants";
 import { PAGINATION_OPTIONS } from "../../../../../../../components/Table/featureOptions/pagination/constants";
 import { ROW_DISCLOSURE_OPTIONS } from "../../../../../../../components/Table/featureOptions/rowDisclosure/constants";
@@ -57,6 +58,7 @@ export function getTableOptions<T extends RowData>({
     ...COLUMN_FILTERS_OPTIONS,
     ...COLUMN_VISIBILITY_PRESETS_OPTIONS,
     ...EXPANDED_OPTIONS,
+    ...FIXED_COLUMN_FILTERS_OPTIONS,
     ...GROUPING_OPTIONS,
     ...PAGINATION_OPTIONS,
     ...ROW_DISCLOSURE_OPTIONS,

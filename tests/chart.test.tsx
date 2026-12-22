@@ -1,10 +1,17 @@
 import { jest } from "@jest/globals";
 import { composeStories } from "@storybook/react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { SELECTED_VALUE_STATE } from "../src/common/categories/views/select/types";
 import type { SelectCategoryValueView } from "../src/common/entities";
 import {
+  BAR_STATUS,
+  MARGIN_LEFT,
+} from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/barX/constants";
+import {
+  getBarStatus,
   getCategoryTotalCount,
   getCountText,
+  getXDomain,
   parseTranslate,
 } from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/barX/utils";
 import { CHART_TEST_ID } from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/constants";
@@ -17,7 +24,7 @@ const CLASSNAMES = {
   TEXT_COUNT: "text-count",
 };
 
-const { Default, Selected } = composeStories(stories);
+const { Default, NotApplied, Selected } = composeStories(stories);
 
 const DATA: SelectCategoryValueView[] =
   Default.args.selectCategoryValueViews || [];
@@ -131,6 +138,115 @@ describe("Chart", () => {
     });
   });
 
+  describe("bars with a not applied value", () => {
+    beforeEach(() => {
+      render(<NotApplied testId={CHART_TEST_ID} />);
+    });
+
+    it("draws the fixed value's bar in PRIMARY_MAIN and the not applied value's bar in SMOKE_DARK", () => {
+      const fills = [...getEls("x-bar", "path")].map((el) =>
+        el.getAttribute("fill"),
+      );
+      expect(fills).toEqual([PALETTE.PRIMARY_MAIN, PALETTE.SMOKE_DARK]);
+    });
+
+    it("labels the fixed value '(selected)' and the not applied value '(not applied)'", () => {
+      const titles = [...getEls(CLASSNAMES.TEXT_CATEGORY_LABEL, "title")].map(
+        ({ textContent }) => textContent,
+      );
+      expect(titles).toEqual(["Granted (selected)", "Required (not applied)"]);
+    });
+
+    it("draws the not applied value's count in INK_MAIN", () => {
+      const countFills = [...getEls(CLASSNAMES.TEXT_COUNT, "text")].map((el) =>
+        el.getAttribute("fill"),
+      );
+      expect(countFills[1]).toEqual(PALETTE.INK_MAIN);
+    });
+
+    it("counts the not applied value as 0, out of the total", () => {
+      const counts = [...getEls(CLASSNAMES.TEXT_COUNT, "text")].map(
+        mapTextContent,
+      );
+      expect(counts).toEqual(["3 (100.0%)", "0 (0%)"]);
+    });
+
+    it("draws the not applied value's bar with no width, and its count at the chart's left edge", () => {
+      const barEnds = [...getEls("x-bar", "path")].map((el) =>
+        getPathMaxX(el.getAttribute("d")),
+      );
+      const countXs = [...getEls(CLASSNAMES.TEXT_COUNT, "text")].map(
+        (el) => parseTranslate(el.getAttribute("transform"))[0],
+      );
+      expect(barEnds[0]).toBeGreaterThan(MARGIN_LEFT);
+      expect(barEnds[1]).toEqual(MARGIN_LEFT);
+      expect(countXs[1]).toEqual(MARGIN_LEFT);
+    });
+  });
+
+  describe("counts with a kept out value", () => {
+    const VALUES: SelectCategoryValueView[] = [
+      {
+        count: 3,
+        key: "true",
+        label: "Granted",
+        selected: true,
+        selectedState: SELECTED_VALUE_STATE.FIXED,
+      },
+      {
+        count: 100,
+        key: "false",
+        label: "Required",
+        selected: true,
+        selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+      },
+    ];
+
+    it("leaves the kept out value's count out of the total", () => {
+      expect(getCategoryTotalCount(VALUES)).toBe(3);
+    });
+
+    it("leaves the kept out value's count out of the x domain", () => {
+      expect(getXDomain(VALUES)).toEqual([0, 10]);
+    });
+  });
+
+  describe("getBarStatus", () => {
+    const VALUE: SelectCategoryValueView = {
+      count: 1,
+      key: "key",
+      label: "label",
+      selected: false,
+    };
+
+    it("returns UNSELECTED for an unselected value", () => {
+      expect(getBarStatus(VALUE)).toEqual(BAR_STATUS.UNSELECTED);
+    });
+
+    it("returns SELECTED for a selected value, and for a fixed value", () => {
+      expect(getBarStatus({ ...VALUE, selected: true })).toEqual(
+        BAR_STATUS.SELECTED,
+      );
+      expect(
+        getBarStatus({
+          ...VALUE,
+          selected: true,
+          selectedState: SELECTED_VALUE_STATE.FIXED,
+        }),
+      ).toEqual(BAR_STATUS.SELECTED);
+    });
+
+    it("returns NOT_APPLIED for a not applied value", () => {
+      expect(
+        getBarStatus({
+          ...VALUE,
+          selected: true,
+          selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+        }),
+      ).toEqual(BAR_STATUS.NOT_APPLIED);
+    });
+  });
+
   describe("bars sorted by count", () => {
     it("renders bars in descending order of count", () => {
       render(<Default testId={CHART_TEST_ID} />);
@@ -214,6 +330,18 @@ function getLabelText(el: SVGElement): string {
   const labelText = stripTrailingEllipsis(findTextNode(el)?.textContent);
   expect(labelText).toBeDefined();
   return labelText || "";
+}
+
+/**
+ * Returns the largest x coordinate in an SVG path, from its "x,y" points and "H" commands.
+ * @param d - The path's "d" attribute.
+ * @returns The largest x coordinate.
+ */
+function getPathMaxX(d: string | null): number {
+  const xs = [...(d || "").matchAll(/H([-\d.]+)|([-\d.]+),[-\d.]+/g)].map(
+    ([, h, x]) => parseFloat(h ?? x),
+  );
+  return Math.max(...xs);
 }
 
 /**

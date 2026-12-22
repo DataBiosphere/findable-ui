@@ -3,6 +3,7 @@ import type { Options } from "ky";
 import type { AzulEntitiesResponse } from "../../../../../../../apis/azul/common/entities";
 import { transformFilters } from "../../../../../../../apis/azul/common/filterTransformer";
 import type { Filters } from "../../../../../../../common/entities";
+import { mergeFilters } from "../../../../../../../common/filters/utils";
 import type { ApiRequestParams } from "../../../../../../../config/entities";
 import { fetchApi } from "../../../../../../../entity/common/client";
 import {
@@ -11,7 +12,6 @@ import {
 } from "../../../../../../../entity/common/utils";
 import { DataExplorerError } from "../../../../../../../types/error";
 import type { QueryKey } from "./types";
-import { mergeFilters } from "./utils";
 
 /**
  * Builds the search params for the first page of results, each Azul parameter taken from the query key: the catalog,

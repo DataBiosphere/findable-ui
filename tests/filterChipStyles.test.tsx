@@ -4,6 +4,7 @@ import { composeStories } from "@storybook/react";
 import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
+import { FILTER_CHIP_STATUS } from "../src/contracts/cc/FilterChip/constants";
 import { FilterChip } from "../src/contracts/cc/FilterChip/filterChip";
 import * as stories from "../src/contracts/cc/FilterChip/stories/filterChip.stories";
 import { CHIP_PROPS } from "../src/contracts/mui/Chip/constants";
@@ -323,6 +324,31 @@ describe("FilterChip color, size and variant", () => {
     });
     expect(renderFilterChipStyles(theme)).toEqual(
       renderFilterChipStyles(THEME),
+    );
+  });
+
+  it("should draw a not applied chip grey with ink text, also on keyboard focus", () => {
+    const { root } = renderFilterChipStyles(PRIMARY_OVERRIDE_THEME, {
+      status: FILTER_CHIP_STATUS.NOT_APPLIED,
+    });
+    const selector = `&[data-status="${FILTER_CHIP_STATUS.NOT_APPLIED}"]`;
+    expect(pickStyles(root, selector, ["background-color", "color"])).toEqual({
+      "background-color": "var(--palette-smoke-dark)",
+      color: "var(--palette-ink-main)",
+    });
+    expect(root[`${selector}.Mui-focusVisible`]["background-color"]).toBe(
+      "var(--palette-smoke-dark)",
+    );
+  });
+
+  it("should show the default cursor on a fixed chip", () => {
+    const { root } = renderChipStyles(
+      <ThemeProvider theme={MUI_THEME}>
+        <FilterChip label={LABEL} status={FILTER_CHIP_STATUS.FIXED} />
+      </ThemeProvider>,
+    );
+    expect(root[`&[data-status="${FILTER_CHIP_STATUS.FIXED}"]`].cursor).toBe(
+      "default",
     );
   });
 });

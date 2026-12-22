@@ -3,6 +3,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import fetchMock from "jest-fetch-mock";
 import { createElement, type JSX, type ReactNode } from "react";
+import type {
+  SelectCategory,
+  SelectCategoryValue,
+} from "../src/common/entities";
 import type { SiteConfig } from "../src/config/entities";
 import type {
   ExploreAction,
@@ -22,6 +26,9 @@ const SITE_CONFIG: TestSiteConfig = {
 const API_PATH = "https://service.azul.data/index/projects";
 
 let exploreState: ExploreState;
+let entities: Record<string, unknown>[] = [
+  { apiPath: API_PATH, route: "projects" },
+];
 const exploreDispatch = jest.fn<(action: ExploreAction) => void>();
 
 jest.unstable_mockModule("../src/config/config", () => ({
@@ -38,7 +45,7 @@ jest.unstable_mockModule("../src/hooks/useConfig", () => ({
   useConfig: jest.fn(() => ({
     config: {
       dataSource: SITE_CONFIG.dataSource,
-      entities: [{ apiPath: API_PATH, route: "projects" }],
+      entities,
     },
   })),
 }));
@@ -99,6 +106,19 @@ function getProcessedResponses(): { listItems: unknown; loading: boolean }[] {
 }
 
 /**
+ * Returns the select categories of the last processed explore response, if any.
+ * @returns Select categories.
+ */
+function getSelectCategories():
+  { values: SelectCategoryValue[] }[] | undefined {
+  const payloads = exploreDispatch.mock.calls
+    .map(([action]) => action)
+    .filter(({ type }) => type === ExploreActionKind.ProcessExploreResponse)
+    .map(({ payload }) => payload as { selectCategories: SelectCategory[] });
+  return payloads.at(-1)?.selectCategories;
+}
+
+/**
  * Creates a wrapper with an app's query client provider.
  * @returns Wrapper.
  */
@@ -121,6 +141,36 @@ beforeEach(() => {
 });
 
 describe("useAdapter", () => {
+  it("keeps a request filter's term in the facets with a count of zero when no result has it", async () => {
+    // e.g. My studies filtered by a consent group with no Granted dataset: Azul leaves the Granted term out.
+    entities = [
+      {
+        apiPath: API_PATH,
+        apiRequestParams: {
+          filters: [{ categoryKey: "accessible", value: ["true"] }],
+        },
+        route: "projects",
+      },
+    ];
+    fetchMock.mockResponse(
+      JSON.stringify({
+        hits: [],
+        pagination: { count: 0, pages: 0, size: 25, total: 0 },
+        termFacets: {
+          accessible: { terms: [{ count: 2, term: "false" }], total: 2 },
+        },
+      }),
+    );
+    exploreState = makeExploreState(false);
+    renderHook(() => useAdapter("projects"), { wrapper: makeWrapper() });
+    await waitFor(() => expect(getSelectCategories()).toBeDefined());
+    expect(getSelectCategories()?.[0].values).toEqual([
+      { count: 2, key: "false", label: "false", selected: false },
+      { count: 0, key: "true", label: "true", selected: false },
+    ]);
+    entities = [{ apiPath: API_PATH, route: "projects" }];
+  });
+
   // The loading look depends on this: explore state clears the rows while `loading` is true.
   it("sends `loading: true` into explore state while a changed query loads, then the new response", async () => {
     const pending: Deferred[] = [];

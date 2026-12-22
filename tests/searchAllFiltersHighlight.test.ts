@@ -1,3 +1,4 @@
+import { SELECTED_VALUE_STATE } from "../src/common/categories/views/select/types";
 import {
   DIVIDER_ITEM,
   NO_RESULTS_ITEM,
@@ -51,6 +52,34 @@ describe("findValueIndex", () => {
     expect(findValueIndex(ITEMS, null)).toBe(-1);
     expect(findValueIndex(ITEMS, "z")).toBe(-1);
     expect(findValueIndex(ITEMS, "x")).toBe(-1);
+  });
+
+  it.each([
+    ["an excluded", SELECTED_VALUE_STATE.EXCLUDED],
+    ["a fixed", SELECTED_VALUE_STATE.FIXED],
+  ])("returns -1 for %s value's key", (_, selectedState) => {
+    const item = valueItem("d");
+    const items = [
+      ...ITEMS,
+      { ...item, value: { ...item.value, selectedState } },
+    ];
+    expect(findValueIndex(items, "d")).toBe(-1);
+  });
+
+  it("returns the index of a not applied value's key", () => {
+    const item = valueItem("d");
+    const items = [
+      ...ITEMS,
+      {
+        ...item,
+        value: {
+          ...item.value,
+          selected: true,
+          selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+        },
+      },
+    ];
+    expect(findValueIndex(items, "d")).toBe(6);
   });
 });
 

@@ -26,14 +26,17 @@ export function buildPendingRemoval(
 }
 
 /**
- * Returns the chips inside the given element, in document order.
+ * Returns the removable chips inside the given element, in document order. A chip with no remove action, such as a
+ * fixed filter chip, isn't focusable, so it's left out.
  * @param container - Element holding the chips, or null once it has unmounted.
- * @returns The chips; empty when the container is null.
+ * @returns The removable chips; empty when the container is null.
  */
 export function getChips(container: HTMLElement | null): HTMLElement[] {
   if (!container) return [];
   return Array.from(
-    container.querySelectorAll<HTMLElement>(`.${chipClasses.root}`),
+    container.querySelectorAll<HTMLElement>(
+      `.${chipClasses.root}.${chipClasses.deletable}`,
+    ),
   );
 }
 

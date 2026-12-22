@@ -162,7 +162,7 @@ jest.unstable_mockModule(
       useEffect(() => {
         tableSelectorMount();
       }, []);
-      return children({ table: {} as Table<unknown> });
+      return children({ table: { options: {} } as Table<unknown> });
     },
   }),
 );

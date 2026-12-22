@@ -40,12 +40,15 @@ export interface AnalyticsConfig {
 }
 
 /**
- * Params findable-ui adds to an entity's list request when its explore mode filters on the server.
+ * Params findable-ui adds to an entity's list and summary requests when its explore mode filters on the server.
  * `filters` are merged into the request's filters: on a category key the user has also filtered on, they replace the
- * user's values. They never enter the filter state, so the URL, the filter panel, the filter count and "Clear all"
- * don't include them, and no other request (the summary, export or file manifest) sends them.
+ * user's values. They never enter the filter state, so the URL, the filter count and "Clear all" don't include them.
+ * Export and the file manifest don't send them.
  */
 export interface ApiRequestParams {
+  // The data side of a fixed filter. To show it in the filter panel, the entity also declares the same filters as the
+  // table option `fixedColumnFilters` (in `list.tableOptions`), which is the table side. Each value is the facet's term
+  // as the API returns it, e.g. Azul's `"true"`, not `true`.
   filters?: Filters;
 }
 
