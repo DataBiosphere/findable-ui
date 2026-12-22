@@ -163,51 +163,51 @@ export const Table = <T extends RowData>({
     </TableContainer>
   );
 
-  const content = noResults ? (
-    <NoResults Paper={null} title="No Results found" />
-  ) : (
-    <Fragment>
-      <TableToolbar listView={listView} tableInstance={table} />
-      <Loading
-        appear={false}
-        autoPosition={false}
-        loading={loading}
-        panelStyle={LOADING_PANEL_STYLE.INHERIT}
-      />
-      <StyledTableScroll>
-        {pageScroll && (
-          /* A copy of the column head that pins as the page scrolls. */
-          <StyledStickyHead aria-hidden>
-            <div ref={stickyHeadRef}>
-              <GridTable
-                gridTemplateColumns={`var(${STICKY_HEAD_COLUMNS}, ${gridTemplateColumns})`}
-                stickyHeader
-              >
-                <TableHeadContext.Provider value={STICKY_HEAD_CONTEXT_VALUE}>
-                  <TableHead tableInstance={table} />
-                </TableHeadContext.Provider>
-              </GridTable>
-            </div>
-          </StyledStickyHead>
-        )}
-        {tableContainer}
-      </StyledTableScroll>
-      {!disablePagination && (
-        <TablePagination
-          canNextPage={canNextPage()}
-          canPreviousPage={canPreviousPage()}
-          currentPage={currentPage}
-          onNextPage={handleTableNextPage}
-          onPreviousPage={handleTablePreviousPage}
-          totalPage={pages ?? 0}
-        />
-      )}
-    </Fragment>
-  );
-
   return (
     <Fragment>
-      {content}
+      {noResults ? (
+        <NoResults Paper={null} title="No Results found" />
+      ) : (
+        <Fragment>
+          <TableToolbar listView={listView} tableInstance={table} />
+          <Loading
+            appear={false}
+            autoPosition={false}
+            loading={loading}
+            panelStyle={LOADING_PANEL_STYLE.INHERIT}
+          />
+          <StyledTableScroll>
+            {pageScroll && (
+              /* A copy of the column head that pins as the page scrolls. */
+              <StyledStickyHead aria-hidden>
+                <div ref={stickyHeadRef}>
+                  <GridTable
+                    gridTemplateColumns={`var(${STICKY_HEAD_COLUMNS}, ${gridTemplateColumns})`}
+                    stickyHeader
+                  >
+                    <TableHeadContext.Provider
+                      value={STICKY_HEAD_CONTEXT_VALUE}
+                    >
+                      <TableHead tableInstance={table} />
+                    </TableHeadContext.Provider>
+                  </GridTable>
+                </div>
+              </StyledStickyHead>
+            )}
+            {tableContainer}
+          </StyledTableScroll>
+          {!disablePagination && (
+            <TablePagination
+              canNextPage={canNextPage()}
+              canPreviousPage={canPreviousPage()}
+              currentPage={currentPage}
+              onNextPage={handleTableNextPage}
+              onPreviousPage={handleTablePreviousPage}
+              totalPage={pages ?? 0}
+            />
+          )}
+        </Fragment>
+      )}
       <RowPreview
         rowPreviewView={listView?.rowPreviewView}
         tableInstance={table}

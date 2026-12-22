@@ -76,6 +76,10 @@ jest.unstable_mockModule(
   "../src/components/Table/components/TableHead/tableHead",
   () => ({ TableHead: (): null => null }),
 );
+jest.unstable_mockModule(
+  "../src/components/Table/components/TablePagination/tablePagination",
+  () => ({ TablePagination: (): null => null }),
+);
 
 const { Table } = await import("../src/components/Table/table");
 const { ROW_PREVIEW } =
@@ -87,7 +91,6 @@ const COLUMNS: ColumnDef<Item>[] = [{ accessorKey: "name" }];
 const DATA: Item[] = [{ name: "Alpha" }, { name: "Beta" }];
 
 const LIST_VIEW = {
-  disablePagination: true,
   rowPreviewView: [{ component: (): null => null }] as ComponentsConfig,
 };
 
