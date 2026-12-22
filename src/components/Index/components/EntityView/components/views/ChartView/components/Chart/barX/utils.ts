@@ -6,6 +6,7 @@ import {
   ScaleFunctions,
 } from "@observablehq/plot";
 import { SELECTED_VALUE_STATE } from "../../../../../../../../../../common/categories/views/select/types";
+import { getDisplayCount } from "../../../../../../../../../../common/categories/views/select/utils";
 import { SelectCategoryValueView } from "../../../../../../../../../../common/entities";
 import { PALETTE } from "../../../../../../../../../../styles/common/constants/palette";
 import {
@@ -31,14 +32,18 @@ export function getBarStatus(d: SelectCategoryValueView): BarStatus {
 }
 
 /**
- * Calculates the total count of all category values from the provided array of category value views.
- * @param selectCategoryValueViews - An array of objects representing category values, where each object contains a count property.
- * @returns The total sum of the count property from all category value objects in the array.
+ * Calculates the total of the category values' displayed counts, in which a value the fixed filter keeps out or replaces
+ * counts as zero (`getDisplayCount`).
+ * @param selectCategoryValueViews - Category value views.
+ * @returns The total of the displayed counts.
  */
 export function getCategoryTotalCount(
   selectCategoryValueViews: SelectCategoryValueView[],
 ): number {
-  return selectCategoryValueViews.reduce((acc, { count }) => acc + count, 0);
+  return selectCategoryValueViews.reduce(
+    (acc, value) => acc + getDisplayCount(value),
+    0,
+  );
 }
 
 /**
@@ -77,8 +82,9 @@ export function getColorRangeValue(isCategorySelected: boolean): string {
 }
 
 /**
- * Calculates the percentage representation of a count value relative to a total.
- * @param d - Data point containing the count value to calculate the percentage for.
+ * Calculates the percentage of the total that a value's displayed count (`getDisplayCount`) represents: "0" when that
+ * count is zero.
+ * @param d - Data point to calculate the percentage for.
  * @param total - The total value used as the denominator to compute the percentage.
  * @returns The calculated percentage value, rounded to one decimal place.
  */
@@ -86,8 +92,9 @@ export function getCountPercentage(
   d: SelectCategoryValueView,
   total: number,
 ): string {
-  if (total === 0) return "0";
-  const percentage = (d.count / total) * 100;
+  const count = getDisplayCount(d);
+  if (count === 0) return "0";
+  const percentage = (count / total) * 100;
   const roundedPercentage = Math.round(percentage * 10) / 10;
   if (roundedPercentage < 0.1) return "< 0.1";
   // Round to one decimal place.
@@ -96,7 +103,7 @@ export function getCountPercentage(
 
 /**
  * Returns the text for the count point.
- * Includes the count and its percentage of the total.
+ * Includes the displayed count (`getDisplayCount`) and its percentage of the total.
  * @param d - Data point.
  * @param total - Total count.
  * @returns Text string.
@@ -105,7 +112,7 @@ export function getCountText(
   d: SelectCategoryValueView,
   total: number,
 ): string {
-  return `${d.count.toLocaleString()} (${getCountPercentage(d, total)}%)`;
+  return `${getDisplayCount(d).toLocaleString()} (${getCountPercentage(d, total)}%)`;
 }
 
 /**
@@ -174,12 +181,12 @@ export function getTicks(data: SelectCategoryValueView[]): number[] {
 }
 
 /**
- * Returns the `x` domain.
+ * Returns the `x` domain, from zero to a round number at or above the largest displayed count (`getDisplayCount`).
  * @param data - Data.
  * @returns Domain.
  */
 export function getXDomain(data: SelectCategoryValueView[]): [number, number] {
-  const max = Math.max(...data.map((d) => d.count));
+  const max = Math.max(...data.map(getDisplayCount));
   return [0, getStop(max)];
 }
 

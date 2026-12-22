@@ -3,11 +3,15 @@ import { composeStories } from "@storybook/react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { SELECTED_VALUE_STATE } from "../src/common/categories/views/select/types";
 import type { SelectCategoryValueView } from "../src/common/entities";
-import { BAR_STATUS } from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/barX/constants";
+import {
+  BAR_STATUS,
+  MARGIN_LEFT,
+} from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/barX/constants";
 import {
   getBarStatus,
   getCategoryTotalCount,
   getCountText,
+  getXDomain,
   parseTranslate,
 } from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/barX/utils";
 import { CHART_TEST_ID } from "../src/components/Index/components/EntityView/components/views/ChartView/components/Chart/constants";
@@ -159,6 +163,52 @@ describe("Chart", () => {
       );
       expect(countFills[1]).toEqual(PALETTE.INK_MAIN);
     });
+
+    it("counts the not applied value as 0, out of the total", () => {
+      const counts = [...getEls(CLASSNAMES.TEXT_COUNT, "text")].map(
+        mapTextContent,
+      );
+      expect(counts).toEqual(["3 (100.0%)", "0 (0%)"]);
+    });
+
+    it("draws the not applied value's bar with no width, and its count at the chart's left edge", () => {
+      const barEnds = [...getEls("x-bar", "path")].map((el) =>
+        getPathMaxX(el.getAttribute("d")),
+      );
+      const countXs = [...getEls(CLASSNAMES.TEXT_COUNT, "text")].map(
+        (el) => parseTranslate(el.getAttribute("transform"))[0],
+      );
+      expect(barEnds[0]).toBeGreaterThan(MARGIN_LEFT);
+      expect(barEnds[1]).toEqual(MARGIN_LEFT);
+      expect(countXs[1]).toEqual(MARGIN_LEFT);
+    });
+  });
+
+  describe("counts with a kept out value", () => {
+    const VALUES: SelectCategoryValueView[] = [
+      {
+        count: 3,
+        key: "true",
+        label: "Granted",
+        selected: true,
+        selectedState: SELECTED_VALUE_STATE.FIXED,
+      },
+      {
+        count: 100,
+        key: "false",
+        label: "Required",
+        selected: true,
+        selectedState: SELECTED_VALUE_STATE.NOT_APPLIED,
+      },
+    ];
+
+    it("leaves the kept out value's count out of the total", () => {
+      expect(getCategoryTotalCount(VALUES)).toBe(3);
+    });
+
+    it("leaves the kept out value's count out of the x domain", () => {
+      expect(getXDomain(VALUES)).toEqual([0, 10]);
+    });
   });
 
   describe("getBarStatus", () => {
@@ -280,6 +330,18 @@ function getLabelText(el: SVGElement): string {
   const labelText = stripTrailingEllipsis(findTextNode(el)?.textContent);
   expect(labelText).toBeDefined();
   return labelText || "";
+}
+
+/**
+ * Returns the largest x coordinate in an SVG path, from its "x,y" points and "H" commands.
+ * @param d - The path's "d" attribute.
+ * @returns The largest x coordinate.
+ */
+function getPathMaxX(d: string | null): number {
+  const xs = [...(d || "").matchAll(/H([-\d.]+)|([-\d.]+),[-\d.]+/g)].map(
+    ([, h, x]) => parseFloat(h ?? x),
+  );
+  return Math.max(...xs);
 }
 
 /**
