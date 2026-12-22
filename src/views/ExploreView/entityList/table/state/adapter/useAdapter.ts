@@ -38,14 +38,14 @@ export const useAdapter = <T extends RowData>(
   entityListType: string,
 ): UseAdapter<T> => {
   const { exploreDispatch, exploreState } = useExploreState();
-  const { entityPageState, paginationState, rowPreview, tabValue } =
-    exploreState;
+  const { entityPageState, paginationState, tabValue } = exploreState;
   // The page's entity list's state, which matches its columns, even before the explore state's tab catches up.
   const {
     columnVisibility,
     expanded,
     grouping,
     rowDisclosure,
+    rowPreview,
     rowSelection,
     sorting,
   } = entityPageState[entityListType];

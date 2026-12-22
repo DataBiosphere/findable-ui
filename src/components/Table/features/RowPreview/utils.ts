@@ -30,20 +30,24 @@ export function getIsRowPreview<T extends RowData>(table: Table<T>): boolean {
 }
 
 /**
- * Returns row selected for preview. Row data is returned even if the row is no longer "previewed" i.e. selected for preview.
+ * Returns the row selected for preview, including while the preview closes, so a closing panel can still show it.
+ * The kept row counts only when it has the previewed id. While the preview closes, returns the kept row, so the panel
+ * doesn't switch to another record that a page change gave the same id. Otherwise returns the row model's row, or the
+ * kept row when a filter, search or new data has removed the row from the row model.
  * @param table - Table.
- * @returns row selected for preview.
+ * @param keptRow - The row this function last returned for the table, if any, as `useRowPreviewRow` keeps it.
+ * @returns row selected for preview, or undefined when no row is selected for preview.
  */
 export function getRowPreviewRow<T extends RowData>(
   table: Table<T>,
+  keptRow?: Row<T>,
 ): Row<T> | undefined {
   const keyValue = getRowPreviewKeyValue(table);
   if (!keyValue) return;
-  const [key] = keyValue;
-  // We return the original row data, even if the row is no longer "previewed" i.e. selected for preview.
-  // This is to ensure any drawer or modal that is still open can display the row data, until the modal or drawer is closed.
-  const rowsById = table.getRowModel().rowsById;
-  return rowsById[key];
+  const [key, value] = keyValue;
+  const kept = keptRow?.id === key ? keptRow : undefined;
+  if (!value && kept) return kept;
+  return table.getRowModel().rowsById[key] ?? kept;
 }
 
 /**
