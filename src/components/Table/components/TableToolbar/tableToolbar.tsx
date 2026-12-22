@@ -10,7 +10,6 @@ import { TableDownload } from "../TableFeatures/TableDownload/tableDownload";
 import { ColumnGrouping } from "./components/ColumnGrouping/columnGrouping";
 import { ColumnVisibility } from "./components/ColumnVisibility/columnVisibility";
 import { ColumnVisibilityPresets } from "./components/ColumnVisibilityPresets/columnVisibilityPresets";
-import { RowPreview } from "./components/RowPreview/rowPreview";
 import { RowSelection } from "./components/RowSelection/rowSelection";
 import { GRID_PROPS, GRID_SX } from "./constants";
 import { StyledToolbar } from "./tableToolbar.styles";
@@ -25,11 +24,11 @@ export interface TableToolbarProps<T extends RowData> {
 
 /**
  * Table toolbar. On one side, the view toggle with the row selection actions when any row on the current page is selected, or otherwise the explore state's pagination summary.
- * On the other, the download, grouping, column visibility preset and column visibility controls. The row preview renders after the toolbar.
+ * On the other, the download, grouping, column visibility preset and column visibility controls.
  * @param props - Component props.
- * @param props.listView - List view config, providing the row preview and row selection views.
+ * @param props.listView - List view config, providing the row selection view.
  * @param props.tableInstance - TanStack table instance.
- * @returns The table toolbar and row preview.
+ * @returns The table toolbar.
  */
 export const TableToolbar = <T extends RowData>({
   listView,
@@ -39,7 +38,6 @@ export const TableToolbar = <T extends RowData>({
   const { paginationState } = exploreState;
   const { currentPage, pages, pageSize, rows } = paginationState;
   const { getSelectedRowModel } = tableInstance;
-  const { rowPreviewView } = listView || {};
   return (
     <Fragment>
       <StyledToolbar>
@@ -65,10 +63,6 @@ export const TableToolbar = <T extends RowData>({
           <ColumnVisibility tableInstance={tableInstance} />
         </Grid>
       </StyledToolbar>
-      <RowPreview
-        rowPreviewView={rowPreviewView}
-        tableInstance={tableInstance}
-      />
     </Fragment>
   );
 };

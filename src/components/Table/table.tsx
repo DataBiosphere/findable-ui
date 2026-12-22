@@ -30,6 +30,7 @@ import {
 } from "./components/TableHead/context";
 import { TableHead } from "./components/TableHead/tableHead";
 import { TablePagination } from "./components/TablePagination/tablePagination";
+import { RowPreview } from "./components/TableToolbar/components/RowPreview/rowPreview";
 import { TableToolbar } from "./components/TableToolbar/tableToolbar";
 import { useStickyHeadColumns } from "./hooks/UseStickyHeadColumns/hook";
 import { useVirtualization } from "./hooks/UseVirtualization/hook";
@@ -46,13 +47,14 @@ export interface TableProps<T extends RowData> {
 
 /**
  * Virtualized table with its toolbar, head, body and pagination, showing "No Results found" when not loading and there are no rows.
+ * The row preview renders after either, so a preview that a filter closes can finish closing after the last row goes.
  * Rows render horizontally from the sm breakpoint up and as collapsable vertical rows below it.
  * Paging calls the TanStack table's next and previous page functions when client filtering is enabled; otherwise it dispatches a table pagination action to the explore state and tracks the event.
  * @param props - Component props.
  * @param props.listView - List view config; pagination is hidden when its disablePagination is true.
  * @param props.loading - Whether the table data is loading.
  * @param props.table - TanStack table instance.
- * @returns The table, or the no results message.
+ * @returns The table, or the no results message, and the row preview.
  */
 export const Table = <T extends RowData>({
   listView,
@@ -161,7 +163,7 @@ export const Table = <T extends RowData>({
     </TableContainer>
   );
 
-  return noResults ? (
+  const content = noResults ? (
     <NoResults Paper={null} title="No Results found" />
   ) : (
     <Fragment>
@@ -200,6 +202,16 @@ export const Table = <T extends RowData>({
           totalPage={pages ?? 0}
         />
       )}
+    </Fragment>
+  );
+
+  return (
+    <Fragment>
+      {content}
+      <RowPreview
+        rowPreviewView={listView?.rowPreviewView}
+        tableInstance={table}
+      />
     </Fragment>
   );
 };
