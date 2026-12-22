@@ -1,5 +1,29 @@
 # Changelog
 
+## [68.0.0](https://github.com/DataBiosphere/findable-ui/compare/v67.0.1...v68.0.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* show fixed column filters in the filter panel, and conflicting values as not applied ([#1475](https://github.com/DataBiosphere/findable-ui/issues/1475))
+* a table that calls `useVirtualization` without registering and enabling the `VIRTUALIZATION` feature renders every row; `useVirtualization` no longer takes `pageScroll` and its `virtualizer` can be `undefined`; `Table` and `TableCreator` no longer take `pageScroll`. See docs/upgrade/68.md.
+* the research toggle no longer wraps itself in `StyledBox`; an app that renders it, such as a copy of `Assistant`, wraps it in `StyledBox` itself. The explore toggle moved from `views/ExploreView/entityList/filters/components/ToggleButtonGroup` to `views/ExploreView/ui/slots/ToggleButtonGroup`. See docs/upgrade/68.md.
+* a data dictionary row no longer expands. A data dictionary cell reads `row.getIsDisclosed()` in place of `row.getIsExpanded()`, and `EXPANDED_OPTIONS` from `components/DataDictionary/components/Table/options/expanded/constants` is removed. See `docs/upgrade/68.md`.
+* "Download TSV" shows below `sm` on every table with downloads enabled, including explore pages. `tableDownload.styles` and its `StyledButton` are removed. See docs/upgrade/68.md.
+
+### Features
+
+* let apps place the explore Search/Research toggle in `entityViewSlot` ([#1467](https://github.com/DataBiosphere/findable-ui/issues/1467)) ([e9b3244](https://github.com/DataBiosphere/findable-ui/commit/e9b3244c8404b5e09ed4e14a74bc758bbfffa875))
+* open a data dictionary row by disclosure, or by preview when the app turns preview on ([#1466](https://github.com/DataBiosphere/findable-ui/issues/1466)) ([#1468](https://github.com/DataBiosphere/findable-ui/issues/1468)) ([833de5f](https://github.com/DataBiosphere/findable-ui/commit/833de5fd621eec258c51b1f44194758e61531980))
+* show fixed column filters in the filter panel, and conflicting values as not applied ([#1475](https://github.com/DataBiosphere/findable-ui/issues/1475)) ([a9938ea](https://github.com/DataBiosphere/findable-ui/commit/a9938ea47be2816e7622c8596ab669d273679991))
+* show the `TableDownload` button at every width, with a class name apps can hide it by ([#1464](https://github.com/DataBiosphere/findable-ui/issues/1464)) ([bbdb721](https://github.com/DataBiosphere/findable-ui/commit/bbdb7216e60ce4f0153543b33faa8c382fcc3d7a))
+* virtualize a table's rows only when it registers the `VIRTUALIZATION` feature ([#1469](https://github.com/DataBiosphere/findable-ui/issues/1469)) ([1c263a3](https://github.com/DataBiosphere/findable-ui/commit/1c263a3bc685fb93592ec4108db548126f291be3))
+
+
+### Bug Fixes
+
+* keep a phone table inside the screen when a pinned cell holds a chip wider than the row ([#1462](https://github.com/DataBiosphere/findable-ui/issues/1462)) ([#1465](https://github.com/DataBiosphere/findable-ui/issues/1465)) ([ced596e](https://github.com/DataBiosphere/findable-ui/commit/ced596e40df7880bf351d2e7d8dd7282bc12708c))
+
 ## [67.0.1](https://github.com/DataBiosphere/findable-ui/compare/v67.0.0...v67.0.1) (2026-12-20)
 
 
