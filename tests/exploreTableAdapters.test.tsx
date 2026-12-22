@@ -61,6 +61,7 @@ function createExploreState(state: Partial<ExploreState> = {}): ExploreState {
         expanded: EXPANDED,
         grouping: [],
         rowDisclosure: { "1": true },
+        rowPreview: undefined,
         rowSelection: {},
         sorting: SORTING,
       },
@@ -69,6 +70,7 @@ function createExploreState(state: Partial<ExploreState> = {}): ExploreState {
         expanded: true,
         grouping: [],
         rowDisclosure: {},
+        rowPreview: undefined,
         rowSelection: {},
         sorting: OTHER_SORTING,
       },
@@ -182,8 +184,11 @@ describe("explore state table adapter", () => {
         [ENTITY_LIST_TYPE]: {
           ...exploreState.entityPageState[ENTITY_LIST_TYPE],
           grouping: ["name"],
+          rowPreview: { "1": true },
         },
       },
+      // The explore state's own row preview is still the other tab's open preview.
+      rowPreview: { "1": true },
     });
 
     const { result } = renderHook(() =>
@@ -195,6 +200,7 @@ describe("explore state table adapter", () => {
       expanded: true,
       grouping: [],
       rowDisclosure: {},
+      rowPreview: undefined,
       sorting: OTHER_SORTING,
     });
   });
@@ -244,7 +250,15 @@ describe("explore state table adapter", () => {
   });
 
   it("sends row selection and row preview changes to the explore state", () => {
-    exploreState = createExploreState({ rowPreview: { "1": true } });
+    exploreState = createExploreState({
+      entityPageState: {
+        ...exploreState.entityPageState,
+        [ENTITY_LIST_TYPE]: {
+          ...exploreState.entityPageState[ENTITY_LIST_TYPE],
+          rowPreview: { "1": true },
+        },
+      },
+    });
     const { result } = renderHook(() => useStateAdapter<Row>(ENTITY_LIST_TYPE));
 
     result.current.adapter.onRowSelectionChange?.({ "1": true });

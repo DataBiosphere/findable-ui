@@ -12,6 +12,7 @@ import {
 } from "@tanstack/react-table";
 import { RowPreviewState } from "./entities";
 import {
+  assertRowPreviewRowId,
   getIsPreview,
   getIsRowPreview,
   getRowPreviewRow,
@@ -29,16 +30,22 @@ export const ROW_PREVIEW: TableFeature = {
     };
   },
   createTable: <T extends RowData>(table: Table<T>): void => {
+    // The row last returned by getRowPreviewRow, so a closing panel keeps it after it leaves the table's rows.
+    // Each call stores the row it returns, so React rendering twice gives the same result.
+    let keptRow: Row<T> | undefined;
     table.getIsRowPreview = (): boolean => {
       return getIsRowPreview(table);
     };
     table.getRowPreviewRow = (): Row<T> | undefined => {
-      return getRowPreviewRow(table);
+      keptRow = getRowPreviewRow(table, keptRow);
+      return keptRow;
     };
     table.resetRowPreview = (): void => {
+      keptRow = undefined;
       table.setRowPreview(undefined);
     };
     table.setRowPreview = (updater: Updater<RowPreviewState>): void => {
+      assertRowPreviewRowId(table);
       const safeUpdater: Updater<RowPreviewState> = (old: RowPreviewState) => {
         return functionalUpdate(updater, old);
       };

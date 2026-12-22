@@ -1,6 +1,20 @@
 import { Row, RowData, Table } from "@tanstack/react-table";
 
 /**
+ * Throws when the table has no `getRowId`: a row preview keeps its row by id while it closes, so each row's id must
+ * name its record, not its index in the data, which new data gives to another record.
+ * @param table - Table.
+ */
+export function assertRowPreviewRowId<T extends RowData>(
+  table: Table<T>,
+): void {
+  if (table.options.getRowId) return;
+  throw new Error(
+    "ROW_PREVIEW requires the table option getRowId, so that a previewed row keeps its id.",
+  );
+}
+
+/**
  * Returns true if the row is selected for preview.
  * @param row - Row.
  * @param table - Table.
@@ -30,20 +44,23 @@ export function getIsRowPreview<T extends RowData>(table: Table<T>): boolean {
 }
 
 /**
- * Returns row selected for preview. Row data is returned even if the row is no longer "previewed" i.e. selected for preview.
+ * Returns the row selected for preview, including while the preview closes, so a closing panel can still show it.
+ * Returns the table's row, or the kept row when a filter, search or new data has removed the row from the table's rows.
+ * The kept row counts only when it has the previewed id; the table's `getRowId` keeps that id for the same record.
+ * The kept row may not be in the table's row model, so look nothing up in the row model by its id.
  * @param table - Table.
- * @returns row selected for preview.
+ * @param keptRow - The row this function last returned for the table, if any.
+ * @returns row selected for preview, or undefined when no row is selected for preview.
  */
 export function getRowPreviewRow<T extends RowData>(
   table: Table<T>,
+  keptRow?: Row<T>,
 ): Row<T> | undefined {
   const keyValue = getRowPreviewKeyValue(table);
   if (!keyValue) return;
   const [key] = keyValue;
-  // We return the original row data, even if the row is no longer "previewed" i.e. selected for preview.
-  // This is to ensure any drawer or modal that is still open can display the row data, until the modal or drawer is closed.
-  const rowsById = table.getRowModel().rowsById;
-  return rowsById[key];
+  const kept = keptRow?.id === key ? keptRow : undefined;
+  return table.getRowModel().rowsById[key] ?? kept;
 }
 
 /**

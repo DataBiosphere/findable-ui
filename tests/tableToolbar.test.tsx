@@ -38,10 +38,6 @@ jest.unstable_mockModule(
   () => ({ ColumnVisibilityPresets: (): null => null }),
 );
 jest.unstable_mockModule(
-  "../src/components/Table/components/TableToolbar/components/RowPreview/rowPreview",
-  () => ({ RowPreview: (): null => null }),
-);
-jest.unstable_mockModule(
   "../src/components/Table/components/TableToolbar/components/RowSelection/rowSelection",
   () => ({ RowSelection: (): null => null }),
 );

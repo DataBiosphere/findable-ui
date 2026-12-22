@@ -115,6 +115,8 @@ function DictionaryTable({
   const table = useTable<Field>(DICTIONARY, CLASSES, {
     columns: COLUMNS,
     enableRowPreview,
+    // A row preview needs row ids that name their record, as apps set them.
+    getRowId: (field) => field.name,
     ...(initialRowDisclosure && {
       initialState: { rowDisclosure: initialRowDisclosure },
     }),
@@ -310,12 +312,12 @@ describe("data dictionary row details", () => {
     it("closes a row the table's initial state opens when the search text changes", () => {
       matchMedia = mockMatchMedia(false);
       const { rerender } = render(
-        <DictionaryTable initialRowDisclosure={{ "0": true }} />,
+        <DictionaryTable initialRowDisclosure={{ "Sample 1": true }} />,
       );
-      expect(openIds(getState().rowDisclosure)).toEqual(["0"]);
+      expect(openIds(getState().rowDisclosure)).toEqual(["Sample 1"]);
 
       tableState = { ...tableState, globalFilter: "Sample" };
-      rerender(<DictionaryTable initialRowDisclosure={{ "0": true }} />);
+      rerender(<DictionaryTable initialRowDisclosure={{ "Sample 1": true }} />);
       expect(openIds(getState().rowDisclosure)).toHaveLength(0);
     });
 
