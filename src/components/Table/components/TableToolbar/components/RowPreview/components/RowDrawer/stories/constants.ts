@@ -30,5 +30,5 @@ export const ROWS: Row[] = [
   },
 ];
 
-// Two pages, as a server-side table loads them. The table sets no `getRowId`, so row ids are indexes and each page reuses them.
+// Two pages, as a server-side table loads them. Rows are keyed by accession, so the next page has none of this page's rows.
 export const PAGES: Row[][] = [ROWS.slice(0, 2), ROWS.slice(2)];

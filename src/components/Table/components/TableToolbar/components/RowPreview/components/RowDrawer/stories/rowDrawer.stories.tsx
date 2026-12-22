@@ -20,8 +20,8 @@ export const Default: Story = {
 };
 
 /**
- * "Next page" replaces the table's rows and closes the preview, as a server-side page change does. The drawer shows the
- * previewed row while it slides out, not the next page's row with the same id.
+ * "Next page" replaces the table's rows and closes the preview, as a server-side page change does. The drawer still shows
+ * the previewed row while it slides out, although the next page doesn't have it.
  */
 export const NewData: Story = {
   render: () => <StoryTable pages={PAGES} />,
