@@ -341,8 +341,11 @@ describe("useQuery", () => {
     );
   });
 
-  it("requests the summary again when the catalog changes", async () => {
-    fetchMock.mockResponse(responseBody(1));
+  it("requests the summary again when the catalog changes, and returns nothing while it loads", async () => {
+    const pending: Deferred[] = [];
+    fetchMock.mockResponse(
+      () => new Promise<string>((resolve) => pending.push({ resolve })),
+    );
 
     const { rerender, result } = renderHook(
       () => useQuery(API_PATH, entityListType),
@@ -350,7 +353,9 @@ describe("useQuery", () => {
         wrapper: makeWrapper(),
       },
     );
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    await waitFor(() => expect(pending).toHaveLength(1));
+    pending[0].resolve(responseBody(1));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 1 }));
 
     catalog = "dcp2";
     rerender();
@@ -359,6 +364,10 @@ describe("useQuery", () => {
     expect(getRequests()[1].url).toBe(
       summaryUrl({ catalog: "dcp2", filters: "{}" }),
     );
+    expect(result.current.data).toBeUndefined();
+
+    pending[1].resolve(responseBody(2));
+    await waitFor(() => expect(result.current.data).toEqual({ donorCount: 2 }));
   });
 
   it("requests the summary again when the user signs in, with the token", async () => {
