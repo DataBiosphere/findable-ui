@@ -33,7 +33,7 @@ import { getPlaceholderData, removeFailedSummary } from "./utils";
  * - `options.searchParams` are added to the request and to the key, so a summary with them, e.g. Azul's
  * `{ registered_access: 1 }`, has its own cache entry beside the summary without them.
  * - `options.enabled` is passed to TanStack Query. The app decides it, e.g. from whether the user may make the request;
- * a disabled query makes no request.
+ * a disabled query makes no request of its own, though the returned `refetch` still requests the summary.
  * - An error is thrown to the error boundary once its request has settled (`throwOnError`). The failed summary is
  * removed when `Summary` unmounts: TanStack doesn't request a cached failure again under an error boundary, so the
  * error would otherwise show again with no request.
