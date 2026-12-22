@@ -28,7 +28,6 @@ import { sortCategoryValueViews } from "../../../../../../common/filters/sort/mo
 import { CategoryGroup } from "../../../../../../config/entities";
 import { getSelectCategoryValue } from "../../../../../../hooks/useCategoryFilter";
 import { getColumnHeader } from "../../../../../Table/common/utils";
-import { getFixedColumnFilters } from "../../../../../Table/features/FixedColumnFilters/utils";
 import { CategoryFilter } from "../../../Filters/filters";
 import { SurfaceProps } from "../../../surfaces/types";
 import { ColumnFiltersTableMeta } from "./types";
@@ -170,7 +169,6 @@ function mapCategoryFilter<T extends RowData>(
 ): CategoryFilter | undefined {
   const { categoryConfigs, label } = categoryGroup;
   const { compare } = getFilterSortConfig(table);
-  const fixedColumnFilters = getFixedColumnFilters(table);
 
   const categoryViews = categoryConfigs.reduce<CategoryView[]>(
     (acc, categoryConfig) => {
@@ -201,7 +199,10 @@ function mapCategoryFilter<T extends RowData>(
   if (categoryViews.length === 0) return;
 
   return {
-    categoryViews: markFixedFilterValues(categoryViews, fixedColumnFilters),
+    categoryViews: markFixedFilterValues(
+      categoryViews,
+      table.getFixedColumnFilters?.(),
+    ),
     label,
   };
 }

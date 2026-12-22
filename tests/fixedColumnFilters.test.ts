@@ -13,11 +13,11 @@ const FIXED_COLUMN_FILTERS_OPTION: ColumnFiltersState = [
 describe("FIXED_COLUMN_FILTERS", () => {
   it("should return the fixedColumnFilters option", () => {
     const table = renderTable(FIXED_COLUMN_FILTERS_OPTION);
-    expect(table.getFixedColumnFilters()).toBe(FIXED_COLUMN_FILTERS_OPTION);
+    expect(table.getFixedColumnFilters?.()).toBe(FIXED_COLUMN_FILTERS_OPTION);
   });
 
   it("should return no filters when the option isn't set", () => {
-    expect(renderTable(undefined).getFixedColumnFilters()).toEqual([]);
+    expect(renderTable(undefined).getFixedColumnFilters?.()).toEqual([]);
   });
 });
 

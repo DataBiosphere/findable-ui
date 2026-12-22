@@ -39,13 +39,13 @@ function buildCategoryFilters(
  * views grouped by the category groups.
  * @param categoryViews - Category views.
  * @param categoryGroups - Category groups.
- * @param fixedColumnFilters - The table's fixed column filters.
+ * @param fixedColumnFilters - The table's fixed column filters, if it has any.
  * @returns The entity list's filters.
  */
 export function buildEntityListFilters(
   categoryViews: CategoryView[],
   categoryGroups: CategoryGroup[] | undefined,
-  fixedColumnFilters: ColumnFiltersState,
+  fixedColumnFilters?: ColumnFiltersState,
 ): EntityListFilters {
   const markedViews = markFixedFilterValues(categoryViews, fixedColumnFilters);
   return {

@@ -22,9 +22,9 @@ export const useFilters = <T extends RowData>(
       buildEntityListFilters(
         categoryViews,
         categoryGroups,
-        // Read from the option, not `getFixedColumnFilters(table)`: the table instance stays the same when its options
+        // Read from the option, not `table.getFixedColumnFilters?.()`: the table instance stays the same when its options
         // change, so the memo depends on the option itself.
-        fixedColumnFilters ?? [],
+        fixedColumnFilters,
       ),
     [categoryGroups, categoryViews, fixedColumnFilters],
   );

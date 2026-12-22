@@ -91,12 +91,12 @@ function isKeptOut(value: SelectCategoryValueView): boolean {
  * value that isn't one of the category's values is left out, and labelled by its string. Other categories, and range
  * views, are returned unchanged.
  * @param categoryViews - Category views, with values selected from the user's filters.
- * @param fixedColumnFilters - Fixed column filters, each with an array of values.
+ * @param fixedColumnFilters - Fixed column filters, each with an array of values; none by default.
  * @returns The category views, with fixed, not applied and excluded values marked.
  */
 export function markFixedFilterValues(
   categoryViews: CategoryView[],
-  fixedColumnFilters: ColumnFiltersState,
+  fixedColumnFilters: ColumnFiltersState = [],
 ): CategoryView[] {
   if (fixedColumnFilters.length === 0) return categoryViews;
   return categoryViews.map((categoryView) => {

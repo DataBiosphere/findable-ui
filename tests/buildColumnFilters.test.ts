@@ -18,6 +18,7 @@ import {
 import { pinLastCompare } from "../src/components/Filter/components/adapters/tanstack/ColumnFiltersAdapter/stories/utils";
 import type { ColumnFiltersTableMeta } from "../src/components/Filter/components/adapters/tanstack/ColumnFiltersAdapter/types";
 import { buildColumnFilters } from "../src/components/Filter/components/adapters/tanstack/ColumnFiltersAdapter/utils";
+import { FIXED_COLUMN_FILTERS } from "../src/components/Table/features/FixedColumnFilters/constants";
 
 interface Row {
   ancestry: string;
@@ -205,6 +206,7 @@ function renderTable(
   const columnHelper = createColumnHelper<Row>();
   const { result } = renderHook(() =>
     useReactTable<Row>({
+      _features: [FIXED_COLUMN_FILTERS],
       columns: [
         columnHelper.accessor("ancestry", {
           filterFn: "arrIncludesSome",

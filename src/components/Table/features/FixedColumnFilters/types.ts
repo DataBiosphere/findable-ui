@@ -4,7 +4,8 @@ import type { ColumnFiltersState } from "@tanstack/react-table";
  * Fixed column filters API added to the TanStack table instance.
  */
 export interface FixedColumnFiltersInstance {
-  getFixedColumnFilters: () => ColumnFiltersState;
+  // Undefined on a table that doesn't register the `FIXED_COLUMN_FILTERS` feature, such as the data dictionary's.
+  getFixedColumnFilters?: () => ColumnFiltersState;
 }
 
 /**
