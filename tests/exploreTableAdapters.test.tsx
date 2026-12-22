@@ -13,11 +13,13 @@ import {
   SORT_DIRECTION,
 } from "../src/common/analytics/entities";
 import { handleResetVisibilityState } from "../src/components/Table/components/TableFeatures/ColumnVisibility/utils";
+import { VIRTUALIZATION_SCROLL_ELEMENT } from "../src/components/Table/features/Virtualization/constants";
 import type { EntityConfig } from "../src/config/entities";
 import type { ExploreMode } from "../src/hooks/useExploreMode/types";
 import { EXPLORE_MODE } from "../src/hooks/useExploreMode/types";
 import type { ExploreState } from "../src/providers/exploreState";
 import { ExploreActionKind } from "../src/providers/exploreState";
+import { mockCssSupports } from "./utils/cssSupports";
 
 interface Row {
   id: string;
@@ -145,6 +147,7 @@ function getExploreResponses(): unknown[] {
 }
 
 beforeEach(() => {
+  mockCssSupports(false);
   exploreDispatch.mockClear();
   track.mockClear();
   exploreMode = EXPLORE_MODE.CS_FETCH_CS_FILTERING;
@@ -348,6 +351,35 @@ describe.each([
 
     expect(result.current.tableOptions.enableGrouping).toBe(true);
     expect(result.current.tableOptions.enableMultiSort).toBe(true);
+  });
+
+  describe("scroll element", () => {
+    /**
+     * Renders the strategy adapter and returns its virtualization scroll element.
+     * @returns The table options' virtualization scroll element.
+     */
+    function getScrollElement(): unknown {
+      const { result } = renderHook(() =>
+        useStrategyAdapter<Row>(ENTITY_LIST_TYPE),
+      );
+      return result.current.tableOptions.virtualizationScrollElement;
+    }
+
+    it("virtualizes the rows against the table's own scroll box where the browser lacks the page scroll layout", () => {
+      expect(getScrollElement()).toBe(VIRTUALIZATION_SCROLL_ELEMENT.TABLE);
+    });
+
+    it("virtualizes the rows against the page where the browser supports the page scroll layout", () => {
+      mockCssSupports(true);
+      expect(getScrollElement()).toBe(VIRTUALIZATION_SCROLL_ELEMENT.PAGE);
+    });
+
+    it("keeps its scroll element over the entity's configured table options, so the rows virtualize against the element the layout scrolls", () => {
+      tableOptions = {
+        virtualizationScrollElement: VIRTUALIZATION_SCROLL_ELEMENT.PAGE,
+      };
+      expect(getScrollElement()).toBe(VIRTUALIZATION_SCROLL_ELEMENT.TABLE);
+    });
   });
 });
 

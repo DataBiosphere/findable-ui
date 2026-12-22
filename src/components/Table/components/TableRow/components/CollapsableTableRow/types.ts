@@ -13,7 +13,8 @@ export interface CollapsableTableRowProps<T extends RowData> {
   isDisclosed: boolean;
   isPreview: boolean;
   isSelected: boolean;
-  measureElement: (element: Element | null) => void;
+  /** Measures the row for the virtualizer; undefined when the table doesn't virtualize its rows. */
+  measureElement?: (element: Element | null) => void;
   row: Row<T>;
   rowIndex: number;
   // A grouped card renders its sub-rows' checkboxes, but the parent's own

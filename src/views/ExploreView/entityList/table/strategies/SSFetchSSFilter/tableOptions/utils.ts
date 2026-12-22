@@ -11,6 +11,7 @@ import { ROW_PREVIEW_OPTIONS } from "../../../../../../../components/Table/featu
 import { ROW_SELECTION_OPTIONS } from "../../../../../../../components/Table/featureOptions/rowSelection/constants";
 import { SORTING_OPTIONS } from "../../../../../../../components/Table/featureOptions/sorting/constants";
 import { TABLE_DOWNLOAD_OPTIONS } from "../../../../../../../components/Table/featureOptions/tableDownload/constants";
+import { VIRTUALIZATION_OPTIONS } from "../../../../../../../components/Table/featureOptions/virtualization/constants";
 import { VISIBILITY_OPTIONS } from "../../../../../../../components/Table/featureOptions/visibility/constants";
 import { OPTIONS_INITIAL_STATE } from "../../../../../../../components/Table/features/OptionsInitialState/constants";
 import type { StrategyTableOptions } from "../../../types";
@@ -55,6 +56,7 @@ export function getTableOptions<T extends RowData>({
     ...ROW_SELECTION_OPTIONS,
     ...SORTING_OPTIONS,
     ...TABLE_DOWNLOAD_OPTIONS,
+    ...VIRTUALIZATION_OPTIONS,
     ...VISIBILITY_OPTIONS,
     enableMultiSort: false,
     getFacetedMinMaxValues: undefined,

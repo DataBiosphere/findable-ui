@@ -3,7 +3,7 @@ import { Virtualizer } from "@tanstack/react-virtual";
 import { RefObject } from "react";
 
 /**
- * Row virtualizer: against the page scroll, or, where the page doesn't scroll (the fallback layout), against the table's own box.
+ * Row virtualizer: against the page, or against the table's own scroll box.
  */
 export type TableVirtualizer =
   Virtualizer<HTMLDivElement, Element> | Virtualizer<Window, Element>;
@@ -12,7 +12,10 @@ export type TableVirtualizer =
  * Return type for the useVirtualization hook.
  */
 export interface UseVirtualizationProps<T extends RowData> {
+  /** Whether the rows virtualize against the page, which scrolls rather than the table. */
+  pageScroll: boolean;
   rows: Row<T>[];
   scrollElementRef: RefObject<HTMLDivElement | null>;
-  virtualizer: TableVirtualizer;
+  /** Row virtualizer; undefined when the table doesn't virtualize its rows, and renders every row. */
+  virtualizer: TableVirtualizer | undefined;
 }

@@ -16,7 +16,8 @@ export interface VirtualizedTableRowProps<T extends RowData> {
   isPreview: boolean;
   isSelected: boolean;
   isSomeSelected: boolean;
-  measureElement: (element: Element | null) => void;
+  /** Measures the row for the virtualizer; undefined when the table doesn't virtualize its rows. */
+  measureElement?: (element: Element | null) => void;
   row: Row<T>;
   rowIndex: number;
 }

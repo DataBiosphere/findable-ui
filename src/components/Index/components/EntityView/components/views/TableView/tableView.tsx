@@ -5,7 +5,7 @@ import { TableCreator } from "../../../../../../TableCreator/tableCreator";
 import { EntityListProps } from "./types";
 
 /**
- * Entity list table view, rendering the table with the entity's list view config. The page scrolls rather than the table.
+ * Entity list table view, rendering the table with the entity's list view config. The table's options choose whether its rows virtualize against the page or its own scroll box.
  * A switch to another entity renders a new table, keyed by the entity's route.
  * @param props - Component props.
  * @param props.loading - Whether the table is loading.
@@ -36,7 +36,6 @@ export const TableView = <T extends RowData>({
       key={route}
       listView={listView}
       loading={loading}
-      pageScroll
       table={table}
     />
   );

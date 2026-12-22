@@ -31,13 +31,12 @@ describe("TableView", () => {
     tableCreator.mockClear();
   });
 
-  it("renders the table with the entity's list view, scrolling the page", () => {
+  it("renders the table with the entity's list view", () => {
     render(<TableView loading={false} table={TABLE} />);
 
     expect(tableCreator).toHaveBeenLastCalledWith({
       listView: LIST_VIEW,
       loading: false,
-      pageScroll: true,
       table: TABLE,
     });
   });
